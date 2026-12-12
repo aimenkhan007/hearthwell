@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/faq",
+	"title": "FAQ",
+	"category": "hearthwell",
+	"icon": "editor-help",
+	"description": "Questions and answers as disclosure panels. Outputs FAQPage structured data.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Questions we hear a lot"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"question": "",
+					"answer": ""
+				}
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

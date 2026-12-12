@@ -22,6 +22,7 @@ while ( have_posts() ) :
 			__( 'Style', 'hearthwell' )        => hearthwell_term_names( 'project_style' ),
 			__( 'Duration', 'hearthwell' )     => hearthwell_project_meta( 'duration' ),
 			__( 'Budget range', 'hearthwell' ) => hearthwell_project_meta( 'budget_range' ),
+			__( 'Area', 'hearthwell' )         => (int) hearthwell_project_meta( 'service_area' ) ? get_the_title( (int) hearthwell_project_meta( 'service_area' ) ) : '',
 		)
 	);
 	$hw_scope  = hearthwell_project_meta( 'scope' );
@@ -54,19 +55,25 @@ while ( have_posts() ) :
 			</div>
 		</header>
 
-		<?php if ( $hw_before && $hw_after ) : ?>
-			<section class="section section--tight" aria-label="<?php esc_attr_e( 'Before and after', 'hearthwell' ); ?>">
-				<div class="container before-after-static">
-					<figure>
-						<?php echo wp_get_attachment_image( $hw_before, 'hearthwell-wide', false, array( 'loading' => 'eager' ) ); ?>
-						<figcaption><?php esc_html_e( 'Before', 'hearthwell' ); ?></figcaption>
-					</figure>
-					<figure>
-						<?php echo wp_get_attachment_image( $hw_after, 'hearthwell-wide', false, array( 'loading' => 'lazy' ) ); ?>
-						<figcaption><?php esc_html_e( 'After', 'hearthwell' ); ?></figcaption>
-					</figure>
-				</div>
-			</section>
+		<?php if ( $hw_before && $hw_after && WP_Block_Type_Registry::get_instance()->is_registered( 'hearthwell/before-after' ) ) : ?>
+			<?php
+			echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output is escaped in its render.php.
+				array(
+					'blockName'    => 'hearthwell/before-after',
+					'attrs'        => array(
+						'eyebrow'  => '',
+						'heading'  => __( 'Before and after', 'hearthwell' ),
+						'intro'    => __( 'Drag the handle, or use the arrow keys, to compare.', 'hearthwell' ),
+						'beforeId' => $hw_before,
+						'afterId'  => $hw_after,
+						'align'    => 'full',
+					),
+					'innerBlocks'  => array(),
+					'innerHTML'    => '',
+					'innerContent' => array(),
+				)
+			);
+			?>
 		<?php elseif ( has_post_thumbnail() ) : ?>
 			<div class="container project__hero-image">
 				<?php the_post_thumbnail( 'hearthwell-wide', array( 'loading' => 'eager' ) ); ?>
@@ -96,6 +103,6 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-get_template_part( 'template-parts/cta-band' );
+hearthwell_cta_band();
 
 get_footer();

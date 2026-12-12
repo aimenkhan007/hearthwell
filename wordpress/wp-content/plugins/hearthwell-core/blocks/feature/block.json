@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/feature",
+	"title": "Feature",
+	"category": "hearthwell",
+	"icon": "align-pull-left",
+	"description": "Image beside text, with an optional checklist and button.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": "A heading"
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"list": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"reverse": {
+			"type": "boolean",
+			"default": false
+		},
+		"tone": {
+			"type": "string",
+			"default": "cream"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

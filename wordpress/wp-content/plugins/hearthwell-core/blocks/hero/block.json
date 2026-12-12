@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/hero",
+	"title": "Hero",
+	"category": "hearthwell",
+	"icon": "cover-image",
+	"description": "Page opening: headline, text, image and the estimate and phone buttons.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Kitchens, bathrooms and flooring"
+		},
+		"heading": {
+			"type": "string",
+			"default": "A clear price and a clear plan before we touch your home."
+		},
+		"text": {
+			"type": "string",
+			"default": "Tell us about your room and get a sample price range in two minutes."
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "Get a free estimate"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "/estimate/"
+		},
+		"showPhone": {
+			"type": "boolean",
+			"default": true
+		},
+		"note": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

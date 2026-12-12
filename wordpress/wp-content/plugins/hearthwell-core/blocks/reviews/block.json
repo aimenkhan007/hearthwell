@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/reviews",
+	"title": "Reviews",
+	"category": "hearthwell",
+	"icon": "format-quote",
+	"description": "Customer quotes. Always labelled as sample content in this demo.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Reviews"
+		},
+		"heading": {
+			"type": "string",
+			"default": "What homeowners say"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"quote": "",
+					"name": "",
+					"place": "",
+					"project": ""
+				}
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"note": {
+			"type": "string",
+			"default": "Sample reviews written for this demo. They are not from real customers."
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

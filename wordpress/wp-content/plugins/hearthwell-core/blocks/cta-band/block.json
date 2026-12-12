@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/cta-band",
+	"title": "Call-to-action band",
+	"category": "hearthwell",
+	"icon": "megaphone",
+	"description": "Dark closing band with the estimate and phone buttons.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Know your number before anyone visits."
+		},
+		"text": {
+			"type": "string",
+			"default": "Answer four quick questions and see a sample price range for your project."
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": "Start your free estimate"
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "/estimate/"
+		},
+		"showPhone": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

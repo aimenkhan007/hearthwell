@@ -21,6 +21,6 @@ if ( is_post_type_archive( 'project' ) ) {
 }
 
 get_template_part( 'template-parts/loop-grid' );
-get_template_part( 'template-parts/cta-band' );
+hearthwell_cta_band();
 
 get_footer();

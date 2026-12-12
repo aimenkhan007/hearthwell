@@ -11,7 +11,10 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	hearthwell_page_header( get_the_title(), '', has_excerpt() ? get_the_excerpt() : '' );
+	// Pages that open with a Hero block use its heading as the h1.
+	if ( ! hearthwell_page_has( 'hearthwell/hero' ) ) {
+		hearthwell_page_header( get_the_title(), '', has_excerpt() ? get_the_excerpt() : '' );
+	}
 	?>
 	<div class="entry-content">
 		<?php the_content(); ?>
@@ -19,6 +22,6 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-get_template_part( 'template-parts/cta-band' );
+hearthwell_cta_band();
 
 get_footer();

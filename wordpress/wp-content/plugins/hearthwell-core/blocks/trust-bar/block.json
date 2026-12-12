@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/trust-bar",
+	"title": "Trust bar",
+	"category": "hearthwell",
+	"icon": "awards",
+	"description": "Key figures in a row. Shown as sample data for the demo.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"value": "16",
+					"label": "years in business"
+				},
+				{
+					"value": "640+",
+					"label": "projects finished"
+				},
+				{
+					"value": "4.9/5",
+					"label": "average rating"
+				},
+				{
+					"value": "2-year",
+					"label": "workmanship warranty"
+				}
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"note": {
+			"type": "string",
+			"default": "Sample figures for a fictional company."
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

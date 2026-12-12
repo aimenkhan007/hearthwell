@@ -79,3 +79,23 @@ function hearthwell_term_names( $taxonomy, $post_id = null ) {
 	}
 	return implode( ', ', wp_list_pluck( $terms, 'name' ) );
 }
+
+/**
+ * Whether the current singular page already contains a block, so templates
+ * do not print a second page header or call-to-action band.
+ *
+ * @param string $block Block name.
+ * @return bool
+ */
+function hearthwell_page_has( $block ) {
+	return is_singular() && has_block( $block, get_queried_object_id() );
+}
+
+/**
+ * Prints the closing call-to-action band unless the page content has its own.
+ */
+function hearthwell_cta_band() {
+	if ( ! hearthwell_page_has( 'hearthwell/cta-band' ) ) {
+		get_template_part( 'template-parts/cta-band' );
+	}
+}

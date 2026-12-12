@@ -15,7 +15,9 @@ $hw_has_content = have_posts() && is_page() && '' !== trim( (string) get_post_fi
 if ( $hw_has_content ) :
 	while ( have_posts() ) :
 		the_post();
-		echo '<h1 class="screen-reader-text">' . esc_html( get_the_title() ) . '</h1>';
+		if ( ! hearthwell_page_has( 'hearthwell/hero' ) ) {
+			echo '<h1 class="screen-reader-text">' . esc_html( get_bloginfo( 'name' ) ) . '</h1>';
+		}
 		echo '<div class="entry-content entry-content--home">';
 		the_content();
 		echo '</div>';
@@ -38,6 +40,6 @@ else :
 	<?php
 endif;
 
-get_template_part( 'template-parts/cta-band' );
+hearthwell_cta_band();
 
 get_footer();

@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/projects-grid",
+	"title": "Projects grid",
+	"category": "hearthwell",
+	"icon": "images-alt2",
+	"description": "Latest projects, optionally for one room type.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Our work"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Recent projects"
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"roomType": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 6
+		},
+		"showLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

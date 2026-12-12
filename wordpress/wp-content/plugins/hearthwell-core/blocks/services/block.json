@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/services",
+	"title": "Services cards",
+	"category": "hearthwell",
+	"icon": "grid-view",
+	"description": "Cards linking to each service, with a starting price.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "What we do"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Three rooms, done properly"
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"title": "Kitchens",
+					"text": "",
+					"price": "",
+					"url": "/kitchen-remodeling/",
+					"imageId": 0
+				}
+			],
+			"items": {
+				"type": "object"
+			}
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

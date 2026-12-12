@@ -1,3 +1,5 @@
+@import "./main.css";
+
 /* Editor-only tweaks. theme.json already gives the editor the palette and fonts. */
 .editor-styles-wrapper {
 	background: #f7f1e6;

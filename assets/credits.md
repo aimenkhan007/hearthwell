@@ -18,7 +18,11 @@ Every image, font and 3D model in this repo is listed here before it is committe
 
 ## Images
 
-None yet. Add one row per image: file, source URL, author, licence, date checked.
+| Asset | Source | Licence |
+| --- | --- | --- |
+| `assets/images/*.webp` (28 files: 12 project before/after pairs, home hero, 3 service images) | Flat room illustrations drawn by `tools/illustrations.mjs` for this project and converted to WebP with sharp | Own work |
+
+To replace an illustration with a photo, keep the file name, add a row here with the source URL, author, licence and the date you checked it, then run `wp hearthwell seed --reset`.
 
 ## 3D models
 

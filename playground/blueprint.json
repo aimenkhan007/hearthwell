@@ -6,12 +6,23 @@
 		"author": "hearthwell"
 	},
 	"landingPage": "/",
-	"preferredVersions": { "php": "8.3", "wp": "latest" },
-	"features": { "networking": false },
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": false
+	},
 	"login": true,
 	"steps": [
-		{ "step": "activateTheme", "themeFolderName": "hearthwell" },
-		{ "step": "activatePlugin", "pluginPath": "hearthwell-core/hearthwell-core.php" },
+		{
+			"step": "activateTheme",
+			"themeFolderName": "hearthwell"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "hearthwell-core/hearthwell-core.php"
+		},
 		{
 			"step": "setSiteOptions",
 			"options": {
@@ -22,11 +33,7 @@
 		},
 		{
 			"step": "wp-cli",
-			"command": "wp post create --post_type=page --post_status=publish --post_title='Home' --post_name=home --porcelain"
-		},
-		{
-			"step": "runPHP",
-			"code": "<?php require '/wordpress/wp-load.php'; $home = get_page_by_path('home'); update_option('show_on_front','page'); update_option('page_on_front',$home->ID); foreach ([['Kitchen remodeling','kitchen-remodeling'],['Bathroom remodeling','bathroom-remodeling'],['Flooring','flooring'],['Financing','financing'],['About','about'],['Contact','contact'],['Cost estimator','estimate']] as [$t,$s]) { wp_insert_post(['post_type'=>'page','post_status'=>'publish','post_title'=>$t,'post_name'=>$s,'post_content'=>'<!-- wp:paragraph --><p>Placeholder page for phase W1. Content arrives in phase W2.</p><!-- /wp:paragraph -->']); } wp_delete_post(1, true); wp_delete_post(2, true); flush_rewrite_rules();"
+			"command": "wp hearthwell seed --assets=/wordpress/hearthwell-assets/images"
 		}
 	]
 }
