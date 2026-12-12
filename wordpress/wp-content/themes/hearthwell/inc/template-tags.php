@@ -95,7 +95,8 @@ function hearthwell_page_has( $block ) {
  * Prints the closing call-to-action band unless the page content has its own.
  */
 function hearthwell_cta_band() {
-	if ( ! hearthwell_page_has( 'hearthwell/cta-band' ) ) {
+	// Skip it when the page has its own band, or is the estimator the band links to.
+	if ( ! hearthwell_page_has( 'hearthwell/cta-band' ) && ! hearthwell_page_has( 'hearthwell/estimator' ) ) {
 		get_template_part( 'template-parts/cta-band' );
 	}
 }

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function hearthwell_core_block_names() {
-	return array( 'hero', 'trust-bar', 'services', 'feature', 'before-after', 'process', 'projects-grid', 'reviews', 'service-areas', 'faq', 'cta-band' );
+	return array( 'hero', 'trust-bar', 'services', 'feature', 'before-after', 'process', 'projects-grid', 'reviews', 'service-areas', 'faq', 'cta-band', 'finish-picker', 'estimator' );
 }
 
 add_action(
@@ -51,6 +51,20 @@ add_filter(
 );
 
 /**
+ * Reads a JSON data file from data/.
+ *
+ * @param string $name File name without extension.
+ * @return array
+ */
+function hearthwell_core_data( $name ) {
+	static $cache = array();
+	if ( ! isset( $cache[ $name ] ) ) {
+		$cache[ $name ] = json_decode( (string) file_get_contents( HEARTHWELL_CORE_DIR . 'data/' . $name . '.json' ), true ) ?: array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	return $cache[ $name ];
+}
+
+/**
  * Opening markup of a section heading group.
  *
  * @param array  $a  Block attributes (eyebrow, heading, intro).
@@ -59,6 +73,9 @@ add_filter(
  * @return string
  */
 function hearthwell_core_section_head( $a, $id, $class = '' ) {
+	if ( empty( $a['eyebrow'] ) && empty( $a['heading'] ) && empty( $a['intro'] ) ) {
+		return '';
+	}
 	$out = '<header class="hw-head ' . esc_attr( $class ) . '">';
 	if ( ! empty( $a['eyebrow'] ) ) {
 		$out .= '<p class="eyebrow">' . esc_html( $a['eyebrow'] ) . '</p>';

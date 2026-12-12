@@ -1,0 +1,35 @@
+{
+	"groups": [
+		{
+			"key": "cabinets",
+			"label": "Cabinet colour",
+			"noun": "cabinets",
+			"options": [
+				{ "slug": "forest", "name": "Forest green", "swatch": "#1F3D36" },
+				{ "slug": "navy", "name": "Navy", "swatch": "#2C3E55" },
+				{ "slug": "sage", "name": "Sage", "swatch": "#7D9B93" },
+				{ "slug": "warm-white", "name": "Warm white", "swatch": "#F2EEE4" }
+			]
+		},
+		{
+			"key": "counter",
+			"label": "Countertop",
+			"noun": "counter",
+			"options": [
+				{ "slug": "white-quartz", "name": "White quartz", "swatch": "#F0EDE6" },
+				{ "slug": "charcoal", "name": "Charcoal soapstone", "swatch": "#3B3D3F" },
+				{ "slug": "butcher-block", "name": "Oak butcher block", "swatch": "#B9875A" }
+			]
+		},
+		{
+			"key": "floor",
+			"label": "Floor",
+			"noun": "floor",
+			"options": [
+				{ "slug": "light-oak", "name": "Light oak", "swatch": "#D6B58E" },
+				{ "slug": "walnut", "name": "Walnut", "swatch": "#7A5537" },
+				{ "slug": "slate-tile", "name": "Slate tile", "swatch": "#5D6164" }
+			]
+		}
+	]
+}

@@ -1,5 +1,6 @@
 // Builds the WordPress theme's CSS and JS with esbuild. `--watch` rebuilds on change.
 import * as esbuild from 'esbuild';
+import { rmSync } from 'node:fs';
 
 const theme = 'wordpress/wp-content/themes/hearthwell';
 const watch = process.argv.includes('--watch');
@@ -15,6 +16,9 @@ const options = {
 	minify: !watch,
 	sourcemap: watch,
 	format: 'esm',
+	// motion.js becomes its own chunk, loaded only when motion is allowed.
+	splitting: true,
+	chunkNames: 'chunks/[name]-[hash]',
 	target: ['es2020', 'chrome100', 'safari15', 'firefox100'],
 	// Fonts are referenced from theme.json, never bundled into CSS.
 	external: ['*.woff2'],
@@ -27,5 +31,7 @@ if (watch) {
 	await ctx.watch();
 	console.log('Watching theme src/ for changes…');
 } else {
+	// Chunk names carry a hash, so clear old ones first.
+	rmSync(options.outdir, { recursive: true, force: true });
 	await esbuild.build(options);
 }

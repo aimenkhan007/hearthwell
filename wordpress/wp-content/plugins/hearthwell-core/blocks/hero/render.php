@@ -13,7 +13,7 @@ $hw_id = wp_unique_id( 'hw-hero-' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'hw-hero' ) ); // phpcs:ignore ?> aria-labelledby="<?php echo esc_attr( $hw_id ); ?>">
 	<div class="container hw-hero__inner">
-		<div class="hw-hero__copy" data-reveal>
+		<div class="hw-hero__copy">
 			<?php if ( $hw_a['eyebrow'] ) : ?>
 				<p class="eyebrow"><?php echo esc_html( $hw_a['eyebrow'] ); ?></p>
 			<?php endif; ?>

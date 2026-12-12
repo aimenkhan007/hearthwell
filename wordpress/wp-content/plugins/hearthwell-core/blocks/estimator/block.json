@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/estimator",
+	"title": "Cost estimator",
+	"category": "hearthwell",
+	"icon": "calculator",
+	"description": "Four-step sample price estimator with a transparent pricing table.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Cost estimator"
+		},
+		"heading": {
+			"type": "string",
+			"default": "See a sample price range in two minutes"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Four quick questions. The price comes from the table at the bottom of this page, so you can see exactly how it is worked out."
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"multiple": false
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

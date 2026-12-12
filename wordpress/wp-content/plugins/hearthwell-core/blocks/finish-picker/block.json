@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/finish-picker",
+	"title": "Finish picker",
+	"category": "hearthwell",
+	"icon": "art",
+	"description": "Try cabinet colours, countertops and floors on a kitchen illustration.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": "Finish picker"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Try your finishes"
+		},
+		"intro": {
+			"type": "string",
+			"default": "Choose a cabinet colour, countertop and floor. Your project lead brings matching samples to the home visit."
+		},
+		"buttonUrl": {
+			"type": "string",
+			"default": "/estimate/"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"multiple": false
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

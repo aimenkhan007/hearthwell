@@ -21,8 +21,18 @@ Every image, font and 3D model in this repo is listed here before it is committe
 | Asset | Source | Licence |
 | --- | --- | --- |
 | `assets/images/*.webp` (28 files: 12 project before/after pairs, home hero, 3 service images) | Flat room illustrations drawn by `tools/illustrations.mjs` for this project and converted to WebP with sharp | Own work |
+| `plugins/hearthwell-core/assets/finish-picker/*.webp` (12 transparent layers: base, details, 4 cabinet colours, 3 counters, 3 floors) | Kitchen illustration split into layers by `tools/illustrations.mjs` for the finish picker | Own work |
 
 To replace an illustration with a photo, keep the file name, add a row here with the source URL, author, licence and the date you checked it, then run `wp hearthwell seed --reset`.
+
+## Code libraries
+
+Bundled into `dist/chunks/motion-*.js`, loaded only when the visitor has not asked for reduced motion.
+
+| Library | Version | Licence |
+| --- | --- | --- |
+| [Lenis](https://github.com/darkroomengineering/lenis) smooth scroll | 1.3.30 | MIT |
+| [GSAP](https://gsap.com) with ScrollTrigger | 3.15.1 | GSAP Standard License, free for all use including commercial |
 
 ## 3D models
 

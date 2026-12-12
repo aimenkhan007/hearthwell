@@ -132,39 +132,35 @@ function defs(wallLight) {
 	</defs>`;
 }
 
-function kitchen(o, rand) {
+/** Kitchen drawn as separate layers so the finish picker can swap cabinets, counter and floor. */
+function kitchenParts(o, rand) {
 	const wall = o.wall;
-	let s = defs(wall) + rect(0, 0, W, H, 'url(#wallFade)');
-	// Window
-	s += rect(640, 110, 320, 250, o.trim ?? '#ffffff', 'rx="4"') + rect(656, 126, 288, 218, 'url(#sky)');
-	s += `<path d="M800 126V344M656 235H944" stroke="${o.trim ?? '#ffffff'}" stroke-width="10"/>`;
-	// Backsplash
-	s += rect(120, 360, 1360, 200, o.backsplash ?? wall);
-	// Upper cabinets
-	s += doors(120, 90, 600, 360, o.upper ?? o.cabinet, { handle: o.handle, style: o.door, count: 3 });
-	s += doors(1000, 90, 1480, 360, o.upper ?? o.cabinet, { handle: o.handle, style: o.door, count: 3 });
-	// Hood or old light
+	let base = rect(0, 0, W, H, 'url(#wallFade)');
+	base += rect(640, 110, 320, 250, o.trim ?? '#ffffff', 'rx="4"') + rect(656, 126, 288, 218, 'url(#sky)');
+	base += `<path d="M800 126V344M656 235H944" stroke="${o.trim ?? '#ffffff'}" stroke-width="10"/>`;
+	base += rect(120, 360, 1360, 200, o.backsplash ?? wall);
+	base += doors(120, 90, 600, 360, o.upper ?? o.cabinet, { handle: o.handle, style: o.door, count: 3 });
+	base += doors(1000, 90, 1480, 360, o.upper ?? o.cabinet, { handle: o.handle, style: o.door, count: 3 });
 	if (o.pendants) {
 		for (const x of [720, 880]) {
-			s += `<line x1="${x}" y1="0" x2="${x}" y2="70" stroke="#2b2b2b" stroke-width="3"/><path d="M${x - 38} 108 Q${x} 52 ${x + 38} 108Z" fill="${o.pendants}"/><ellipse cx="${x}" cy="110" rx="22" ry="6" fill="#fff6d8"/>`;
+			base += `<line x1="${x}" y1="0" x2="${x}" y2="70" stroke="#2b2b2b" stroke-width="3"/><path d="M${x - 38} 108 Q${x} 52 ${x + 38} 108Z" fill="${o.pendants}"/><ellipse cx="${x}" cy="110" rx="22" ry="6" fill="#fff6d8"/>`;
 		}
 	} else {
-		s += rect(700, 20, 200, 26, '#e9e6dc', 'rx="4"');
+		base += rect(700, 20, 200, 26, '#e9e6dc', 'rx="4"');
 	}
-	// Countertop and lower cabinets
-	s += rect(100, 548, 1400, 32, o.counter, 'rx="3"') + rect(100, 576, 1400, 6, shade(o.counter, -0.25));
-	s += doors(120, 582, 1480, 820, o.cabinet, { handle: o.handle, style: o.door, drawers: true, count: 8 });
-	s += rect(120, 820, 1360, 26, shade(o.cabinet, -0.45));
-	// Sink and faucet under the window
-	s += rect(720, 540, 160, 10, shade(o.counter, -0.2), 'rx="3"');
-	s += `<path d="M800 548V470Q800 448 826 448H842" fill="none" stroke="${o.handle}" stroke-width="9" stroke-linecap="round"/>`;
-	// Counter props
-	s += `<rect x="1230" y="478" width="56" height="72" rx="10" fill="${o.accent}"/><path d="M1258 478c-20-40-6-70 0-76 8 10 22 40 0 76Z" fill="#5f7d5a"/><path d="M1258 478c18-34 40-46 52-44-6 18-24 40-52 44Z" fill="#6f8f69"/>`;
-	s += `<ellipse cx="340" cy="538" rx="80" ry="14" fill="${shade(o.accent, 0.3)}"/><circle cx="315" cy="520" r="18" fill="#e3a14a"/><circle cx="350" cy="516" r="20" fill="#d9774b"/><circle cx="380" cy="524" r="15" fill="#e8c35a"/>`;
-	// Floor
-	s += o.floorType === 'tile' ? tiles(846, o.floor, shade(o.floor, -0.15)) : o.floorType === 'checker' ? checker(846) : planks(846, o.floor, rand);
-	s += rect(0, 0, W, H, 'url(#light)');
-	return s;
+	const counter = rect(100, 548, 1400, 32, o.counter, 'rx="3"') + rect(100, 576, 1400, 6, shade(o.counter, -0.25));
+	const cabinets = doors(120, 582, 1480, 820, o.cabinet, { handle: o.handle, style: o.door, drawers: true, count: 8 }) + rect(120, 820, 1360, 26, shade(o.cabinet, -0.45));
+	let details = rect(720, 540, 160, 10, o.sink ?? shade(o.counter, -0.2), 'rx="3"');
+	details += `<path d="M800 548V470Q800 448 826 448H842" fill="none" stroke="${o.faucet ?? o.handle}" stroke-width="9" stroke-linecap="round"/>`;
+	details += `<rect x="1230" y="478" width="56" height="72" rx="10" fill="${o.accent}"/><path d="M1258 478c-20-40-6-70 0-76 8 10 22 40 0 76Z" fill="#5f7d5a"/><path d="M1258 478c18-34 40-46 52-44-6 18-24 40-52 44Z" fill="#6f8f69"/>`;
+	details += `<ellipse cx="340" cy="538" rx="80" ry="14" fill="${shade(o.accent, 0.3)}"/><circle cx="315" cy="520" r="18" fill="#e3a14a"/><circle cx="350" cy="516" r="20" fill="#d9774b"/><circle cx="380" cy="524" r="15" fill="#e8c35a"/>`;
+	const floor = o.floorType === 'tile' ? tiles(846, o.floor, shade(o.floor, -0.15)) : o.floorType === 'checker' ? checker(846) : planks(846, o.floor, rand);
+	return { base, cabinets, counter, details, floor, light: rect(0, 0, W, H, 'url(#light)') };
+}
+
+function kitchen(o, rand) {
+	const p = kitchenParts(o, rand);
+	return defs(o.wall) + p.base + p.counter + p.cabinets + p.details + p.floor + p.light;
 }
 
 function checker(y0) {
@@ -321,5 +317,52 @@ results.push(await save('service-kitchen', 'kitchen', projects[3].after, 301));
 results.push(await save('service-bathroom', 'bathroom', projects[5].after, 302));
 results.push(await save('service-flooring', 'living', projects[9].after, 303));
 
+// ---------- Finish picker layers (transparent WebP, stacked in the browser) ----------
+
+const PICKER_OUT = new URL('../wordpress/wp-content/plugins/hearthwell-core/assets/finish-picker/', import.meta.url);
+mkdirSync(PICKER_OUT, { recursive: true });
+const pickerBase = { wall: '#f4f1ea', upper: '#f6f3ec', backsplash: 'url(#subway)', handle: '#b88a4a', door: 'shaker', accent: '#c4693d', pendants: '#22262a', cabinet: '#f6f3ec', counter: '#f0ede6', floor: '#d6b58e', sink: '#c9ccce', faucet: '#b88a4a' };
+
+export const pickerOptions = {
+	cabinets: [
+		['forest', '#1F3D36', '#b88a4a'],
+		['navy', '#2C3E55', '#c9a66b'],
+		['sage', '#7D9B93', '#b88a4a'],
+		['warm-white', '#F2EEE4', '#22262a'],
+	],
+	counter: [
+		['white-quartz', '#F0EDE6'],
+		['charcoal', '#3B3D3F'],
+		['butcher-block', '#B9875A'],
+	],
+	floor: [
+		['light-oak', '#D6B58E', 'planks'],
+		['walnut', '#7A5537', 'planks'],
+		['slate-tile', '#5D6164', 'tile'],
+	],
+};
+
+async function layer(name, body, transparent = true) {
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${defs(pickerBase.wall)}${body}</svg>`;
+	const buf = await sharp(Buffer.from(svg)).resize({ width: 1200 }).webp({ quality: 82, alphaQuality: 90, lossless: false }).toBuffer();
+	writeFileSync(new URL(`${name}.webp`, PICKER_OUT), buf);
+	results.push({ name: `finish-picker/${name}.webp`, bytes: buf.length });
+}
+
+{
+	const p = kitchenParts(pickerBase, rng(400));
+	await layer('base', p.base, false);
+	await layer('details', p.details + p.light);
+	for (const [slug, color, handle] of pickerOptions.cabinets) {
+		await layer(`cabinets-${slug}`, kitchenParts({ ...pickerBase, cabinet: color, handle }, rng(401)).cabinets);
+	}
+	for (const [slug, color] of pickerOptions.counter) {
+		await layer(`counter-${slug}`, kitchenParts({ ...pickerBase, counter: color }, rng(402)).counter);
+	}
+	for (const [slug, color, type] of pickerOptions.floor) {
+		await layer(`floor-${slug}`, kitchenParts({ ...pickerBase, floor: color, floorType: type }, rng(403)).floor);
+	}
+}
+
 const total = results.reduce((sum, r) => sum + r.bytes, 0);
-console.log(`Wrote ${results.length} images to assets/images/ (${(total / 1024).toFixed(0)} KB total, largest ${(Math.max(...results.map((r) => r.bytes)) / 1024).toFixed(0)} KB)`);
+console.log(`Wrote ${results.length} images to assets/images/ and the plugin's finish-picker/ (${(total / 1024).toFixed(0)} KB total, largest ${(Math.max(...results.map((r) => r.bytes)) / 1024).toFixed(0)} KB)`);

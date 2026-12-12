@@ -1,0 +1,44 @@
+{
+	"note": "Sample pricing for a fictional company. Every number here is shown to visitors in the 'How we calculate this' table.",
+	"spread": 0.12,
+	"rooms": {
+		"kitchen": {
+			"label": "Kitchen",
+			"hint": "Cabinets, counters, lighting, layout",
+			"size": { "min": 60, "max": 320, "step": 10, "default": 160, "typical": "Most kitchens are 120 to 200 sq ft." },
+			"fixed": 9000,
+			"fixedLabel": "design, permits, plumbing and electrical work",
+			"perSqFt": { "essential": 140, "designer": 240, "luxury": 390 },
+			"round": 500
+		},
+		"bathroom": {
+			"label": "Bathroom",
+			"hint": "Shower or tub, vanity, tile",
+			"size": { "min": 30, "max": 160, "step": 5, "default": 60, "typical": "Most bathrooms are 40 to 100 sq ft." },
+			"fixed": 6000,
+			"fixedLabel": "plumbing, waterproofing, ventilation and permits",
+			"perSqFt": { "essential": 160, "designer": 280, "luxury": 450 },
+			"round": 500
+		},
+		"flooring": {
+			"label": "Flooring",
+			"hint": "Hardwood, vinyl plank or tile",
+			"size": { "min": 100, "max": 2000, "step": 50, "default": 600, "typical": "A living and dining area is often 400 to 800 sq ft." },
+			"fixed": 500,
+			"fixedLabel": "removing the old floor and checking the subfloor",
+			"perSqFt": { "essential": 7, "designer": 11, "luxury": 17 },
+			"round": 100
+		}
+	},
+	"levels": {
+		"essential": { "label": "Essential", "text": "Durable, good-looking standard materials. Laminate or entry quartz, stock cabinets, vinyl plank." },
+		"designer": { "label": "Designer", "text": "Our most popular level. Semi-custom cabinets, quartz, porcelain tile, engineered oak." },
+		"luxury": { "label": "Luxury", "text": "Custom cabinetry, natural stone, designer fittings, solid hardwood." }
+	},
+	"timelines": {
+		"asap": { "label": "As soon as possible", "factor": 1.08, "note": "Starting within a month adds about 8% for rush orders and overtime." },
+		"soon": { "label": "In 1 to 3 months", "factor": 1, "note": "" },
+		"later": { "label": "In 3 to 6 months", "factor": 0.97, "note": "Booking 3 or more months ahead saves about 3%, because crews and materials can be scheduled efficiently." },
+		"planning": { "label": "Just planning for now", "factor": 1, "note": "" }
+	}
+}

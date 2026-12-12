@@ -23,7 +23,8 @@
 				{ "slug": "clay-light", "name": "Clay light", "color": "#F2C9AE" },
 				{ "slug": "charcoal", "name": "Charcoal", "color": "#22262A" },
 				{ "slug": "muted", "name": "Muted text", "color": "#5A5F63" },
-				{ "slug": "white", "name": "White", "color": "#FFFFFF" }
+				{ "slug": "white", "name": "White", "color": "#FFFFFF" },
+				{ "slug": "error", "name": "Error text", "color": "#A3321F" }
 			]
 		},
 		"typography": {

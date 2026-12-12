@@ -27,6 +27,9 @@ const pairs = [
   ['charcoal', 'clay-light', 'demo banner text'],
   ['muted', 'cream', 'secondary text'],
   ['muted', 'white', 'secondary text on cards'],
+  ['muted', 'sand', 'picker summary label, table units'],
+  ['error', 'white', 'form error messages'],
+  ['error', 'cream', 'estimator step errors'],
 ];
 
 function luminance(hex) {

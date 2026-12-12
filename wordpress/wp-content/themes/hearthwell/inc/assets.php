@@ -30,15 +30,13 @@ add_action(
 			hearthwell_asset_version( 'dist/main.css' )
 		);
 
-		wp_enqueue_script(
+		// Loaded as an ES module so motion.js (Lenis + GSAP) can be split into its own
+		// chunk and imported only when the visitor allows motion.
+		wp_enqueue_script_module(
 			'hearthwell',
 			HEARTHWELL_URI . '/dist/main.js',
 			array(),
-			hearthwell_asset_version( 'dist/main.js' ),
-			array(
-				'strategy'  => 'defer',
-				'in_footer' => true,
-			)
+			hearthwell_asset_version( 'dist/main.js' )
 		);
 
 		// Classic block library styles for blocks that are not used are dropped in W5.

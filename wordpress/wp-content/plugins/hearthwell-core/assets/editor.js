@@ -86,6 +86,11 @@
 			{ key: 'heading', label: 'Heading' },
 			{ key: 'items', label: 'Questions', type: 'repeater', itemLabel: 'Question', fields: [{ key: 'question', label: 'Question' }, { key: 'answer', label: 'Answer', type: 'textarea' }] },
 		],
+		'finish-picker': [
+			...head,
+			{ key: 'buttonUrl', label: 'Page to open after "Save and request this look"', type: 'url' },
+		],
+		estimator: head,
 		'cta-band': [
 			{ key: 'heading', label: 'Heading' },
 			{ key: 'text', label: 'Text', type: 'textarea' },

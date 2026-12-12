@@ -47,6 +47,7 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 					'note'        => $hero['note'],
 				),
 			),
+			...( 'kitchen' === $room ? array( array( 'hearthwell/finish-picker', array( 'heading' => 'Try cabinet colours, counters and floors', 'buttonUrl' => '/estimate/' ) ) ) : array() ),
 			array(
 				'hearthwell/feature',
 				array(
@@ -375,19 +376,10 @@ return array(
 		'slug'    => 'estimate',
 		'title'   => 'Cost estimator',
 		'order'   => 8,
-		'excerpt' => 'Four questions, one sample price range.',
+		'excerpt' => 'Four questions, one sample price range, and the table it comes from.',
 		'blocks'  => array(
-			array(
-				'hearthwell/feature',
-				array(
-					'eyebrow' => 'Cost estimator',
-					'heading' => 'See a sample price range in two minutes',
-					'text'    => 'The four-step estimator arrives in the next build phase. Until then, the price ranges on each service page give a guide.',
-					'list'    => "Kitchens: $28,000 to $95,000\nBathrooms: $14,000 to $38,000\nFlooring: $7 to $18 per sq ft installed",
-					'tone'    => 'white',
-				),
-			),
-			$hw_cta,
+			// The page header already introduces the tool, so the block's own head stays empty.
+			array( 'hearthwell/estimator', array( 'eyebrow' => '', 'heading' => '', 'intro' => '' ) ),
 		),
 	),
 );

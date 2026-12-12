@@ -11,8 +11,9 @@
 | Setup | Repo, rules, credits, build and lint | Done |
 | W1 | Custom WordPress theme foundation | Done |
 | W2 | Content model, 11 blocks, demo content seed | Done |
-| W3 | Finish picker, estimator, Lenis and GSAP | Next |
-| W4 to W5 | Quote funnel, SEO and speed | Not started |
+| W3 | Finish picker, estimator, Lenis and GSAP | Done |
+| W4 | Quote funnel and forms | Next |
+| W5 | SEO and speed | Not started |
 | S1 to S5 | Shopify theme | Not started |
 
 ## Run it locally
@@ -67,3 +68,9 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 ## Credits
 
 See [assets/credits.md](assets/credits.md).
+
+## Interactive tools (W3)
+
+- **Finish picker** (`hearthwell/finish-picker`, on the kitchen page): radio swatches swap stacked transparent WebP layers for cabinets, counter and floor. The choice is saved in `localStorage` as `hearthwell:look` and carried into the estimator.
+- **Cost estimator** (`hearthwell/estimator`, on `/estimate/`): four steps (room, size, finish level, timeline). Price = fixed cost + size × rate for the level, times a timeline factor, shown as a ±12% range. All numbers live in `plugins/hearthwell-core/data/estimator.json` and are printed as a table on the page. Results are sample figures, labelled as not a real quote. The lead form sends nothing.
+- **Motion**: Lenis smooth scroll and GSAP ScrollTrigger reveals load as a separate chunk after the page is idle, and never load when `prefers-reduced-motion` is set.

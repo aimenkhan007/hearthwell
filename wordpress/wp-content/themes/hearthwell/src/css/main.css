@@ -12,6 +12,7 @@
 	--hw-charcoal: var(--wp--preset--color--charcoal, #22262a);
 	--hw-muted: var(--wp--preset--color--muted, #5a5f63);
 	--hw-white: #fff;
+	--hw-error: var(--wp--preset--color--error, #a3321f);
 
 	--hw-display: var(--wp--preset--font-family--display, Georgia, serif);
 	--hw-body: var(--wp--preset--font-family--body, system-ui, sans-serif);
@@ -76,6 +77,24 @@ h4 {
 
 p {
 	text-wrap: pretty;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* Lenis smooth scroll (from lenis/dist/lenis.css). */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+	overflow: hidden;
 }
 
 /* Visible focus on every interactive element. */
