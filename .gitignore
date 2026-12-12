@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+
+# WordPress core, uploads and local data are never committed
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/wp-content/uploads/
+wordpress/wp-content/upgrade/
+wordpress/wp-config.php
+
+# Shopify CLI
+shopify/theme/.shopify/
+
+# Test output
+test-results/
+playwright-report/
