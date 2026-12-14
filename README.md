@@ -14,7 +14,8 @@
 | W3 | Finish picker, estimator, Lenis and GSAP | Done |
 | W4 | Quote funnel and forms | Done |
 | W5 | SEO, structured data, speed, static export | Done |
-| S1 to S5 | Shopify theme | Not started |
+| S1 | Shopify theme foundation (Online Store 2.0) | Done |
+| S2 to S5 | Shopify products, swatches, bundles, filters | Not started |
 
 ## Run it locally
 
@@ -50,6 +51,8 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run lint` | JSON validity, JS syntax, PHP file guards, no external font or tracking calls, `php -l` when PHP is installed, palette contrast |
 | `npm run wp` | WordPress Playground with the theme, plugin and images mounted, seeded with demo content |
 | `npm run images` | Redraws the room illustrations into `assets/images/` |
+| `npm run shopify:check` | Theme Check on `shopify/theme` (fails on errors) |
+| `npm run shopify:dev` | Previews the Shopify theme on your dev store (asks you to log in and pick the store) |
 
 ## Design notes
 
@@ -64,6 +67,18 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 - **Meta:** scope, duration, budget range, before and after images, service area; city intro, neighbourhoods, map link. Edited in plain meta boxes, no ACF, and exposed to the REST API.
 - **Blocks:** hero, trust bar, services cards, feature, before/after slider, process steps, projects grid, reviews, service areas, FAQ (with FAQPage JSON-LD) and call-to-action band. All are rendered in PHP, and one shared editor script builds their settings panels.
 - **Structured data:** city pages output a HomeAndConstructionBusiness that says it is a fictional demo. There are no ratings in any schema.
+
+## Shopify theme (S1)
+
+`shopify/theme` is an Online Store 2.0 theme written from scratch (not Dawn): JSON templates for index, collection, product, cart, page, 404, search, list-collections and password, with header and footer section groups.
+
+- **Header:** menu with keyboard-friendly dropdowns (`<details>`, Escape closes), a mobile menu that works without JavaScript, a search dialog, and a cart link with a live item count.
+- **Cart drawer:** a native `<dialog>` redrawn through the Ajax Cart API and the Section Rendering API (`sections=cart-drawer`), with quantity steppers, remove, and a status message for screen readers. Without JavaScript the cart link and the product form fall back to the cart page.
+- **Settings:** colours (same palette as WordPress, checked by `npm run lint:contrast`), heading and body fonts (Fraunces and Inter bundled in `assets/`, or system fonts), body size, cart drawer or cart page, shipping note, and the link to the remodeling site.
+- **Demo label:** a fixed bar on every page, including the password page, that the theme editor cannot remove.
+- **Test checkout:** the cart page explains the Bogus test gateway (card number `1`). No real payments.
+
+Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -- --store <your-dev-store>.myshopify.com` and sign in when the CLI asks.
 
 ## Credits
 

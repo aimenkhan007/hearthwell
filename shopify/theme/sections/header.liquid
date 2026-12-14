@@ -1,0 +1,151 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign remodeling_url = settings.remodeling_url
+-%}
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    {%- if menu.links.size > 0 -%}
+      <details class="menu-drawer" data-menu-drawer>
+        <summary class="header__icon menu-drawer__toggle">
+          <span class="menu-drawer__open">{% render 'icon', name: 'menu' %}</span>
+          <span class="menu-drawer__close">{% render 'icon', name: 'close' %}</span>
+          <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+        </summary>
+        <nav class="menu-drawer__panel" aria-label="{{ 'sections.header.menu' | t }}">
+          <ul class="menu-drawer__list" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                {%- if link.links.size > 0 -%}
+                  <ul class="menu-drawer__sub" role="list">
+                    {%- for child in link.links -%}
+                      <li><a href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+            {%- if remodeling_url != blank -%}
+              <li class="menu-drawer__cross">
+                <a href="{{ remodeling_url }}">{{ settings.remodeling_label | escape }}</a>
+              </li>
+            {%- endif -%}
+          </ul>
+        </nav>
+      </details>
+    {%- endif -%}
+
+    <div class="brand-wrap">
+      <a class="brand" href="{{ routes.root_url }}">
+        {%- render 'logo' -%}
+        <span class="brand__text">
+          <span class="brand__name">Hearthwell</span>
+          <span class="brand__sub">Supply</span>
+        </span>
+        <span class="visually-hidden">{{ 'sections.header.home' | t }}</span>
+      </a>
+    </div>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="primary-nav" aria-label="{{ 'sections.header.primary' | t }}">
+        <ul class="primary-nav__list" role="list">
+          {%- for link in menu.links -%}
+            <li class="primary-nav__item">
+              {%- if link.links.size > 0 -%}
+                <details class="dropdown" data-dropdown>
+                  <summary class="primary-nav__link{% if link.child_active or link.active %} is-active{% endif %}">
+                    {{- link.title | escape -}}
+                    {%- render 'icon', name: 'chevron' -%}
+                  </summary>
+                  <ul class="dropdown__list" role="list">
+                    {%- for child in link.links -%}
+                      <li>
+                        <a class="dropdown__link" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>
+                          {{- child.title | escape -}}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                    <li>
+                      <a class="dropdown__link dropdown__link--all" href="{{ link.url }}">
+                        {{- 'sections.header.view_all' | t: title: link.title -}}
+                      </a>
+                    </li>
+                  </ul>
+                </details>
+              {%- else -%}
+                <a class="primary-nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>
+                  {{- link.title | escape -}}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="site-header__tools">
+      {%- if remodeling_url != blank -%}
+        <a class="cross-link" href="{{ remodeling_url }}">{{ settings.remodeling_label | escape }}</a>
+      {%- endif -%}
+      <a class="header__icon" href="{{ routes.search_url }}" data-search-open>
+        {%- render 'icon', name: 'search' -%}
+        <span class="visually-hidden">{{ 'sections.header.search' | t }}</span>
+      </a>
+      <a
+        class="header__icon header__cart"
+        id="HeaderCart"
+        href="{{ routes.cart_url }}"
+        data-cart-open
+        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+      >
+        {%- render 'icon', name: 'cart' -%}
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>
+          {{- cart.item_count -}}
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <dialog class="search-dialog" id="SearchDialog" aria-label="{{ 'sections.header.search' | t }}">
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="search-form__label" for="HeaderSearch">{{ 'sections.header.search_label' | t }}</label>
+      <div class="search-form__row">
+        <input
+          class="input search-form__input"
+          id="HeaderSearch"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          autocomplete="off"
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="button">{{ 'sections.header.search_submit' | t }}</button>
+      </div>
+    </form>
+    <button type="button" class="search-dialog__close header__icon" data-dialog-close>
+      {%- render 'icon', name: 'close' -%}
+      <span class="visually-hidden">{{ 'general.close' | t }}</span>
+    </button>
+  </dialog>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "paragraph",
+      "content": "The link to the remodeling site is set in Theme settings > Brand."
+    }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

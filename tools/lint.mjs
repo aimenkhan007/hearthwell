@@ -37,7 +37,8 @@ for (const file of files.filter((f) => extname(f) === '.json')) {
 	}
 }
 
-for (const file of files.filter((f) => extname(f) === '.js' && f.includes('/src/'))) {
+const isThemeJs = (f) => f.includes('/src/') || f.startsWith(join('shopify', 'theme', 'assets'));
+for (const file of files.filter((f) => extname(f) === '.js' && isThemeJs(f))) {
 	try {
 		await esbuild.transform(readFileSync(file, 'utf8'), { loader: 'js', format: 'esm' });
 	} catch (error) {

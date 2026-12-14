@@ -1,0 +1,25 @@
+{%- comment -%} Usage: {% render 'collection-card', collection: collection, heading_level: 'h3' %} {%- endcomment -%}
+{%- assign heading_tag = heading_level | default: 'h3' -%}
+<article class="collection-card">
+  <a class="collection-card__link" href="{{ collection.url }}">
+    <div class="collection-card__media">
+      {%- if collection.featured_image -%}
+        {{
+          collection.featured_image
+          | image_url: width: 720
+          | image_tag:
+            widths: '360, 480, 720',
+            sizes: '(min-width: 1000px) 300px, (min-width: 600px) 33vw, 50vw',
+            loading: 'lazy',
+            alt: ''
+        }}
+      {%- else -%}
+        {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    <{{ heading_tag }} class="collection-card__title">
+      {{- collection.title | escape -}}
+      {%- render 'icon', name: 'arrow' -%}
+    </{{ heading_tag }}>
+  </a>
+</article>

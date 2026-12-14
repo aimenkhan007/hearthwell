@@ -1,0 +1,35 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "intro": "<p>Flooring samples, tile, cabinet hardware and bath fixtures, chosen to go with a Hearthwell remodel.</p>"
+      },
+      "blocks": {
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "samples": {
+          "type": "text",
+          "settings": {
+            "heading": "Samples",
+            "text": "<p>Order up to 5 free samples at a time. Samples are a demo feature: the test checkout charges nothing.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "menu",
+        "samples"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

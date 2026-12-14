@@ -1,0 +1,79 @@
+{%- comment -%}
+  Cart line items, shared by the cart drawer and the cart page.
+  Usage: {% render 'cart-lines', context: 'drawer' %}
+  Works without JavaScript: quantities post as updates[] with the surrounding form,
+  and remove is a plain link. theme.js upgrades both to Ajax Cart API calls.
+{%- endcomment -%}
+<ul class="cart-lines" role="list">
+  {%- for item in cart.items -%}
+    <li class="cart-line" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+      <div class="cart-line__media">
+        {%- if item.image -%}
+          {{
+            item.image
+            | image_url: width: 192
+            | image_tag: width: 96, height: 96, loading: 'lazy', alt: item.image.alt | default: item.product.title
+          }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+      </div>
+
+      <div class="cart-line__details">
+        <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+        {%- endunless -%}
+        {%- for property in item.properties -%}
+          {%- assign first_char = property.first | slice: 0 -%}
+          {%- if property.last != blank and first_char != '_' -%}
+            <p class="cart-line__property">{{ property.first | escape }}: {{ property.last | escape }}</p>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if item.selling_plan_allocation -%}
+          <p class="cart-line__property">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+        {%- endif -%}
+        <div class="cart-line__price">
+          {%- if item.original_line_price != item.final_line_price -%}
+            <span class="visually-hidden">{{ 'products.price.sale' | t }}</span>
+            <span>{{ item.final_line_price | money }}</span>
+            <s class="price__was">{{ item.original_line_price | money }}</s>
+          {%- else -%}
+            <span>{{ item.final_line_price | money }}</span>
+          {%- endif -%}
+        </div>
+
+        <div class="cart-line__actions">
+          {%- assign qty_id = 'Quantity-' | append: context | append: '-' | append: forloop.index -%}
+          <label class="visually-hidden" for="{{ qty_id }}">
+            {{- 'cart.quantity_for' | t: title: item.product.title -}}
+          </label>
+          <div class="qty" data-qty>
+            <button type="button" class="qty__btn" data-qty-step="-1" aria-label="{{ 'cart.decrease' | t: title: item.product.title }}" hidden>
+              {%- render 'icon', name: 'minus' -%}
+            </button>
+            <input
+              class="qty__input"
+              type="number"
+              id="{{ qty_id }}"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+              {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+              step="{{ item.variant.quantity_rule.increment | default: 1 }}"
+              inputmode="numeric"
+              data-line-input="{{ forloop.index }}"
+            >
+            <button type="button" class="qty__btn" data-qty-step="1" aria-label="{{ 'cart.increase' | t: title: item.product.title }}" hidden>
+              {%- render 'icon', name: 'plus' -%}
+            </button>
+          </div>
+          <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-line-remove="{{ forloop.index }}">
+            {%- render 'icon', name: 'trash' -%}
+            <span class="visually-hidden">{{ 'cart.remove_title' | t: title: item.product.title }}</span>
+          </a>
+        </div>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

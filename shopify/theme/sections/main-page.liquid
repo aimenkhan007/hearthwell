@@ -1,0 +1,12 @@
+<article class="container container--narrow page">
+  <h1 class="page-head__title">{{ page.title | escape }}</h1>
+  <div class="rte">{{ page.content }}</div>
+</article>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "section-main-page"
+}
+{% endschema %}

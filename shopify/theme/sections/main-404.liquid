@@ -1,0 +1,21 @@
+<div class="container container--narrow not-found">
+  <p class="eyebrow">404</p>
+  <h1 class="page-head__title">{{ 'templates.404.title' | t }}</h1>
+  <p>{{ 'templates.404.body' | t }}</p>
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="search-form__label" for="NotFoundSearch">{{ 'sections.header.search_label' | t }}</label>
+    <div class="search-form__row">
+      <input class="input" id="NotFoundSearch" type="search" name="q" autocomplete="off">
+      <button type="submit" class="button">{{ 'sections.header.search_submit' | t }}</button>
+    </div>
+  </form>
+  <p><a class="text-link" href="{{ routes.all_products_collection_url }}">{{ 'collections.view_all' | t }}</a></p>
+</div>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "class": "section-main-404"
+}
+{% endschema %}

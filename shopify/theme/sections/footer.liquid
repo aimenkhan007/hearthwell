@@ -1,0 +1,97 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="brand brand--footer" href="{{ routes.root_url }}">
+        {%- render 'logo' -%}
+        <span class="brand__text">
+          <span class="brand__name">Hearthwell</span>
+          <span class="brand__sub">Supply</span>
+        </span>
+      </a>
+      {%- if section.settings.intro != blank -%}
+        <div class="site-footer__intro">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'menu' -%}
+          {%- if block.settings.menu.links.size > 0 -%}
+            <nav class="site-footer__col" aria-labelledby="FooterHeading-{{ block.id }}" {{ block.shopify_attributes }}>
+              <h2 class="site-footer__heading" id="FooterHeading-{{ block.id }}">{{ block.settings.heading | escape }}</h2>
+              <ul class="site-footer__links" role="list">
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+        {%- when 'text' -%}
+          <div class="site-footer__col" {{ block.shopify_attributes }}>
+            <h2 class="site-footer__heading">{{ block.settings.heading | escape }}</h2>
+            <div class="site-footer__text">{{ block.settings.text }}</div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
+
+    {%- if settings.remodeling_url != blank -%}
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">{{ 'sections.footer.sister_heading' | t }}</h2>
+        <p class="site-footer__text">{{ 'sections.footer.sister_text' | t }}</p>
+        <a class="site-footer__cta" href="{{ settings.remodeling_url }}">
+          {{- settings.remodeling_label | escape -}}
+          {%- render 'icon', name: 'arrow' -%}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="container site-footer__legal">
+    <p class="site-footer__demo">
+      <strong>{{ 'general.demo.label' | t }}.</strong>
+      {{ 'general.demo.attribution' | t }}
+    </p>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ 'sections.footer.test_checkout' | t }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>Flooring samples, tile, cabinet hardware and bath fixtures, chosen to go with a Hearthwell remodel.</p>"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Samples" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Order up to 5 free samples at a time. Samples are a demo feature: the test checkout charges nothing.</p>"
+        }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["footer"] }
+}
+{% endschema %}

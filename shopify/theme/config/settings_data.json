@@ -1,0 +1,23 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_forest": "#1F3D36",
+      "color_forest_deep": "#16302A",
+      "color_cream": "#F7F1E6",
+      "color_sand": "#E8DCC8",
+      "color_clay": "#C4693D",
+      "color_clay_dark": "#A4512B",
+      "color_clay_light": "#F2C9AE",
+      "color_clay_deep": "#8F4424",
+      "color_charcoal": "#22262A",
+      "color_muted": "#5A5F63",
+      "color_error": "#A3321F",
+      "type_heading": "fraunces",
+      "type_body": "inter",
+      "type_body_size": 18,
+      "cart_type": "drawer",
+      "remodeling_label": "Remodeling services"
+    }
+  }
+}

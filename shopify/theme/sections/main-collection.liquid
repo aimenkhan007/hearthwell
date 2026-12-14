@@ -1,0 +1,63 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="container collection" data-section-id="{{ section.id }}">
+  <header class="page-head">
+    <h1 class="page-head__title">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="page-head__intro rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="collection__bar">
+      <p class="collection__count" role="status">
+        {{- 'collections.count' | t: count: collection.products_count -}}
+      </p>
+      {%- if section.settings.show_sort -%}
+        <form class="sort" method="get" data-sort-form>
+          {%- for filter in collection.filters -%}
+            {%- for value in filter.active_values -%}
+              <input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">
+            {%- endfor -%}
+          {%- endfor -%}
+          <label class="sort__label" for="SortBy-{{ section.id }}">{{ 'collections.sort_by' | t }}</label>
+          <select class="input sort__select" id="SortBy-{{ section.id }}" name="sort_by" data-sort-select>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>
+                {{- option.name | escape -}}
+              </option>
+            {%- endfor -%}
+          </select>
+          <button type="submit" class="button button--small" data-sort-submit>{{ 'collections.apply' | t }}</button>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <ul class="product-grid" role="list">
+        {%- for product in collection.products -%}
+          <li>{% render 'product-card', product: product, heading_level: 'h2' %}</li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {%- else -%}
+      <div class="empty-state">
+        <p>{{ 'collections.empty' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'collections.view_all' | t }}</a>
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product grid",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sorting", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,53 @@
+{%- comment -%}
+  Rendered once in layout/theme.liquid and re-rendered through the Section Rendering API
+  (/cart/*.js with sections=cart-drawer) after every cart change.
+  A native <dialog> gives focus containment, Escape to close and an inert page behind it.
+{%- endcomment -%}
+<dialog class="cart-drawer" id="CartDrawer" aria-labelledby="CartDrawerTitle" data-cart-drawer>
+  <div class="cart-drawer__inner" data-cart-drawer-body data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}">
+    <div class="cart-drawer__head">
+      <h2 class="cart-drawer__title" id="CartDrawerTitle">
+        {{- 'cart.title' | t }}
+        <span class="cart-drawer__count">({{ cart.item_count }})</span>
+      </h2>
+      <button type="button" class="header__icon" data-dialog-close>
+        {%- render 'icon', name: 'close' -%}
+        <span class="visually-hidden">{{ 'cart.close' | t }}</span>
+      </button>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form class="cart-drawer__form" action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" data-cart-form>
+        <div class="cart-drawer__lines">
+          {% render 'cart-lines', context: 'drawer' %}
+        </div>
+
+        <div class="cart-drawer__foot">
+          <p class="cart-total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </p>
+          {%- if settings.cart_shipping_note != blank -%}
+            <p class="cart-note">{{ settings.cart_shipping_note | escape }}</p>
+          {%- endif -%}
+          <button type="submit" name="checkout" class="button button--full">{{ 'cart.checkout' | t }}</button>
+          <a class="button button--ghost button--full" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart-drawer__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "tag": "div",
+  "class": "section-cart-drawer",
+  "settings": []
+}
+{% endschema %}

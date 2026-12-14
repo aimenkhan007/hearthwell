@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Hearthwell Supply",
+        "heading": "Materials for a calm, well-made home",
+        "text": "<p>Flooring, tile, cabinet hardware and bath fixtures. Order free samples first, then buy with confidence.</p>",
+        "button_label": "Shop materials",
+        "button2_label": "Order free samples"
+      }
+    },
+    "rooms": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "Shop by room",
+        "text": "Start with the room you are working on."
+      },
+      "blocks": {
+        "r1": {
+          "type": "collection"
+        },
+        "r2": {
+          "type": "collection"
+        },
+        "r3": {
+          "type": "collection"
+        },
+        "r4": {
+          "type": "collection"
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "samples": {
+      "type": "cta-strip",
+      "settings": {
+        "tone": "sand",
+        "eyebrow": "Free samples",
+        "heading": "See it in your own light first",
+        "text": "<p>Order up to 5 free samples of flooring and tile. Hold them against your cabinets before you decide.</p>",
+        "button_label": "Order free samples"
+      }
+    },
+    "best": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Best sellers",
+        "limit": 4
+      }
+    },
+    "bundle": {
+      "type": "image-with-text",
+      "settings": {
+        "eyebrow": "Room kits",
+        "heading": "Build a room kit in four choices",
+        "text": "<p>Pick a powder room or kitchen refresh kit, choose one item per category and add the lot in one go. You see the running total as you build.</p>",
+        "button_label": "Build a kit"
+      }
+    },
+    "trust": {
+      "type": "trust-row",
+      "settings": {
+        "heading": "Ordering from Hearthwell Supply"
+      },
+      "blocks": {
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery",
+            "text": "Demo policy: samples ship in 2 to 4 working days."
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "Demo policy: unopened boxes can be returned within 30 days."
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "swatch",
+            "title": "Samples",
+            "text": "Up to 5 free samples per order, no charge at the test checkout."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "rooms",
+    "samples",
+    "best",
+    "bundle",
+    "trust"
+  ]
+}

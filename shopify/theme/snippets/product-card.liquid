@@ -1,0 +1,31 @@
+{%- comment -%}
+  Usage: {% render 'product-card', product: product, heading_level: 'h3' %}
+  The whole card is one link; the heading carries the name.
+{%- endcomment -%}
+{%- assign heading_tag = heading_level | default: 'h3' -%}
+<article class="product-card">
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__media">
+      {%- if product.featured_media -%}
+        {{
+          product.featured_media
+          | image_url: width: 720
+          | image_tag:
+            widths: '240, 360, 480, 720',
+            sizes: '(min-width: 1000px) 280px, (min-width: 600px) 33vw, 50vw',
+            loading: 'lazy',
+            alt: product.featured_media.alt | default: product.title
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+      {%- if product.available == false -%}
+        <span class="badge badge--muted">{{ 'products.card.sold_out' | t }}</span>
+      {%- endif -%}
+    </div>
+    <div class="product-card__body">
+      <{{ heading_tag }} class="product-card__title">{{ product.title | escape }}</{{ heading_tag }}>
+      {% render 'price', product: product %}
+    </div>
+  </a>
+</article>

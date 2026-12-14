@@ -1,0 +1,21 @@
+<div class="container">
+  <header class="page-head">
+    <h1 class="page-head__title">{{ section.settings.title | escape }}</h1>
+  </header>
+  <ul class="collection-grid" role="list">
+    {%- for collection in collections -%}
+      <li>{% render 'collection-card', collection: collection, heading_level: 'h2' %}</li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop all collections" }
+  ]
+}
+{% endschema %}

@@ -17,13 +17,16 @@
     "export": "npm run build && node tools/export.mjs",
     "serve": "node tools/serve.mjs",
     "lighthouse": "node tools/lighthouse.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "shopify:check": "shopify theme check --path shopify/theme --fail-level error",
+    "shopify:dev": "shopify theme dev --path shopify/theme"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/inter": "^5.3.2",
     "@playwright/test": "^1.66.0",
+    "@shopify/cli": "^5.2.4",
     "@wp-playground/cli": "^3.1.68",
     "esbuild": "^0.28.2",
     "lighthouse": "^13.8.0",

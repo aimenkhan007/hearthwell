@@ -1,0 +1,59 @@
+<div class="container search-page">
+  <header class="page-head">
+    <h1 class="page-head__title">
+      {%- if search.performed -%}
+        {{ 'templates.search.results_for' | t: terms: search.terms }}
+      {%- else -%}
+        {{ 'templates.search.title' | t }}
+      {%- endif -%}
+    </h1>
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="search-form__label" for="SearchPage">{{ 'sections.header.search_label' | t }}</label>
+      <div class="search-form__row">
+        <input class="input" id="SearchPage" type="search" name="q" value="{{ search.terms | escape }}" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="button">{{ 'sections.header.search_submit' | t }}</button>
+      </div>
+    </form>
+  </header>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.per_page -%}
+      <p class="collection__count" role="status">{{ 'templates.search.count' | t: count: search.results_count }}</p>
+      {%- if search.results_count > 0 -%}
+        <ul class="product-grid" role="list">
+          {%- for item in search.results -%}
+            <li>
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item, heading_level: 'h2' %}
+              {%- else -%}
+                <article class="result-card">
+                  <a class="result-card__link" href="{{ item.url }}">
+                    <h2 class="product-card__title">{{ item.title | escape }}</h2>
+                    <p>{{ item.content | strip_html | truncatewords: 24 }}</p>
+                  </a>
+                </article>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <div class="empty-state">
+          <p>{{ 'templates.search.none' | t }}</p>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

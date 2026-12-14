@@ -1,0 +1,122 @@
+{
+  "general": {
+    "demo": {
+      "label": "Demo company, fictional brand",
+      "detail": "Test checkout only: no real orders, payments or deliveries.",
+      "attribution": "Independent demo inspired by remodeling and flooring sites I built for clients. I rebuilt the idea from scratch with a custom theme."
+    },
+    "meta": {
+      "tagged": "tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "close": "Close"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "primary": "Main",
+      "home": "Hearthwell Supply home",
+      "view_all": "All {{ title }}",
+      "search": "Search",
+      "search_label": "Search the shop",
+      "search_submit": "Search",
+      "cart_count": {
+        "one": "Cart, {{ count }} item",
+        "other": "Cart, {{ count }} items"
+      }
+    },
+    "footer": {
+      "sister_heading": "Planning a remodel?",
+      "sister_text": "Hearthwell Remodeling plans and builds kitchens, bathrooms and floors (same fictional brand).",
+      "test_checkout": "Checkout uses Shopify's test gateway."
+    },
+    "collection_list": {
+      "placeholder": "Choose a collection"
+    },
+    "featured_collection": {
+      "view_all": "View all",
+      "placeholder": "Product name"
+    }
+  },
+  "products": {
+    "price": {
+      "sale": "Sale price",
+      "regular": "Regular price",
+      "from": "From {{ price }}"
+    },
+    "card": {
+      "sold_out": "Sold out"
+    },
+    "quantity": "Quantity",
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "choose": "Choose an option"
+  },
+  "collections": {
+    "count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "sort_by": "Sort by",
+    "apply": "Apply",
+    "empty": "No products in this collection yet.",
+    "view_all": "Browse all products"
+  },
+  "cart": {
+    "title": "Your cart",
+    "close": "Close cart",
+    "subtotal": "Subtotal",
+    "checkout": "Check out",
+    "view": "View cart",
+    "update": "Update cart",
+    "note": "Order note",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "quantity_for": "Quantity for {{ title }}",
+    "decrease": "Decrease quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}",
+    "remove_title": "Remove {{ title }}",
+    "test": {
+      "title": "Test checkout",
+      "body": "This demo store uses Shopify's Bogus test gateway. At checkout, enter 1 as the card number, any future expiry date, any security code and the name Bogus Gateway. No money moves."
+    },
+    "status": {
+      "added": "Added to your cart.",
+      "updated": "Cart updated.",
+      "removed": "Removed from your cart.",
+      "error": "Something went wrong. Please try again."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "body": "The page you were looking for is not here. Try a search or browse the shop."
+    },
+    "search": {
+      "title": "Search",
+      "results_for": "Results for \"{{ terms }}\"",
+      "count": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      },
+      "none": "Nothing matched. Try a shorter word, like oak or brass."
+    },
+    "password": {
+      "title": "Opening soon",
+      "body": "This demo store is password protected. The password is on the portfolio page.",
+      "label": "Store password",
+      "enter": "Enter",
+      "error": "That password did not work."
+    }
+  }
+}
