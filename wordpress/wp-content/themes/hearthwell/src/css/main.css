@@ -9,6 +9,7 @@
 	--hw-clay: var(--wp--preset--color--clay, #c4693d);
 	--hw-clay-dark: var(--wp--preset--color--clay-dark, #a4512b);
 	--hw-clay-light: var(--wp--preset--color--clay-light, #f2c9ae);
+	--hw-clay-deep: var(--wp--preset--color--clay-deep, #8f4424);
 	--hw-charcoal: var(--wp--preset--color--charcoal, #22262a);
 	--hw-muted: var(--wp--preset--color--muted, #5a5f63);
 	--hw-white: #fff;
@@ -1129,4 +1130,64 @@ html.drawer-open {
 	.card:hover .card__media img {
 		transform: none;
 	}
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.5rem;
+	margin: 0 0 1.25rem;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9375rem;
+	color: var(--hw-muted);
+}
+
+.breadcrumbs li + li::before {
+	content: "/";
+	content: "/" / "";
+	margin-right: 0.5rem;
+	color: var(--hw-muted);
+}
+
+.breadcrumbs a {
+	color: var(--hw-forest);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+.breadcrumbs a:hover {
+	text-decoration-thickness: 2px;
+}
+
+.breadcrumbs [aria-current="page"] {
+	color: var(--hw-charcoal);
+}
+
+.breadcrumb-bar {
+	padding-top: 1.25rem;
+}
+
+.breadcrumb-bar .breadcrumbs ol {
+	margin-bottom: 0;
+}
+
+/* ---------- With and without JavaScript ----------
+   header.php adds .js to <html> before anything paints. Parts that only work with
+   JavaScript are hidden without it, and shown from the first paint with it, so the
+   page does not jump when the scripts start. */
+
+html:not(.js) [data-estimator],
+html:not(.js) [data-project-filter],
+html:not(.js) [data-q-progress] {
+	display: none;
+}
+
+/* The quote form shows one step at a time once its script runs; show only the first
+   step before that too. */
+html.js .hw-quote:not(.is-enhanced) .hw-est__step:not([data-step="0"]) {
+	display: none;
 }

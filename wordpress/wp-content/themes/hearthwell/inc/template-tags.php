@@ -37,6 +37,7 @@ function hearthwell_page_header( $title, $eyebrow = '', $intro = '' ) {
 	?>
 	<header class="page-header">
 		<div class="container">
+			<?php hearthwell_breadcrumbs(); ?>
 			<?php if ( $eyebrow ) : ?>
 				<p class="eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
 			<?php endif; ?>
@@ -102,4 +103,28 @@ function hearthwell_cta_band() {
 		}
 	}
 	get_template_part( 'template-parts/cta-band' );
+}
+
+/**
+ * Visible breadcrumbs, from the same trail as the BreadcrumbList structured data
+ * (hearthwell-core). Nothing on the home page or when the plugin is off.
+ */
+function hearthwell_breadcrumbs() {
+	if ( ! function_exists( 'hearthwell_core_breadcrumbs' ) ) {
+		return;
+	}
+	$trail = hearthwell_core_breadcrumbs();
+	if ( count( $trail ) < 2 ) {
+		return;
+	}
+	$last = count( $trail ) - 1;
+	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'hearthwell' ) . '"><ol>';
+	foreach ( $trail as $i => $crumb ) {
+		if ( $i === $last ) {
+			printf( '<li><span aria-current="page">%s</span></li>', esc_html( $crumb['name'] ) );
+		} else {
+			printf( '<li><a href="%s">%s</a></li>', esc_url( $crumb['url'] ), esc_html( $crumb['name'] ) );
+		}
+	}
+	echo '</ol></nav>';
 }

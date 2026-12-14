@@ -19,3 +19,7 @@ shopify/theme/.shopify/
 # Test output
 test-results/
 playwright-report/
+
+# Static export and reports (rebuilt by npm run export / npm run lighthouse)
+static/
+lighthouse-reports/

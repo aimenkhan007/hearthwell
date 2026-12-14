@@ -42,10 +42,22 @@ remove_action( 'wp_print_styles', 'print_emoji_styles' );
 remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 remove_action( 'admin_print_styles', 'print_emoji_styles' );
 
-// Less noise in <head>.
+// Less noise in <head>. There is no blog, so no feeds; the REST API and oEmbed still
+// work, they are just not advertised on every page (they do not exist on the static copy).
 remove_action( 'wp_head', 'wp_generator' );
 remove_action( 'wp_head', 'wlwmanifest_link' );
 remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'feed_links', 2 );
+remove_action( 'wp_head', 'feed_links_extra', 3 );
+remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
+remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+
+// No dns-prefetch hints: every file comes from our own host, which the browser is
+// already connected to.
+add_filter( 'wp_resource_hints', fn( $urls, $type ) => 'dns-prefetch' === $type ? array() : $urls, 10, 2 );
 
 /**
  * Body classes used by the stylesheet.

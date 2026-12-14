@@ -24,6 +24,8 @@ const pairs = [
   ['white', 'clay-dark', 'primary button text'],
   ['clay-dark', 'cream', 'accent text, eyebrow labels'],
   ['clay-dark', 'white', 'accent text on cards'],
+  ['clay-deep', 'sand', 'eyebrow labels on sand sections'],
+  ['clay-deep', 'clay-light', 'accent text on the demo banner and disclaimers'],
   ['charcoal', 'clay-light', 'demo banner text'],
   ['muted', 'cream', 'secondary text'],
   ['muted', 'white', 'secondary text on cards; input and checkbox borders (needs 3:1)'],

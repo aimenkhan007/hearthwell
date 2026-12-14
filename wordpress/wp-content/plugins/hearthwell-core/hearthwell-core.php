@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Hearthwell Core
  * Description: Content model for the Hearthwell demo (fictional brand): projects, service areas, custom blocks, structured data and a demo content seed.
- * Version: 0.3.0
+ * Version: 0.4.0
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * License: GPL-2.0-or-later
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'HEARTHWELL_CORE_VERSION', '0.3.0' );
+define( 'HEARTHWELL_CORE_VERSION', '0.4.0' );
 define( 'HEARTHWELL_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HEARTHWELL_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -22,6 +22,7 @@ require HEARTHWELL_CORE_DIR . 'includes/post-types.php';
 require HEARTHWELL_CORE_DIR . 'includes/meta.php';
 require HEARTHWELL_CORE_DIR . 'includes/meta-boxes.php';
 require HEARTHWELL_CORE_DIR . 'includes/blocks.php';
+require HEARTHWELL_CORE_DIR . 'includes/seo.php';
 require HEARTHWELL_CORE_DIR . 'includes/schema.php';
 require HEARTHWELL_CORE_DIR . 'includes/forms.php';
 

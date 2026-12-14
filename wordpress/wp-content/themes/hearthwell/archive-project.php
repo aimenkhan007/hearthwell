@@ -4,7 +4,7 @@
  *
  * Filtering happens in the browser (src/js/project-filter.js): every project is on
  * the page, so it also works on the static export. Without JavaScript the filter
- * bar stays hidden and all projects show.
+ * bar stays hidden (CSS, html:not(.js)) and all projects show.
  *
  * @package Hearthwell
  */
@@ -27,7 +27,7 @@ $hw_groups = array(
 <section class="section section--projects">
 	<div class="container">
 		<?php if ( have_posts() ) : ?>
-			<div class="filter-bar" data-project-filter hidden>
+			<div class="filter-bar" data-project-filter>
 				<?php foreach ( $hw_groups as $hw_key => $hw_group ) : ?>
 					<?php
 					$hw_terms = taxonomy_exists( $hw_group['taxonomy'] ) ? get_terms( array( 'taxonomy' => $hw_group['taxonomy'], 'hide_empty' => true ) ) : array();

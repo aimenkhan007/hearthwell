@@ -10,8 +10,10 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'add_meta_boxes',
 	function () {
-		add_meta_box( 'hw-project-details', __( 'Project details', 'hearthwell-core' ), 'hearthwell_core_render_meta_box', 'project', 'normal', 'high' );
-		add_meta_box( 'hw-area-details', __( 'Service area details', 'hearthwell-core' ), 'hearthwell_core_render_meta_box', 'service_area', 'normal', 'high' );
+		$seo = array_keys( hearthwell_core_seo_fields() );
+		add_meta_box( 'hw-project-details', __( 'Project details', 'hearthwell-core' ), 'hearthwell_core_render_meta_box', 'project', 'normal', 'high', array( 'skip' => $seo ) );
+		add_meta_box( 'hw-area-details', __( 'Service area details', 'hearthwell-core' ), 'hearthwell_core_render_meta_box', 'service_area', 'normal', 'high', array( 'skip' => $seo ) );
+		add_meta_box( 'hw-seo', __( 'Search and sharing', 'hearthwell-core' ), 'hearthwell_core_render_meta_box', array( 'page', 'project', 'service_area' ), 'normal', 'low', array( 'only' => $seo ) );
 	}
 );
 
@@ -19,7 +21,7 @@ add_action(
 	'admin_enqueue_scripts',
 	function ( $hook ) {
 		$screen = get_current_screen();
-		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( 'project', 'service_area' ), true ) ) {
+		if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || ! in_array( $screen->post_type, array( 'page', 'project', 'service_area' ), true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -32,10 +34,23 @@ add_action(
  * Renders the meta box fields for the current post type.
  *
  * @param WP_Post $post Post being edited.
+ * @param array   $box  Meta box, with optional args 'only' or 'skip' (field keys).
  */
-function hearthwell_core_render_meta_box( $post ) {
+function hearthwell_core_render_meta_box( $post, $box = array() ) {
 	$fields = hearthwell_core_meta_fields()[ $post->post_type ] ?? array();
-	wp_nonce_field( 'hw_meta_save', 'hw_meta_nonce' );
+	$args   = $box['args'] ?? array();
+	if ( ! empty( $args['only'] ) ) {
+		$fields = array_intersect_key( $fields, array_flip( $args['only'] ) );
+	}
+	if ( ! empty( $args['skip'] ) ) {
+		$fields = array_diff_key( $fields, array_flip( $args['skip'] ) );
+	}
+	// One nonce per form, whichever box prints first.
+	static $nonce_done = false;
+	if ( ! $nonce_done ) {
+		wp_nonce_field( 'hw_meta_save', 'hw_meta_nonce' );
+		$nonce_done = true;
+	}
 
 	foreach ( $fields as $key => [ $type, $label, $input ] ) {
 		$value = get_post_meta( $post->ID, $key, true );

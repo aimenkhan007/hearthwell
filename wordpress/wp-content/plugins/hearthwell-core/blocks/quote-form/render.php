@@ -95,7 +95,7 @@ $hw_error = function ( $key ) use ( $hw_f ) {
 		<?php echo hearthwell_core_section_head( $attributes, $hw_id ); // phpcs:ignore ?>
 
 		<div class="hw-est hw-quote" data-quote data-config="<?php echo esc_attr( wp_json_encode( $hw_q ) ); ?>">
-			<ol class="hw-est__progress" aria-label="<?php esc_attr_e( 'Quote request progress', 'hearthwell-core' ); ?>" data-q-progress hidden>
+			<ol class="hw-est__progress" aria-label="<?php esc_attr_e( 'Quote request progress', 'hearthwell-core' ); ?>" data-q-progress>
 				<?php foreach ( $hw_steps as $hw_i => $hw_label ) : ?>
 					<li class="hw-est__progress-item" data-progress="<?php echo (int) $hw_i; ?>"><span class="hw-est__progress-num" aria-hidden="true"><?php echo (int) $hw_i + 1; ?></span> <?php echo esc_html( $hw_label ); ?></li>
 				<?php endforeach; ?>

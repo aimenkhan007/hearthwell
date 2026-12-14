@@ -26,3 +26,8 @@ Read `docs/BUILD_GUIDE.md` before any work. It is the spec.
 - `npm run dev` rebuilds on change.
 - `npm run lint` runs PHP-free checks: JS syntax via esbuild, JSON validity, palette contrast.
 - `npm run wp` starts WordPress Playground on http://127.0.0.1:9400 with the theme and plugin mounted (no LocalWP or PHP needed).
+- `npm run og` makes the Open Graph images in `hearthwell-core/assets/og/`.
+- `npm run export` builds the static copy in `static/` (logged-out Playground, crawled); `SITE_URL` sets its address.
+- `npm run serve` serves `static/` on http://localhost:8080 like Cloudflare Pages.
+- `npm test` runs the Playwright tests (SEO, structured data, axe) against the static copy.
+- `npm run lighthouse` runs Lighthouse on the static copy and writes `docs/lighthouse/`.

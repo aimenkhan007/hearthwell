@@ -6,7 +6,8 @@
  *
  * Prices come from data/estimator.json, which is also printed below as the
  * "How we calculate this" table, so the estimate is fully transparent.
- * Without JavaScript the steps stay hidden and the table remains.
+ * Without JavaScript the steps are hidden by CSS (html:not(.js)) and the table remains;
+ * with it they show from the first paint, so nothing jumps when the script starts.
  *
  * @package HearthwellCore
  * @var array $attributes Block attributes.
@@ -31,7 +32,7 @@ $hw_steps = array(
 	<div class="container">
 		<?php echo hearthwell_core_section_head( $attributes, $hw_id ); // phpcs:ignore ?>
 
-		<div class="hw-est" data-estimator data-config="<?php echo esc_attr( wp_json_encode( $hw_cfg ) ); ?>" hidden>
+		<div class="hw-est" data-estimator data-config="<?php echo esc_attr( wp_json_encode( $hw_cfg ) ); ?>">
 			<ol class="hw-est__progress" aria-label="<?php esc_attr_e( 'Estimator progress', 'hearthwell-core' ); ?>">
 				<?php foreach ( $hw_steps as $hw_i => $hw_label ) : ?>
 					<li class="hw-est__progress-item" data-progress="<?php echo (int) $hw_i; ?>"><span class="hw-est__progress-num" aria-hidden="true"><?php echo (int) $hw_i + 1; ?></span> <?php echo esc_html( $hw_label ); ?></li>

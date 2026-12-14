@@ -13,7 +13,7 @@
 | W2 | Content model, 11 blocks, demo content seed | Done |
 | W3 | Finish picker, estimator, Lenis and GSAP | Done |
 | W4 | Quote funnel and forms | Done |
-| W5 | SEO and speed | Next |
+| W5 | SEO, structured data, speed, static export | Done |
 | S1 to S5 | Shopify theme | Not started |
 
 ## Run it locally
@@ -96,3 +96,23 @@ The forms post from the browser to a free form service, so they also work on the
 For `npm run wp`, copy `.env.example` to `.env` (git-ignored) and fill it in, or set the variables in your shell. On a normal WordPress install, set them as environment variables or as constants in `wp-config.php`.
 
 With no endpoint set, the forms run in **demo mode**: they validate and show the thank-you page, but nothing leaves the browser. The note under each form and the thank-you page say which mode is on.
+
+## SEO, structured data and speed (W5)
+
+- **Titles and descriptions**: every page has its own, written for search (the "Search and sharing" box on pages, projects and service areas; meta `hw_seo_title` and `hw_seo_description`). Every description says the company is fictional. `tests/seo.spec.mjs` checks length and uniqueness on every page in the sitemap.
+- **Sharing**: Open Graph and Twitter tags, with a 1200x630 card per page made by `npm run og` (Chrome renders each card with the brand fonts; each one carries the demo label).
+- **Structured data**: one JSON-LD graph per page with the business (`HomeAndConstructionBusiness`, described as a fictional demo), the website, the page, breadcrumbs, a `Service` on each service page and per trade on city pages, and `FAQPage` from FAQ blocks. No ratings, reviews or prices.
+- **Breadcrumbs**: shown on every page below the home page, from the same trail as the structured data.
+- **Sitemap and robots**: WordPress core sitemap without user and taxonomy lists, plus the `/projects/` page; the thank-you page and taxonomy lists are `noindex`.
+- **Speed**: WebP images with `srcset`, `sizes`, width and height; the hero image loads first (`fetchpriority="high"`), the rest lazily. Fonts are self-hosted and preloaded. The animation code (Lenis, GSAP) loads after the page is idle, and never with reduced motion. No jQuery, emoji script, feeds, oEmbed or REST links on the front end.
+
+### Static export
+
+`npm run export` starts a logged-out WordPress Playground, crawls the site from the home page and the sitemap, and writes a plain HTML copy to `static/` (pages, CSS, JS, fonts, images, sitemap, `robots.txt`, `404.html` and a Cloudflare `_headers` file). Set `SITE_URL` to the address the copy will live at. `npm run serve` serves it on http://localhost:8080.
+
+The build guide suggests the Simply Static plugin. This script does the same job from npm, without an admin screen, so the export can be repeated exactly.
+
+### Tests and Lighthouse
+
+- `npm test`: Playwright on the static copy. Checks titles, descriptions, canonical URLs, Open Graph, structured data, breadcrumbs, the demo label, robots, sitemap, 404, unique city intros, image loading, reduced motion, and axe (WCAG 2.2 AA) on the key pages, including the estimator result and the quote form's error state.
+- `npm run lighthouse`: mobile and desktop, results in [docs/lighthouse](docs/lighthouse/README.md).

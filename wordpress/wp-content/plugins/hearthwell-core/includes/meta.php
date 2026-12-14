@@ -8,12 +8,24 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Search and sharing fields, shared by pages, projects and service areas.
+ *
+ * @return array<string, array{0:string,1:string,2:string}>
+ */
+function hearthwell_core_seo_fields() {
+	return array(
+		'hw_seo_title'       => array( 'string', __( 'Search title (optional; about 60 characters; the site name is not added)', 'hearthwell-core' ), 'text' ),
+		'hw_seo_description' => array( 'string', __( 'Search description (about 120 to 155 characters; also used when the page is shared)', 'hearthwell-core' ), 'textarea' ),
+	);
+}
+
+/**
  * Meta fields per post type: key => [type, label, input].
  *
  * @return array<string, array<string, array{0:string,1:string,2:string}>>
  */
 function hearthwell_core_meta_fields() {
-	return array(
+	$fields = array(
 		'project'      => array(
 			'hw_scope'        => array( 'string', __( 'Scope of work', 'hearthwell-core' ), 'textarea' ),
 			'hw_duration'     => array( 'string', __( 'Duration (for example 6 weeks)', 'hearthwell-core' ), 'text' ),
@@ -28,7 +40,13 @@ function hearthwell_core_meta_fields() {
 			'hw_neighbourhoods' => array( 'string', __( 'Neighbourhoods (one per line)', 'hearthwell-core' ), 'textarea' ),
 			'hw_map_url'        => array( 'string', __( 'Map link (leave empty for fictional places)', 'hearthwell-core' ), 'url' ),
 		),
+		'page'         => array(),
 	);
+	// Every public type gets the search and sharing fields.
+	foreach ( $fields as $post_type => $list ) {
+		$fields[ $post_type ] = $list + hearthwell_core_seo_fields();
+	}
+	return $fields;
 }
 
 add_action(

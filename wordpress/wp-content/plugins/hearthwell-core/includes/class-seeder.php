@@ -302,6 +302,7 @@ class Hearthwell_Core_Seeder {
 					'post_content' => $content,
 					'menu_order'   => $page['order'] ?? 0,
 					'post_parent'  => isset( $page['parent'] ) ? (int) get_page_by_path( $page['parent'] )?->ID : 0,
+					'meta_input'   => $page['meta'] ?? array(),
 				)
 			);
 			if ( 'home' === $page['slug'] ) {

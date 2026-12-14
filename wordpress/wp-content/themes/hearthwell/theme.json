@@ -20,6 +20,7 @@
 				{ "slug": "sand", "name": "Sand", "color": "#E8DCC8" },
 				{ "slug": "clay", "name": "Clay (decorative only)", "color": "#C4693D" },
 				{ "slug": "clay-dark", "name": "Clay (buttons and accent text)", "color": "#A4512B" },
+				{ "slug": "clay-deep", "name": "Clay deep (accent text on sand)", "color": "#8F4424" },
 				{ "slug": "clay-light", "name": "Clay light", "color": "#F2C9AE" },
 				{ "slug": "charcoal", "name": "Charcoal", "color": "#22262A" },
 				{ "slug": "muted", "name": "Muted text", "color": "#5A5F63" },

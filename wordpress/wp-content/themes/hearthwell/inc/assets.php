@@ -59,3 +59,19 @@ add_action(
 	},
 	1
 );
+
+/**
+ * Site icons (own work, from the logo mark). Without them browsers ask for
+ * /favicon.ico, which does not exist, and log an error.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( has_site_icon() ) {
+			return; // An icon chosen in the Customizer wins.
+		}
+		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( HEARTHWELL_URI . '/assets/icons/favicon.svg' ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( HEARTHWELL_URI . '/assets/icons/apple-touch-icon.png' ) );
+	},
+	3
+);

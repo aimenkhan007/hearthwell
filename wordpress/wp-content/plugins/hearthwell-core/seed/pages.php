@@ -84,7 +84,7 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 	);
 };
 
-return array(
+$hw_pages = array(
 	array(
 		'slug'    => 'home',
 		'title'   => 'Home',
@@ -393,4 +393,31 @@ return array(
 			array( 'hearthwell/estimator', array( 'eyebrow' => '', 'heading' => '', 'intro' => '' ) ),
 		),
 	),
+);
+
+// Search titles and descriptions (the "Search and sharing" box), kept apart from the
+// page content so they are easy to review side by side. Each description names the
+// demo, because a fictional business should never look real in search results.
+$hw_seo = array(
+	'home'                => array( 'Kitchen, Bath & Flooring Remodeling | Hearthwell', 'Kitchen, bathroom and flooring remodeling in Greater Larkfield, with a sample price online in two minutes. Hearthwell is a fictional demo company.' ),
+	'kitchen-remodeling'  => array( 'Kitchen Remodeling in Greater Larkfield | Hearthwell', 'Kitchen remodeling in Greater Larkfield: cabinets, counters, lighting and layout, with a fixed written quote. Try the finish picker. Fictional demo company.' ),
+	'bathroom-remodeling' => array( 'Bathroom Remodeling in Greater Larkfield | Hearthwell', 'Bathroom remodeling in Greater Larkfield: showers, tubs, vanities and tile, planned around your daily routine. Fictional demo company with sample prices.' ),
+	'flooring'            => array( 'Flooring Installation in Greater Larkfield | Hearthwell', 'Hardwood, engineered oak, vinyl plank and tile flooring installed across Greater Larkfield, with a sample price per square foot. Fictional demo company.' ),
+	'about'               => array( 'About Our Team | Hearthwell Remodeling', 'Meet the fictional team behind Hearthwell Remodeling: one project lead runs your job from the first visit to the final walkthrough. A portfolio demo.' ),
+	'financing'           => array( 'Financing a Remodel, Explained | Hearthwell', 'A plain-language guide to paying for a remodel: home equity lines, home equity loans and personal loans. No lender names and no sales talk. Demo site.' ),
+	'contact'             => array( 'Contact and Free Quote | Hearthwell Remodeling', 'Call, email or request a free written quote for a kitchen, bathroom or flooring project in five short steps. Hearthwell is a fictional demo company.' ),
+	'estimate'            => array( 'Remodeling Cost Estimator | Hearthwell Remodeling', 'See a sample price range for a kitchen, bathroom or flooring remodel in four quick questions, with the full pricing table shown. Demo, not a real quote.' ),
+);
+
+return array_map(
+	function ( $page ) use ( $hw_seo ) {
+		if ( isset( $hw_seo[ $page['slug'] ] ) ) {
+			$page['meta'] = array(
+				'hw_seo_title'       => $hw_seo[ $page['slug'] ][0],
+				'hw_seo_description' => $hw_seo[ $page['slug'] ][1],
+			);
+		}
+		return $page;
+	},
+	$hw_pages
 );

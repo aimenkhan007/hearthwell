@@ -21,6 +21,12 @@
 	background: var(--hw-sand);
 }
 
+/* Clay-dark is 4.1:1 on sand; accent text there uses the deeper clay (5.1:1). */
+.hw-tone--sand .eyebrow,
+.hw-tone--sand .hw-est__count {
+	color: var(--hw-clay-deep);
+}
+
 .hw-tone--white {
 	background: var(--hw-white);
 }

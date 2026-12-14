@@ -32,11 +32,8 @@ while ( have_posts() ) :
 	<article <?php post_class( 'project' ); ?>>
 		<header class="page-header page-header--project">
 			<div class="container">
-				<p class="eyebrow">
-					<a href="<?php echo esc_url( get_post_type_archive_link( 'project' ) ?: home_url( '/projects/' ) ); ?>"><?php esc_html_e( 'Projects', 'hearthwell' ); ?></a>
-					<span aria-hidden="true"> / </span>
-					<span><?php esc_html_e( 'Sample project', 'hearthwell' ); ?></span>
-				</p>
+				<?php hearthwell_breadcrumbs(); ?>
+				<p class="eyebrow"><?php esc_html_e( 'Sample project', 'hearthwell' ); ?></p>
 				<h1 class="page-header__title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
 					<p class="page-header__intro"><?php echo esc_html( get_the_excerpt() ); ?></p>
