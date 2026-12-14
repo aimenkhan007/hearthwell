@@ -1,7 +1,8 @@
 <?php
 /**
  * Cost estimator: four steps (room, size, finish level, timeline), then a sample price
- * range, the plain-words assumptions behind it and a short lead form.
+ * range, the plain-words assumptions behind it and a short lead form that sends through
+ * the shared form sender (assets/forms.js).
  *
  * Prices come from data/estimator.json, which is also printed below as the
  * "How we calculate this" table, so the estimate is fully transparent.
@@ -128,12 +129,15 @@ $hw_steps = array(
 					</div>
 					<div class="hw-field">
 						<label for="<?php echo esc_attr( $hw_id ); ?>-phone"><?php esc_html_e( 'Phone (optional)', 'hearthwell-core' ); ?></label>
-						<input id="<?php echo esc_attr( $hw_id ); ?>-phone" name="phone" type="tel" autocomplete="tel">
+						<input id="<?php echo esc_attr( $hw_id ); ?>-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="<?php echo esc_attr( $hw_id ); ?>-phone-error">
+						<p class="hw-field__error" id="<?php echo esc_attr( $hw_id ); ?>-phone-error" data-error-for="phone"></p>
 					</div>
-					<button type="submit" class="btn btn--primary"><?php esc_html_e( 'Request a written quote', 'hearthwell-core' ); ?></button>
-					<p class="hw-est__demo-note"><?php esc_html_e( 'Demo site: nothing you type here is sent anywhere, and no one will contact you.', 'hearthwell-core' ); ?></p>
+					<?php echo hearthwell_core_honeypot( $hw_id ); // phpcs:ignore ?>
+					<p class="hw-send-error" role="alert" data-est-send-error></p>
+					<button type="submit" class="btn btn--primary" data-est-send><?php esc_html_e( 'Request a written quote', 'hearthwell-core' ); ?></button>
+					<p class="hw-est__demo-note"><?php echo esc_html( hearthwell_core_form_note() ); ?></p>
+					<p class="hw-est__demo-note"><a href="<?php echo esc_url( home_url( '/contact/#quote' ) ); ?>"><?php esc_html_e( 'Prefer to tell us more? Use the full quote form', 'hearthwell-core' ); ?></a>. <?php esc_html_e( 'Your estimate comes with you.', 'hearthwell-core' ); ?></p>
 				</form>
-				<div class="hw-est__thanks" data-est-thanks role="status" hidden></div>
 
 				<button type="button" class="btn btn--ghost" data-est-restart><?php esc_html_e( 'Start over', 'hearthwell-core' ); ?></button>
 			</div>

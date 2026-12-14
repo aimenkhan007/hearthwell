@@ -1,0 +1,41 @@
+{
+	"projectTypes": {
+		"kitchen": { "label": "Kitchen remodel", "text": "Cabinets, counters, lighting or a new layout" },
+		"bathroom": { "label": "Bathroom remodel", "text": "Shower or tub, vanity, tile" },
+		"flooring": { "label": "New flooring", "text": "Hardwood, vinyl plank or tile" },
+		"multiple": { "label": "Several rooms", "text": "A bigger project across the house" }
+	},
+	"rooms": {
+		"kitchen": "Kitchen",
+		"main-bathroom": "Main bathroom",
+		"second-bathroom": "Second bathroom or en-suite",
+		"living": "Living or dining room",
+		"bedrooms": "Bedrooms",
+		"hall-stairs": "Hallway and stairs",
+		"basement": "Basement"
+	},
+	"roomsForType": {
+		"kitchen": ["kitchen"],
+		"bathroom": ["main-bathroom"],
+		"flooring": [],
+		"multiple": []
+	},
+	"budgets": {
+		"under-15k": { "label": "Under $15,000", "min": 0, "max": 15000 },
+		"15k-30k": { "label": "$15,000 to $30,000", "min": 15000, "max": 30000 },
+		"30k-60k": { "label": "$30,000 to $60,000", "min": 30000, "max": 60000 },
+		"60k-100k": { "label": "$60,000 to $100,000", "min": 60000, "max": 100000 },
+		"over-100k": { "label": "Over $100,000", "min": 100000, "max": null },
+		"not-sure": { "label": "Not sure yet", "min": null, "max": null }
+	},
+	"timelines": {
+		"asap": "As soon as possible",
+		"soon": "In 1 to 3 months",
+		"later": "In 3 to 6 months",
+		"planning": "Just planning for now"
+	},
+	"contactMethods": {
+		"email": "Email",
+		"phone": "Phone"
+	}
+}

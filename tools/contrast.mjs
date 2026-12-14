@@ -26,7 +26,7 @@ const pairs = [
   ['clay-dark', 'white', 'accent text on cards'],
   ['charcoal', 'clay-light', 'demo banner text'],
   ['muted', 'cream', 'secondary text'],
-  ['muted', 'white', 'secondary text on cards'],
+  ['muted', 'white', 'secondary text on cards; input and checkbox borders (needs 3:1)'],
   ['muted', 'sand', 'picker summary label, table units'],
   ['error', 'white', 'form error messages'],
   ['error', 'cream', 'estimator step errors'],

@@ -12,8 +12,8 @@
 | W1 | Custom WordPress theme foundation | Done |
 | W2 | Content model, 11 blocks, demo content seed | Done |
 | W3 | Finish picker, estimator, Lenis and GSAP | Done |
-| W4 | Quote funnel and forms | Next |
-| W5 | SEO and speed | Not started |
+| W4 | Quote funnel and forms | Done |
+| W5 | SEO and speed | Next |
 | S1 to S5 | Shopify theme | Not started |
 
 ## Run it locally
@@ -71,6 +71,28 @@ See [assets/credits.md](assets/credits.md).
 
 ## Interactive tools (W3)
 
-- **Finish picker** (`hearthwell/finish-picker`, on the kitchen page): radio swatches swap stacked transparent WebP layers for cabinets, counter and floor. The choice is saved in `localStorage` as `hearthwell:look` and carried into the estimator.
-- **Cost estimator** (`hearthwell/estimator`, on `/estimate/`): four steps (room, size, finish level, timeline). Price = fixed cost + size × rate for the level, times a timeline factor, shown as a ±12% range. All numbers live in `plugins/hearthwell-core/data/estimator.json` and are printed as a table on the page. Results are sample figures, labelled as not a real quote. The lead form sends nothing.
+- **Finish picker** (`hearthwell/finish-picker`, on the kitchen page): radio swatches swap stacked transparent WebP layers for cabinets, counter and floor. The choice is saved in `localStorage` as `hearthwell:look` and carried into the quote form and the estimator.
+- **Cost estimator** (`hearthwell/estimator`, on `/estimate/`): four steps (room, size, finish level, timeline). Price = fixed cost + size × rate for the level, times a timeline factor, shown as a ±12% range. All numbers live in `plugins/hearthwell-core/data/estimator.json` and are printed as a table on the page. Results are sample figures, labelled as not a real quote. Its short lead form sends through the same path as the quote form (below).
 - **Motion**: Lenis smooth scroll and GSAP ScrollTrigger reveals load as a separate chunk after the page is idle, and never load when `prefers-reduced-motion` is set.
+
+## Quote funnel and forms (W4)
+
+Finish picker or estimator → quote form on `/contact/#quote` → thank-you page `/contact/thanks/`.
+
+- **Quote form** (`hearthwell/quote-form`): five steps (project type, rooms, budget, timeline, contact details). Each "Next" checks the step; problems show next to the field and in an error summary that takes focus and links to each field. A saved estimate or kitchen look is filled in, and the visitor can leave either out. Options live in `plugins/hearthwell-core/data/quote.json`. Without JavaScript it is a plain form with every step showing, posting straight to the form service.
+- **Thank-you page** (`hearthwell/quote-summary`): shows the visitor's last request from their own browser (`localStorage` key `hearthwell:last-request`), with a button to delete it. The page is `noindex`.
+- **Spam**: a hidden honeypot field, named the way each service expects (`botcheck` for Web3Forms, `_gotcha` for Formspree). If it is filled, nothing is sent or stored.
+- **Funnel**: each step is logged to the browser console as `[hearthwell] funnel: …`. There are no analytics accounts.
+
+### Sending the forms
+
+The forms post from the browser to a free form service, so they also work on the static export. Set the endpoint outside the code:
+
+| Setting | Value |
+| --- | --- |
+| `HEARTHWELL_FORM_ENDPOINT` | `https://api.web3forms.com/submit`, or `https://formspree.io/f/<form id>` |
+| `HEARTHWELL_FORM_KEY` | Web3Forms access key (Web3Forms only) |
+
+For `npm run wp`, copy `.env.example` to `.env` (git-ignored) and fill it in, or set the variables in your shell. On a normal WordPress install, set them as environment variables or as constants in `wp-config.php`.
+
+With no endpoint set, the forms run in **demo mode**: they validate and show the thank-you page, but nothing leaves the browser. The note under each form and the thank-you page say which mode is on.

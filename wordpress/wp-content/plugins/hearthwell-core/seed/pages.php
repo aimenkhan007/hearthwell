@@ -47,7 +47,7 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 					'note'        => $hero['note'],
 				),
 			),
-			...( 'kitchen' === $room ? array( array( 'hearthwell/finish-picker', array( 'heading' => 'Try cabinet colours, counters and floors', 'buttonUrl' => '/estimate/' ) ) ) : array() ),
+			...( 'kitchen' === $room ? array( array( 'hearthwell/finish-picker', array( 'heading' => 'Try cabinet colours, counters and floors', 'buttonUrl' => '/contact/#quote' ) ) ) : array() ),
 			array(
 				'hearthwell/feature',
 				array(
@@ -354,21 +354,32 @@ return array(
 		'slug'    => 'contact',
 		'title'   => 'Contact',
 		'order'   => 7,
-		'excerpt' => 'Call, email or start an online estimate.',
+		'excerpt' => 'Call, email or request a free written quote.',
 		'blocks'  => array(
 			array(
 				'hearthwell/feature',
 				array(
 					'eyebrow'     => 'Contact',
 					'heading'     => 'Talk to a project lead',
-					'text'        => 'This is a demo company, so no one will answer. On a real site, this is where the multi-step quote form goes.',
+					'text'        => 'This is a demo company, so no one will answer the phone or the email. The quote form below works, and shows you a copy of your answers at the end.',
 					'list'        => "Phone: (555) 555-0142\nEmail: hello@hearthwell.example\nWorkshop: 218 Juniper Row, Larkfield\nHours: Mon to Fri 8am to 6pm, Sat 9am to 1pm",
-					'buttonLabel' => 'Start an online estimate',
-					'buttonUrl'   => '/estimate/',
+					'buttonLabel' => 'Go to the quote form',
+					'buttonUrl'   => '#quote',
 					'imageId'     => 'img:project-calder-springs-galley-kitchen-after',
 				),
 			),
-			$hw_process,
+			array( 'hearthwell/quote-form', array() ),
+		),
+	),
+
+	array(
+		'slug'    => 'thanks',
+		'parent'  => 'contact',
+		'title'   => 'Thanks for your request',
+		'order'   => 9,
+		'excerpt' => 'Here is a copy of what you sent, kept in this browser so you can check it.',
+		'blocks'  => array(
+			array( 'hearthwell/quote-summary', array() ),
 		),
 	),
 

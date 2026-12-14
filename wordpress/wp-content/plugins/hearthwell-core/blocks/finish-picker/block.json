@@ -22,7 +22,7 @@
 		},
 		"buttonUrl": {
 			"type": "string",
-			"default": "/estimate/"
+			"default": "/contact/#quote"
 		},
 		"align": {
 			"type": "string",

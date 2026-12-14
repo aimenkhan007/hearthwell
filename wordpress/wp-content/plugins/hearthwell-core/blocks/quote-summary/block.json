@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/quote-summary",
+	"title": "Quote request summary",
+	"category": "hearthwell",
+	"icon": "yes-alt",
+	"description": "Thank-you panel that shows the visitor's last request, read from their own browser.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"multiple": false
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

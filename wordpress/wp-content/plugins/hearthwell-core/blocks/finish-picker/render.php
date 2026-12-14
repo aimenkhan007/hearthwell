@@ -66,7 +66,7 @@ $hw_img = fn( $file, $class = '', $layer = '' ) => sprintf(
 					<p class="hw-picker__summary-text" aria-live="polite" data-picker-summary><?php echo esc_html( ucfirst( $hw_summary ) ); ?></p>
 				</div>
 				<button type="submit" class="btn btn--primary btn--large"><?php esc_html_e( 'Save and request this look', 'hearthwell-core' ); ?></button>
-				<p class="hw-picker__note"><?php esc_html_e( 'Saved in this browser only. The next step uses it in your estimate and quote request.', 'hearthwell-core' ); ?></p>
+				<p class="hw-picker__note"><?php esc_html_e( 'Saved in this browser only. The quote form fills it in for you, and the estimator shows it with your price.', 'hearthwell-core' ); ?></p>
 			</form>
 		</div>
 	</div>

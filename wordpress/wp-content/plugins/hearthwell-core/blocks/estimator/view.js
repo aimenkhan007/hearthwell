@@ -151,35 +151,70 @@
 
 		root.querySelector('[data-est-restart]').addEventListener('click', () => {
 			form.reset();
-			root.querySelector('[data-est-lead]').hidden = false;
-			root.querySelector('[data-est-thanks]').hidden = true;
 			show(0);
 		});
 
-		// Lead form: validated here; the demo never sends it anywhere.
+		// Lead form: validated here, sent through the shared form sender, then the thank-you page.
 		const lead = root.querySelector('[data-est-lead]');
-		lead.addEventListener('submit', (event) => {
+		const sendButton = lead.querySelector('[data-est-send]');
+		const sendError = lead.querySelector('[data-est-send-error]');
+		lead.addEventListener('submit', async (event) => {
 			event.preventDefault();
+			const F = window.hearthwellForms;
+			if (!F || sendButton.disabled) return;
 			const fields = {
-				name: [lead.elements.name, (v) => v.trim().length >= 2, 'Enter your name.'],
-				email: [lead.elements.email, (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), 'Enter an email address like name@example.com.'],
+				name: [lead.elements.name, F.validators.name],
+				email: [lead.elements.email, F.validators.email],
+				phone: [lead.elements.phone, (v) => F.validators.phone(v, false)],
 			};
 			let firstBad = null;
-			Object.entries(fields).forEach(([key, [input, ok, message]]) => {
-				const bad = !ok(input.value);
-				input.setAttribute('aria-invalid', String(bad));
-				lead.querySelector(`[data-error-for="${key}"]`).textContent = bad ? message : '';
-				if (bad && !firstBad) firstBad = input;
+			Object.entries(fields).forEach(([key, [input, check]]) => {
+				const message = check(input.value);
+				input.setAttribute('aria-invalid', String(Boolean(message)));
+				const slot = lead.querySelector(`[data-error-for="${key}"]`);
+				if (slot) slot.textContent = message;
+				if (message && !firstBad) firstBad = input;
 			});
 			if (firstBad) {
 				firstBad.focus();
+				log('estimate lead form has problems');
 				return;
 			}
-			const thanks = root.querySelector('[data-est-thanks]');
-			thanks.textContent = `Thanks, ${lead.elements.name.value.trim()}. This is a demo site, so your details were not sent anywhere and no one will call.`;
-			thanks.hidden = false;
-			lead.hidden = true;
-			log('estimate lead form completed (demo, not sent)');
+
+			const saved = F.read(ESTIMATE_KEY) || {};
+			const look = F.read(LOOK_KEY);
+			const record = {
+				Request: 'Written quote, from the cost estimator',
+				'Sample estimate': root.querySelector('[data-result-price]').textContent,
+				Room: config.rooms[saved.room] ? config.rooms[saved.room].label : '',
+				Size: saved.size ? `${saved.size} sq ft` : '',
+				'Finish level': config.levels[saved.level] ? config.levels[saved.level].label : '',
+				'Start date': config.timelines[saved.timeline] ? config.timelines[saved.timeline].label : '',
+				'Kitchen look': look && look.label && saved.room === 'kitchen' ? look.label : '',
+				Name: lead.elements.name.value.trim(),
+				Email: lead.elements.email.value.trim(),
+				Phone: lead.elements.phone.value.trim(),
+			};
+			const clean = Object.fromEntries(Object.entries(record).filter(([, v]) => v));
+
+			sendButton.disabled = true;
+			sendButton.textContent = 'Sending…';
+			sendError.textContent = '';
+			const result = await F.send({
+				type: 'estimate',
+				subject: `Estimate follow-up: ${clean.Room || 'project'} (Hearthwell demo)`,
+				name: clean.Name,
+				fields: clean,
+				honeypot: lead.querySelector('[data-honeypot]').value,
+			});
+			if (result.ok) {
+				log('estimate lead form complete, opening thank-you page');
+				window.location.assign(F.config.thanksUrl);
+				return;
+			}
+			sendButton.disabled = false;
+			sendButton.textContent = 'Request a written quote';
+			sendError.textContent = `${result.message} Your details are still here, so you can try again${F.config.phone ? `, or call ${F.config.phone}` : ''}.`;
 		});
 
 		root.hidden = false;

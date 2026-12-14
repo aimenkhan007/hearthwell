@@ -95,8 +95,11 @@ function hearthwell_page_has( $block ) {
  * Prints the closing call-to-action band unless the page content has its own.
  */
 function hearthwell_cta_band() {
-	// Skip it when the page has its own band, or is the estimator the band links to.
-	if ( ! hearthwell_page_has( 'hearthwell/cta-band' ) && ! hearthwell_page_has( 'hearthwell/estimator' ) ) {
-		get_template_part( 'template-parts/cta-band' );
+	// Skip it when the page has its own band, or is already a step of the quote funnel.
+	foreach ( array( 'cta-band', 'estimator', 'quote-form', 'quote-summary' ) as $block ) {
+		if ( hearthwell_page_has( 'hearthwell/' . $block ) ) {
+			return;
+		}
 	}
+	get_template_part( 'template-parts/cta-band' );
 }

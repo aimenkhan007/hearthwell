@@ -59,7 +59,7 @@
 				// Ignore: the next page simply will not show the saved look.
 			}
 			console.info('[hearthwell] funnel: finish picker look saved', look.label);
-			window.location.href = picker.dataset.nextUrl || '/estimate/';
+			window.location.href = picker.dataset.nextUrl || '/contact/#quote';
 		});
 
 		render();

@@ -11,7 +11,7 @@
     "dev": "node tools/build.mjs --watch",
     "lint": "node tools/lint.mjs && node tools/contrast.mjs",
     "lint:contrast": "node tools/contrast.mjs",
-    "wp": "npm run build && wp-playground-cli server --port=9400 --blueprint=playground/blueprint.json --mount=./wordpress/wp-content/themes/hearthwell:/wordpress/wp-content/themes/hearthwell --mount=./wordpress/wp-content/plugins/hearthwell-core:/wordpress/wp-content/plugins/hearthwell-core --mount=./assets:/wordpress/hearthwell-assets",
+    "wp": "npm run build && node tools/wp.mjs",
     "images": "node tools/illustrations.mjs"
   },
   "devDependencies": {

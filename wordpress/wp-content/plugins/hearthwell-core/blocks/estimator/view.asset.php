@@ -1,6 +1,6 @@
 <?php
 /**
- * Script dependencies for view.js (none).
+ * Script dependencies for view.js: the shared form sender for the lead form.
  *
  * @package HearthwellCore
  */
@@ -8,6 +8,6 @@
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'dependencies' => array(),
-	'version'      => '0.3.0',
+	'dependencies' => array( 'hearthwell-forms' ),
+	'version'      => '0.4.0',
 );

@@ -91,6 +91,8 @@
 			{ key: 'buttonUrl', label: 'Page to open after "Save and request this look"', type: 'url' },
 		],
 		estimator: head,
+		'quote-form': head,
+		'quote-summary': [],
 		'cta-band': [
 			{ key: 'heading', label: 'Heading' },
 			{ key: 'text', label: 'Text', type: 'textarea' },

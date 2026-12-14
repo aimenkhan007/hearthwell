@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function hearthwell_core_block_names() {
-	return array( 'hero', 'trust-bar', 'services', 'feature', 'before-after', 'process', 'projects-grid', 'reviews', 'service-areas', 'faq', 'cta-band', 'finish-picker', 'estimator' );
+	return array( 'hero', 'trust-bar', 'services', 'feature', 'before-after', 'process', 'projects-grid', 'reviews', 'service-areas', 'faq', 'cta-band', 'finish-picker', 'estimator', 'quote-form', 'quote-summary' );
 }
 
 add_action(
