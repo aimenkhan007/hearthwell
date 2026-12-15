@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "main": {
+      "type": "bundle-builder",
+      "settings": {
+        "heading": "Build a room kit",
+        "kit_a_title": "Powder room kit",
+        "kit_a_text": "Vanity, basin faucet, feature tile and hardware",
+        "kit_b_title": "Kitchen refresh kit",
+        "kit_b_text": "Backsplash tile, faucet, pulls and knobs"
+      },
+      "blocks": {
+        "step1": {
+          "type": "step",
+          "settings": {
+            "kit": "a",
+            "heading": "Vanity",
+            "products": [
+              "hearth-24-single-vanity",
+              "pell-wall-hung-vanity-30",
+              "nook-corner-vanity-18",
+              "ashgrove-console-vanity-30"
+            ],
+            "quantity": 1,
+            "unit": "vanity"
+          }
+        },
+        "step2": {
+          "type": "step",
+          "settings": {
+            "kit": "a",
+            "heading": "Basin faucet",
+            "products": [
+              "ovid-single-hole-basin-faucet",
+              "stour-wall-mount-basin-faucet",
+              "halden-widespread-basin-faucet"
+            ],
+            "quantity": 1,
+            "unit": "faucet"
+          }
+        },
+        "step3": {
+          "type": "step",
+          "settings": {
+            "kit": "a",
+            "heading": "Feature wall tile",
+            "products": [
+              "bellmore-fish-scale-tile",
+              "holloway-zellige-look-tile",
+              "linden-stack-tile"
+            ],
+            "quantity": 4,
+            "unit": "box"
+          }
+        },
+        "step4": {
+          "type": "step",
+          "settings": {
+            "kit": "a",
+            "heading": "Drawer hardware",
+            "products": [
+              "lark-ring-pull",
+              "arlo-round-knob",
+              "thatcher-t-knob"
+            ],
+            "quantity": 2,
+            "unit": "piece"
+          }
+        },
+        "step5": {
+          "type": "step",
+          "settings": {
+            "kit": "b",
+            "heading": "Backsplash tile",
+            "products": [
+              "arden-gloss-subway-tile",
+              "holloway-zellige-look-tile",
+              "linden-stack-tile"
+            ],
+            "quantity": 3,
+            "unit": "box"
+          }
+        },
+        "step6": {
+          "type": "step",
+          "settings": {
+            "kit": "b",
+            "heading": "Kitchen faucet",
+            "products": [
+              "calder-bridge-kitchen-faucet",
+              "ridley-pull-down-kitchen-faucet"
+            ],
+            "quantity": 1,
+            "unit": "faucet"
+          }
+        },
+        "step7": {
+          "type": "step",
+          "settings": {
+            "kit": "b",
+            "heading": "Drawer pulls",
+            "products": [
+              "coppice-bar-pull-128",
+              "wren-cup-pull",
+              "merrow-edge-pull"
+            ],
+            "quantity": 10,
+            "unit": "piece"
+          }
+        },
+        "step8": {
+          "type": "step",
+          "settings": {
+            "kit": "b",
+            "heading": "Door knobs",
+            "products": [
+              "arlo-round-knob",
+              "pemberton-knurled-knob",
+              "thatcher-t-knob"
+            ],
+            "quantity": 6,
+            "unit": "piece"
+          }
+        }
+      },
+      "block_order": [
+        "step1",
+        "step2",
+        "step3",
+        "step4",
+        "step5",
+        "step6",
+        "step7",
+        "step8"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

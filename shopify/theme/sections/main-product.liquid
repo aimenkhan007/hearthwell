@@ -151,6 +151,7 @@
                       "available": {{ variant.available | json }},
                       "price": {{ variant.price | money | json }},
                       "priceCents": {{ variant.price }},
+                      "swatch": {{ variant.metafields.custom.swatch.value | json }},
                       "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},
                       "image": {%- if v_media -%}{
                         "src": {{ v_media | image_url: width: 1400 | json }},

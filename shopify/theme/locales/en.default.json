@@ -99,6 +99,15 @@
       "sample": "Free sample",
       "yes": "Available",
       "no": "Not available"
+    },
+    "viewer": {
+      "open": "View in 3D",
+      "eyebrow": "3D view",
+      "description": "What the model shows:",
+      "help": "Drag to turn it, scroll or pinch to zoom. With a keyboard, focus the model and use the arrow keys.",
+      "note": "Simplified demo model made for this project; the finish follows your choice above.",
+      "loading": "Loading the 3D model…",
+      "ready": "3D model ready. Use the arrow keys to turn it."
     }
   },
   "collections": {
@@ -167,5 +176,18 @@
       "enter": "Enter",
       "error": "That password did not work."
     }
+  },
+  "bundle": {
+    "eyebrow": "Room kits",
+    "noscript": "The kit builder needs JavaScript. You can still add each item from its product page.",
+    "choose_kit": "1. Choose a kit",
+    "quantity": "{{ count }} × {{ unit }}",
+    "finish": "Finish",
+    "summary": "Your kit",
+    "total": "Kit total",
+    "add": "Add kit to cart",
+    "note": "Every item is added in one go and labelled with the kit name in your cart. Demo prices.",
+    "added": "{{ kit }} added to your cart.",
+    "line": "{{ qty }} × {{ title }}, {{ option }}"
   }
 }

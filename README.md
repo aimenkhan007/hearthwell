@@ -17,7 +17,8 @@
 | S1 | Shopify theme foundation (Online Store 2.0) | Done |
 | S2 | 40 demo products, collections, metafields, seed script | Done (seed runs against your dev store) |
 | S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
-| S4 and S5 | Bundles and 3D, filters and cross-links | Not started |
+| S4 | 3D fixture viewer, room kit bundle builder | Done |
+| S5 | Filters and cross-links | Not started |
 
 ## Run it locally
 
@@ -95,7 +96,7 @@ Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -
 - **Menus:** the main and footer menus are rebuilt from these collections, and the home page sections point at them.
 - **Images:** drawn by `tools/shopify-images.mjs` (own work); see the credits.
 
-The home page "Build a kit" button links to Vanities until the bundle builder arrives in S4.
+The home page "Build a kit" button links to the Room kits page (S4).
 
 ## Product page and free samples (S3)
 
@@ -106,6 +107,14 @@ The home page "Build a kit" button links to Vanities until the bundle builder ar
 - **Product cards:** a "Free sample" badge and the first five swatches with a count ("4 colours").
 
 `npm run test:shopify` covers the swatches (including the keyboard), the calculator, the drawer (Escape returns focus), the sample limit, and axe checks on the product page, drawer and cart.
+
+## 3D viewer and room kits (S4)
+
+- **3D models:** the 6 faucets and the 24-inch vanity each have a small GLB (35–110 KB) built from simple shapes by `tools/shopify-models.mjs` (own work, not committed; the seed rebuilds them and refuses any over 3 MB). They upload as Shopify `MODEL_3D` media.
+- **Viewer:** a "3D viewer" section under the product shows the poster image and a "View in 3D" button. Shopify's model-viewer loads only when the button is pressed (`Shopify.loadFeatures`). Drag or arrow keys rotate it. It slowly auto-rotates, except with `prefers-reduced-motion`. Picking a finish swatch recolours the model's `finish` material (or the vanity `body`), and changes its roughness for matte, polished and aged finishes. A text description sits beside it, and loading and ready states are announced.
+- **Room kits** (`/pages/room-kits`, template `page.bundle`): choose the Powder room kit or the Kitchen refresh kit, then one product and finish for each of 4 steps (products and quantities are section blocks, editable in the theme editor). The summary and total update live. "Add kit to cart" sends **one** `/cart/add.js` request with all items, each with a visible `Room kit` property and a shared hidden `_bundle_id`. There is no kit discount: the prices are the normal ones.
+
+`tests-shopify/s4.spec.mjs` checks that the model loads and recolours, that it does not auto-rotate with reduced motion, the kit total, the single add request and its properties, and axe on both pages.
 
 ## Credits
 

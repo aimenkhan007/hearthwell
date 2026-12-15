@@ -41,9 +41,16 @@
         "description",
         "note"
       ]
+    },
+    "viewer": {
+      "type": "product-3d",
+      "settings": {
+        "heading": "Turn it around before you buy"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "viewer"
   ]
 }

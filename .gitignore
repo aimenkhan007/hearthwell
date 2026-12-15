@@ -18,6 +18,7 @@ shopify/theme/.shopify/
 
 # Shopify product images are redrawn by npm run shopify:images (own work, see assets/credits.md)
 shopify/seed/images/
+shopify/seed/models/
 
 # Test output
 test-results/

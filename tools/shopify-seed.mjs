@@ -7,16 +7,17 @@
 // The first real run asks you to sign in once in the browser (`shopify store auth`).
 // Safe to run again: products and collections are matched by handle and updated in place.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { products, collections, ROOMS, VENDOR } from '../shopify/seed/catalog.mjs';
 import { drawAll, IMAGE_DIR, imageName, variantsOf, hasRoomView } from './shopify-images.mjs';
+import { buildAll as buildModels, MODEL_DIR, MODELS } from './shopify-models.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CLI = join(ROOT, 'node_modules', '.bin', 'shopify');
-const SCOPES = 'write_products,write_files,write_publications,write_online_store_navigation';
+const SCOPES = 'write_products,write_files,write_publications,write_online_store_navigation,write_online_store_pages';
 const NS = 'custom';
 
 const args = process.argv.slice(2);
@@ -79,6 +80,10 @@ export function productInput(p, source) {
   for (const [value] of values) files.push({ originalSource: source(imageName(p, value)), alt: altFor(p, value), contentType: 'IMAGE' });
   if (hasRoomView(p)) {
     for (const [value] of values) files.push({ originalSource: source(imageName(p, value, 'room')), alt: altFor(p, value, 'room'), contentType: 'IMAGE' });
+  }
+
+  if (p.model && MODELS[p.model]) {
+    files.push({ originalSource: source(`${p.model}.glb`), alt: MODELS[p.model].alt, contentType: 'MODEL_3D' });
   }
 
   const productOptions = [{ name: opt, position: 1, values: values.map(([name]) => ({ name })) }];
@@ -168,7 +173,10 @@ function validate() {
     variantCount += input.variants.length;
     imageCount += input.files.length;
     if (input.variants.length > 100) problems.push(`${p.handle}: too many variants`);
-    for (const f of input.files) if (!existsSync(IMAGE_DIR + f.originalSource)) problems.push(`missing image ${f.originalSource}`);
+    for (const f of input.files) {
+      const dir = f.contentType === 'MODEL_3D' ? MODEL_DIR : IMAGE_DIR;
+      if (!existsSync(dir + f.originalSource)) problems.push(`missing file ${f.originalSource}`);
+    }
     const skus = input.variants.map((v) => v.inventoryItem.sku);
     if (new Set(skus).size !== skus.length) problems.push(`${p.handle}: duplicate SKUs`);
     for (const r of p.rooms) if (!ROOMS[r]) problems.push(`${p.handle}: unknown room ${r}`);
@@ -221,7 +229,9 @@ async function uploadAll(names) {
     const data = gql(
       `mutation($input: [StagedUploadInput!]!) { stagedUploadsCreate(input: $input) {
         stagedTargets { url resourceUrl parameters { name value } } userErrors { field message } } }`,
-      { input: batch.map((name) => ({ filename: name, mimeType: 'image/jpeg', resource: 'IMAGE', httpMethod: 'POST' })) },
+      { input: batch.map((name) => (name.endsWith('.glb')
+        ? { filename: name, mimeType: 'model/gltf-binary', resource: 'MODEL_3D', httpMethod: 'POST', fileSize: String(statSync(MODEL_DIR + name).size) }
+        : { filename: name, mimeType: 'image/jpeg', resource: 'IMAGE', httpMethod: 'POST' })) },
       { mutation: true }
     );
     userErrors(data, 'stagedUploadsCreate');
@@ -229,7 +239,8 @@ async function uploadAll(names) {
     await Promise.all(targets.map(async (t, j) => {
       const form = new FormData();
       for (const { name, value } of t.parameters) form.append(name, value);
-      form.append('file', new Blob([readFileSync(IMAGE_DIR + batch[j])], { type: 'image/jpeg' }), batch[j]);
+      const isModel = batch[j].endsWith('.glb');
+      form.append('file', new Blob([readFileSync((isModel ? MODEL_DIR : IMAGE_DIR) + batch[j])], { type: isModel ? 'model/gltf-binary' : 'image/jpeg' }), batch[j]);
       const res = await fetch(t.url, { method: 'POST', body: form });
       if (!res.ok) throw new Error(`upload ${batch[j]} failed: ${res.status}`);
       urls[batch[j]] = t.resourceUrl;
@@ -242,13 +253,18 @@ async function uploadAll(names) {
 
 /* ---------- run ---------- */
 
-console.log('Drawing images...');
+console.log('Drawing images and building 3D models...');
 const drawn = await drawAll();
-console.log(`  ${drawn.count} images in shopify/seed/images/`);
+const modelSizes = buildModels();
+console.log(`  ${drawn.count} images in shopify/seed/images/, ${Object.keys(modelSizes).length} models in shopify/seed/models/ (largest ${(Math.max(...Object.values(modelSizes)) / 1024).toFixed(0)} KB)`);
+if (Math.max(...Object.values(modelSizes)) > 3 * 1024 * 1024) {
+  console.error('A 3D model is over 3 MB.');
+  process.exit(1);
+}
 
 console.log('Checking the catalogue...');
 const { problems, variantCount, imageCount } = validate();
-console.log(`  ${products.length} products, ${variantCount} variants, ${imageCount} product images, ${collections.length} collections`);
+console.log(`  ${products.length} products, ${variantCount} variants, ${imageCount} product files (images and 3D models), ${collections.length} collections`);
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -275,7 +291,8 @@ for (const d of DEFINITIONS) {
 console.log('Uploading images...');
 const productImages = [...new Set(products.flatMap((p) => productInput(p, (n) => n).files.map((f) => f.originalSource)))];
 const extraImages = [...new Set(Object.values(drawn.extra))];
-const urls = await uploadAll([...new Set([...productImages, ...extraImages])]);
+const modelFiles = products.filter((p) => p.model).map((p) => `${p.model}.glb`);
+const urls = await uploadAll([...new Set([...productImages, ...extraImages, ...modelFiles])]);
 const source = (name) => urls[name];
 
 console.log('Products...');
@@ -324,12 +341,13 @@ console.log('Collections...');
 const collectionImage = (c) => source(drawn.extra[c.handle]);
 const collectionIds = {};
 for (const c of collections) {
-  const found = gql(`query($q: String!) { collections(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${c.handle}` });
+  const found = gql(`query($q: String!) { collections(first: 1, query: $q) { nodes { id handle image { id } } } }`, { q: `handle:${c.handle}` });
   const existing = found.collections.nodes.find((n) => n.handle === c.handle);
   const input = collectionInput(c, collectionImage(c));
   let data;
   if (existing) {
     delete input.ruleSet; // rules cannot change type after creation; ours never do
+    if (existing.image) delete input.image; // keep the image set on the first run; Shopify refuses a re-upload
     data = gql(
       `mutation($input: CollectionInput!) { collectionUpdate(input: $input) { collection { id } userErrors { field message } } }`,
       { input: { ...input, id: existing.id } },
@@ -377,6 +395,21 @@ if (existingFiles.files.nodes.length < homeFiles.length) {
   userErrors(data, 'fileCreate');
 }
 
+console.log('Room kits page...');
+const ROOM_KITS = { title: 'Build a room kit', handle: 'room-kits', templateSuffix: 'bundle', body: '<p>Choose a powder room or kitchen refresh kit, one item per category, and add the lot in one go. Demo store: prices are fictional.</p>', isPublished: true };
+const foundPage = gql(`query { pages(first: 1, query: "handle:room-kits") { nodes { id handle } } }`);
+let roomKitsId = foundPage.pages.nodes.find((n) => n.handle === 'room-kits')?.id;
+if (roomKitsId) {
+  const data = gql(`mutation($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }`,
+    { id: roomKitsId, page: ROOM_KITS }, { mutation: true });
+  userErrors(data, 'pageUpdate');
+} else {
+  const data = gql(`mutation($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message } } }`,
+    { page: ROOM_KITS }, { mutation: true });
+  userErrors(data, 'pageCreate');
+  roomKitsId = data.pageCreate.page.id;
+}
+
 console.log('Menus...');
 const menus = gql(`query { menus(first: 20) { nodes { id handle title } } }`);
 const byHandle = (h) => menus.menus.nodes.find((m) => m.handle === h);
@@ -388,11 +421,13 @@ const mainItems = [
   col('cabinet-hardware', 'Hardware'),
   { ...col('faucets', 'Bath and kitchen'), items: [col('faucets', 'Faucets'), col('vanities', 'Vanities')] },
   col('free-samples', 'Free samples'),
+  { title: 'Room kits', type: 'PAGE', resourceId: roomKitsId },
 ];
 const footerItems = [
   { title: 'All products', type: 'CATALOG' },
   col('free-samples', 'Free samples'),
   col('best-sellers', 'Best sellers'),
+  { title: 'Room kits', type: 'PAGE', resourceId: roomKitsId },
   { title: 'Search', type: 'SEARCH' },
 ];
 for (const [handle, title, items] of [['main-menu', 'Main menu', mainItems], ['footer', 'Footer menu', footerItems]]) {

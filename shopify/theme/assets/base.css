@@ -1759,3 +1759,251 @@ a.pagination__item:hover {
   display: inline-flex;
   gap: 0.25rem;
 }
+
+/* ---------- S4: 3D viewer ---------- */
+
+.viewer3d {
+  border-top: 1px solid var(--hw-sand);
+}
+
+.viewer3d__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .viewer3d__grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+.viewer3d__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--hw-radius-l);
+  background: var(--hw-white);
+  box-shadow: inset 0 0 0 1px var(--hw-sand);
+}
+
+.viewer3d__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer3d__open {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.viewer3d__model,
+.viewer3d__stage model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+}
+
+.viewer3d__stage model-viewer:focus-visible {
+  outline: var(--hw-focus);
+  outline-offset: -4px;
+}
+
+.viewer3d__title {
+  margin-bottom: 1rem;
+}
+
+.viewer3d__help,
+.viewer3d__note {
+  color: var(--hw-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- S4: room kit builder ---------- */
+
+.bundle__legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-family: var(--hw-display);
+  font-size: 1.4rem;
+  color: var(--hw-forest);
+}
+
+.bundle__kits {
+  margin: 0 0 2rem;
+  padding: 0;
+  border: 0;
+}
+
+.bundle__kit-list {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 750px) {
+  .bundle__kit-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.bundle__kit-label,
+.bundle-option__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--hw-sand);
+  border-radius: var(--hw-radius-m);
+  background: var(--hw-white);
+  cursor: pointer;
+}
+
+.bundle__kit-title {
+  font-family: var(--hw-display);
+  font-size: 1.25rem;
+  color: var(--hw-forest);
+}
+
+.bundle__kit-text {
+  color: var(--hw-muted);
+  font-size: 0.95rem;
+}
+
+.bundle__kit-input:checked + .bundle__kit-label,
+.bundle-option__input:checked + .bundle-option__card {
+  border-color: var(--hw-forest);
+  box-shadow: 0 0 0 2px var(--hw-forest);
+}
+
+.bundle__kit-input:focus-visible + .bundle__kit-label,
+.bundle-option__input:focus-visible + .bundle-option__card {
+  outline: var(--hw-focus);
+  outline-offset: 3px;
+}
+
+.bundle__layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .bundle__layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+
+  .bundle__summary {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.bundle-step {
+  margin: 0 0 2rem;
+  padding: 0;
+  border: 0;
+}
+
+.bundle-step__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.bundle-step__number {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--hw-forest);
+  color: var(--hw-cream);
+  font-size: 0.9rem;
+}
+
+.bundle-step__qty {
+  font-weight: 400;
+  color: var(--hw-muted);
+  font-size: 0.95rem;
+}
+
+.bundle-step__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.bundle-option__card {
+  padding: 0.6rem;
+}
+
+.bundle-option__media img,
+.bundle-option__media svg {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--hw-radius-s);
+  background: var(--hw-sand);
+}
+
+.bundle-option__title {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.bundle-option__price {
+  font-size: 0.9rem;
+  color: var(--hw-muted);
+}
+
+.bundle-step__variant {
+  max-width: 22rem;
+  margin-top: 0.75rem;
+}
+
+.bundle__summary {
+  padding: 1.25rem;
+  border-radius: var(--hw-radius-m);
+  background: var(--hw-sand);
+}
+
+.bundle__summary-title {
+  font-size: 1.4rem;
+}
+
+.bundle__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgb(34 38 42 / 12%);
+  font-size: 0.95rem;
+}
+
+.bundle__total {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.bundle__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--hw-muted);
+}

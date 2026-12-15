@@ -79,7 +79,7 @@
         "text": "<p>Pick a powder room or kitchen refresh kit, choose one item per category and add the lot in one go. You see the running total as you build.</p>",
         "button_label": "Build a kit",
         "image": "shopify://shop_images/hearthwell-home-kits.jpg",
-        "button_link": "shopify://collections/vanities"
+        "button_link": "shopify://pages/room-kits"
       }
     },
     "trust": {

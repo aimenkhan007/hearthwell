@@ -44,4 +44,8 @@ Development tools (not shipped to visitors): Shopify CLI with Theme Check (MIT),
 
 ## 3D models
 
-None yet.
+| Asset | Source | Licence |
+| --- | --- | --- |
+| `shopify/seed/models/*.glb` (7 Shopify product models: faucet-basin 65 KB, faucet-bridge 93 KB, faucet-pulldown 93 KB, faucet-wall 35 KB, faucet-widespread 110 KB, shower-set 70 KB, vanity-24 44 KB; for the 6 faucets and the 24-inch vanity) | Built from simple shapes (lathe, tube and box) by `tools/shopify-models.mjs` for this project, written as glTF binary with no textures. Not committed: `npm run shopify:seed` rebuilds them before upload | Own work |
+
+The 3D viewer itself is Shopify's model-viewer, loaded from Shopify's CDN through `Shopify.loadFeatures` and not stored in this repo.

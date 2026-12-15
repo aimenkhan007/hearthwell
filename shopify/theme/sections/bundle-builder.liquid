@@ -1,0 +1,194 @@
+{%- comment -%}
+  Room kit bundle builder. Choose a kit, then one product (and its finish) per category.
+  The running total updates as you choose, and "Add kit to cart" sends every item in one
+  /cart/add.js request, each with a "Room kit" property and a shared hidden _bundle_id.
+  Free sample variants are never offered here.
+{%- endcomment -%}
+<div class="container section-pad bundle" data-bundle data-section-id="{{ section.id }}">
+  <header class="page-head bundle__head">
+    <p class="eyebrow">{{ 'bundle.eyebrow' | t }}</p>
+    <h1 class="page-head__title">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="page-head__intro rte">{{ section.settings.intro }}</div>
+    {%- endif -%}
+  </header>
+
+  <noscript><p class="empty-state">{{ 'bundle.noscript' | t }}</p></noscript>
+
+  <form class="bundle__form" data-bundle-form novalidate>
+    <fieldset class="bundle__kits">
+      <legend class="bundle__legend">{{ 'bundle.choose_kit' | t }}</legend>
+      <div class="bundle__kit-list">
+        {%- for kit in (1..2) -%}
+          {%- liquid
+            if kit == 1
+              assign key = 'a'
+              assign kit_title = section.settings.kit_a_title
+              assign kit_text = section.settings.kit_a_text
+            else
+              assign key = 'b'
+              assign kit_title = section.settings.kit_b_title
+              assign kit_text = section.settings.kit_b_text
+            endif
+          -%}
+          <div class="bundle__kit">
+            <input class="visually-hidden bundle__kit-input" type="radio" id="Kit-{{ section.id }}-{{ key }}" name="kit" value="{{ key }}" data-kit-title="{{ kit_title | escape }}" {% if kit == 1 %}checked{% endif %}>
+            <label class="bundle__kit-label" for="Kit-{{ section.id }}-{{ key }}">
+              <span class="bundle__kit-title">{{ kit_title | escape }}</span>
+              <span class="bundle__kit-text">{{ kit_text | escape }}</span>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+
+    <div class="bundle__layout">
+      <div class="bundle__steps">
+        {%- for kit in (1..2) -%}
+          {%- liquid
+            if kit == 1
+              assign key = 'a'
+            else
+              assign key = 'b'
+            endif
+            assign step_number = 0
+          -%}
+          <div class="bundle__panel" data-kit-panel="{{ key }}" {% if kit != 1 %}hidden{% endif %}>
+            {%- for block in section.blocks -%}
+              {%- if block.type != 'step' or block.settings.kit != key -%}{%- continue -%}{%- endif -%}
+              {%- assign step_number = step_number | plus: 1 -%}
+              <fieldset class="bundle-step" data-step="{{ block.id }}" data-qty="{{ block.settings.quantity }}" data-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+                <legend class="bundle-step__legend">
+                  <span class="bundle-step__number">{{ step_number }}</span>
+                  {{ block.settings.heading | escape }}
+                  <span class="bundle-step__qty">{{ 'bundle.quantity' | t: count: block.settings.quantity, unit: block.settings.unit }}</span>
+                </legend>
+                <div class="bundle-step__options">
+                  {%- for product in block.settings.products -%}
+                    {%- liquid
+                      assign first_box = nil
+                      for v in product.variants
+                        unless v.options contains 'Free sample'
+                          assign first_box = v
+                          break
+                        endunless
+                      endfor
+                      assign option_id = 'Step-' | append: block.id | append: '-' | append: forloop.index
+                    -%}
+                    <div class="bundle-option">
+                      <input
+                        class="visually-hidden bundle-option__input"
+                        type="radio"
+                        id="{{ option_id }}"
+                        name="step-{{ block.id }}"
+                        value="{{ product.handle }}"
+                        {% if forloop.first %}checked{% endif %}
+                      >
+                      <label class="bundle-option__card" for="{{ option_id }}">
+                        <span class="bundle-option__media">
+                          {%- if first_box.featured_media -%}
+                            {{ first_box.featured_media | image_url: width: 320 | image_tag: width: 160, height: 160, loading: 'lazy', alt: '' }}
+                          {%- else -%}
+                            {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+                          {%- endif -%}
+                        </span>
+                        <span class="bundle-option__title">{{ product.title | escape }}</span>
+                        <span class="bundle-option__price">{{ first_box.price | money }}</span>
+                      </label>
+                    </div>
+                  {%- endfor -%}
+                </div>
+                <div class="bundle-step__variant">
+                  <label class="field__label" for="Variant-{{ block.id }}" data-variant-label>{{ 'bundle.finish' | t }}</label>
+                  <select class="input" id="Variant-{{ block.id }}" data-variant-select></select>
+                </div>
+                <script type="application/json" data-step-products>
+                  [
+                    {%- for product in block.settings.products -%}
+                      {
+                        "handle": {{ product.handle | json }},
+                        "title": {{ product.title | json }},
+                        "option": {{ product.options.first | json }},
+                        "variants": [
+                          {%- assign first = true -%}
+                          {%- for v in product.variants -%}
+                            {%- if v.options contains 'Free sample' -%}{%- continue -%}{%- endif -%}
+                            {%- unless first -%},{%- endunless -%}
+                            {%- assign first = false -%}
+                            {
+                              "id": {{ v.id }},
+                              "name": {{ v.option1 | json }},
+                              "price": {{ v.price }},
+                              "available": {{ v.available | json }},
+                              "image": {% if v.featured_media %}{{ v.featured_media | image_url: width: 320 | json }}{% else %}null{% endif %}
+                            }
+                          {%- endfor -%}
+                        ]
+                      }{%- unless forloop.last -%},{%- endunless -%}
+                    {%- endfor -%}
+                  ]
+                </script>
+              </fieldset>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="bundle__summary" aria-labelledby="BundleSummary-{{ section.id }}">
+        <h2 class="bundle__summary-title" id="BundleSummary-{{ section.id }}">{{ 'bundle.summary' | t }}</h2>
+        <ul class="bundle__lines" role="list" data-bundle-lines></ul>
+        <p class="bundle__total">
+          <span>{{ 'bundle.total' | t }}</span>
+          <span data-bundle-total aria-live="polite">–</span>
+        </p>
+        <button type="submit" class="button button--full" data-bundle-add>{{ 'bundle.add' | t }}</button>
+        <p class="form-error" data-bundle-error role="alert" hidden></p>
+        <p class="bundle__note">{{ 'bundle.note' | t }}</p>
+      </aside>
+    </div>
+  </form>
+</div>
+
+{% schema %}
+{
+  "name": "Room kit builder",
+  "tag": "section",
+  "class": "section-bundle-builder",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Build a room kit" },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro",
+      "default": "<p>Pick a kit, choose one item in each category and add the lot in one go. The total updates as you choose.</p>"
+    },
+    { "type": "text", "id": "kit_a_title", "label": "Kit A title", "default": "Powder room kit" },
+    { "type": "text", "id": "kit_a_text", "label": "Kit A text", "default": "Vanity, basin faucet, feature tile and hardware" },
+    { "type": "text", "id": "kit_b_title", "label": "Kit B title", "default": "Kitchen refresh kit" },
+    { "type": "text", "id": "kit_b_text", "label": "Kit B text", "default": "Backsplash tile, faucet, pulls and knobs" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kit",
+          "label": "Kit",
+          "options": [
+            { "value": "a", "label": "Kit A" },
+            { "value": "b", "label": "Kit B" }
+          ],
+          "default": "a"
+        },
+        { "type": "text", "id": "heading", "label": "Category", "default": "Vanity" },
+        { "type": "product_list", "id": "products", "label": "Products to choose from", "limit": 6 },
+        { "type": "range", "id": "quantity", "label": "Quantity", "min": 1, "max": 20, "step": 1, "default": 1 },
+        { "type": "text", "id": "unit", "label": "Unit (e.g. box, piece)", "default": "piece" }
+      ]
+    }
+  ],
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

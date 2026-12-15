@@ -470,6 +470,8 @@
         calc.dispatchEvent(new Event('recalc'));
       }
 
+      root.dispatchEvent(new CustomEvent('hw:variant', { bubbles: true, detail: variant }));
+
       const url = new URL(window.location.href);
       url.searchParams.set('variant', variant.id);
       window.history.replaceState({}, '', url);
@@ -532,6 +534,216 @@
     });
   }
 
+
+  /* ---------- 3D viewer (S4) ---------- */
+
+  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let currentSwatch = null;
+
+  function toLinear(hex) {
+    const n = parseInt(String(hex).replace('#', ''), 16);
+    return [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    }).concat(1);
+  }
+
+  function recolour(viewer, detail) {
+    const mv = viewer && $('model-viewer', viewer);
+    if (!mv || !mv.model || !detail || !detail.swatch) return;
+    const target = viewer.dataset.recolour || 'finish';
+    const name = String(detail.options && detail.options[0] || '').toLowerCase();
+    for (const material of mv.model.materials) {
+      if (material.name !== target) continue;
+      material.pbrMetallicRoughness.setBaseColorFactor(toLinear(detail.swatch));
+      if (target === 'finish' && material.pbrMetallicRoughness.setRoughnessFactor) {
+        const rough = name.includes('matte') ? 0.6 : name.includes('polished') ? 0.12 : name.includes('aged') ? 0.5 : 0.32;
+        material.pbrMetallicRoughness.setRoughnessFactor(rough);
+      }
+    }
+  }
+
+  function loadModelViewer() {
+    return new Promise((resolve, reject) => {
+      if (window.customElements && window.customElements.get('model-viewer')) {
+        resolve();
+        return;
+      }
+      if (!window.Shopify || typeof window.Shopify.loadFeatures !== 'function') {
+        reject(new Error('3D viewer unavailable'));
+        return;
+      }
+      window.Shopify.loadFeatures([{
+        name: 'model-viewer-ui',
+        version: '1.0',
+        onLoad: (errors) => (errors ? reject(errors) : resolve()),
+      }]);
+    });
+  }
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-viewer3d-open]');
+    if (!button) return;
+    const viewer = button.closest('[data-viewer3d]');
+    const stage = $('[data-viewer3d-stage]', viewer);
+    const template = $('[data-viewer3d-template]', viewer);
+    const status = $('[data-viewer3d-status]', viewer);
+    if (status) status.textContent = strings.viewerLoading;
+    button.setAttribute('aria-disabled', 'true');
+    try {
+      await loadModelViewer();
+      const mv = template.content.firstElementChild.cloneNode(true);
+      mv.setAttribute('loading', 'eager');
+      mv.setAttribute('reveal', 'auto');
+      mv.setAttribute('tabindex', '0');
+      if (!reducedMotion()) {
+        mv.setAttribute('auto-rotate', '');
+        mv.setAttribute('auto-rotate-delay', '1500');
+        mv.setAttribute('rotation-per-second', '18deg');
+      }
+      mv.addEventListener('load', () => {
+        recolour(viewer, currentSwatch);
+        if (status) status.textContent = strings.viewerReady;
+      }, { once: true });
+      stage.querySelectorAll('.viewer3d__poster, [data-viewer3d-open]').forEach((el) => el.remove());
+      stage.append(mv);
+      stage.classList.add('is-live');
+      mv.focus();
+    } catch {
+      if (status) status.textContent = strings.error;
+      button.removeAttribute('aria-disabled');
+    }
+  });
+
+  document.addEventListener('hw:variant', (event) => {
+    currentSwatch = event.detail;
+    $$('[data-viewer3d]').forEach((viewer) => recolour(viewer, currentSwatch));
+  });
+
+  // Start from the variant shown on load.
+  function initialSwatch() {
+    const json = $('[data-variants]');
+    const idInput = $('[data-variant-id]');
+    if (!json || !idInput) return;
+    const { variants } = JSON.parse(json.textContent);
+    currentSwatch = variants.find((v) => String(v.id) === String(idInput.value)) || null;
+  }
+
+  /* ---------- Room kit builder (S4) ---------- */
+
+  function initBundle(root) {
+    const form = $('[data-bundle-form]', root);
+    if (!form) return;
+    const money = new Intl.NumberFormat(config.locale || 'en', { style: 'currency', currency: config.currency || 'USD' });
+    const linesEl = $('[data-bundle-lines]', root);
+    const totalEl = $('[data-bundle-total]', root);
+    const errorEl = $('[data-bundle-error]', root);
+    const addButton = $('[data-bundle-add]', root);
+    const steps = $$('[data-step]', root).map((fieldset) => ({
+      fieldset,
+      qty: Number(fieldset.dataset.qty) || 1,
+      label: fieldset.dataset.label,
+      products: JSON.parse($('[data-step-products]', fieldset).textContent),
+      select: $('[data-variant-select]', fieldset),
+      selectLabel: $('[data-variant-label]', fieldset),
+    }));
+
+    const activeKit = () => $('input[name="kit"]:checked', form);
+
+    function fillSelect(step) {
+      const handle = $('input[type="radio"]:checked', step.fieldset)?.value;
+      const product = step.products.find((p) => p.handle === handle);
+      if (!product) return;
+      const previous = step.select.value;
+      step.select.innerHTML = '';
+      for (const v of product.variants) {
+        const option = new Option(`${v.name} – ${money.format(v.price / 100)}`, v.id);
+        option.disabled = !v.available;
+        step.select.append(option);
+      }
+      if ([...step.select.options].some((o) => o.value === previous)) step.select.value = previous;
+      step.selectLabel.textContent = product.option || step.selectLabel.textContent;
+    }
+
+    function chosen() {
+      const kit = activeKit();
+      return steps
+        .filter((step) => step.fieldset.closest('[data-kit-panel]').dataset.kitPanel === kit.value)
+        .map((step) => {
+          const handle = $('input[type="radio"]:checked', step.fieldset)?.value;
+          const product = step.products.find((p) => p.handle === handle);
+          const variant = product && product.variants.find((v) => String(v.id) === step.select.value);
+          return product && variant ? { step, product, variant } : null;
+        })
+        .filter(Boolean);
+    }
+
+    function render() {
+      const kit = activeKit();
+      $$('[data-kit-panel]', root).forEach((panel) => {
+        panel.hidden = panel.dataset.kitPanel !== kit.value;
+      });
+      const items = chosen();
+      linesEl.innerHTML = '';
+      let total = 0;
+      for (const { step, product, variant } of items) {
+        const li = document.createElement('li');
+        li.className = 'bundle__line';
+        const name = document.createElement('span');
+        name.textContent = `${step.qty} × ${product.title}, ${variant.name}`;
+        const price = document.createElement('span');
+        price.textContent = money.format((variant.price * step.qty) / 100);
+        li.append(name, price);
+        linesEl.append(li);
+        total += variant.price * step.qty;
+      }
+      totalEl.textContent = money.format(total / 100);
+      addButton.disabled = items.length === 0 || items.some(({ variant }) => !variant.available);
+    }
+
+    form.addEventListener('change', (event) => {
+      const step = steps.find((s) => s.fieldset.contains(event.target));
+      if (step && event.target.type === 'radio') fillSelect(step);
+      if (errorEl) errorEl.hidden = true;
+      render();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const kitTitle = activeKit().dataset.kitTitle;
+      const bundleId = `kit-${Date.now().toString(36)}`;
+      const items = chosen().map(({ step, variant }) => ({
+        id: variant.id,
+        quantity: step.qty,
+        properties: { 'Room kit': kitTitle, _bundle_id: bundleId },
+      }));
+      addButton.setAttribute('aria-disabled', 'true');
+      try {
+        const data = await cartRequest(routes.cartAdd, { items });
+        if (!useDrawer()) {
+          window.location.href = routes.cart;
+          return;
+        }
+        renderSections(data.sections);
+        openDialog(drawer(), addButton);
+        announce(strings.bundleAdded.replace('[kit]', kitTitle));
+      } catch (error) {
+        if (error.fallback) {
+          window.location.href = routes.cart;
+          return;
+        }
+        errorEl.textContent = error.message || strings.error;
+        errorEl.hidden = false;
+        announce(errorEl.textContent);
+      } finally {
+        addButton.removeAttribute('aria-disabled');
+      }
+    });
+
+    steps.forEach(fillSelect);
+    render();
+  }
+
   /* ---------- Collection sort ---------- */
 
   document.addEventListener('change', (event) => {
@@ -543,6 +755,8 @@
 
   function init() {
     enhanceQuantities();
+    initialSwatch();
+    $$('[data-bundle]').forEach(initBundle);
     $$('[data-product]').forEach((root) => {
       initVariantPicker(root);
       initCalculator(root);
@@ -558,6 +772,7 @@
   // Theme editor: re-run when a section reloads.
   document.addEventListener('shopify:section:load', (event) => {
     enhanceQuantities();
+    $$('[data-bundle]', event.target).forEach(initBundle);
     $$('[data-product]', event.target).forEach((root) => {
       initVariantPicker(root);
       initCalculator(root);

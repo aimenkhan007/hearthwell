@@ -87,6 +87,9 @@
           calcResult: {{ 'products.calculator.result' | t: area: '[area]', boxes: '[boxes]', total: '[total]' | json }},
           calcApply: {{ 'products.calculator.apply' | t: boxes: '[boxes]' | json }},
           calcInvalid: {{ 'products.calculator.invalid' | t | json }},
+          viewerLoading: {{ 'products.viewer.loading' | t | json }},
+          viewerReady: {{ 'products.viewer.ready' | t | json }},
+          bundleAdded: {{ 'bundle.added' | t: kit: '[kit]' | json }},
           calcEmpty: {{ 'products.calculator.empty' | t | json }}
         }
       };
