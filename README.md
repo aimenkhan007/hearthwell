@@ -18,7 +18,7 @@
 | S2 | 40 demo products, collections, metafields, seed script | Done (seed runs against your dev store) |
 | S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
 | S4 | 3D fixture viewer, room kit bundle builder | Done |
-| S5 | Filters, cross-links, test checkout | In progress |
+| S5 | Filters, cross-links, test checkout | Done |
 
 ## Run it locally
 
@@ -136,6 +136,12 @@ The home page "Build a kit" button links to the Room kits page (S4).
 
 - `tests-shopify/s5.spec.mjs`: a filter narrows the grid by keyboard (Space), the URL follows, focus stays put, Back and Forward restore the list, chips remove filters, a filtered address loads filtered, sorting keeps the filter, the form works with JavaScript off, the four filters are present, and axe finds no WCAG A or AA violations on home, collection, product and cart.
 - Lighthouse on the same four pages: see [docs/lighthouse/shopify.md](docs/lighthouse/shopify.md). The only accessibility audit below full marks is Shopify's preview bar iframe, which is not part of the theme.
+
+- **Test orders** (placed by hand on 2026-12-15 through the test payment gateway, because Shopify's checkout pages block automated browsers):
+  - **#1001, free samples:** 2 samples, $0.00 with free sample shipping, no payment step, Paid. Both lines carry `Sample of` (and the hidden `_parent_product_id`).
+  - **#1002, room kit:** Kitchen refresh kit, 4 lines ($612.00) plus $9.00 shipping = $621.00, test card `1`, Paid. All 4 lines carry `Room kit: Kitchen refresh kit` and one shared `_bundle_id`.
+
+  Checkout rejects fictional 555 phone numbers, so leave the optional phone field empty.
 
 ### Store setup (once, in the Shopify admin, free)
 
