@@ -141,6 +141,7 @@ The home page "Build a kit" button links to the Room kits page (S4).
 
 1. **Filters:** install **Search & Discovery** (by Shopify, free). Under Filters, add the product metafields *Material type* and *Price band* and the variant metafields *Colour family* and *Finish type*, and keep Availability.
 2. **Test payments:** Settings > Payments > activate the **Test payment gateway** (Shopify's new name for the Bogus Gateway; development stores can only take test payments). At checkout, card number `1` approves, `2` declines and `3` simulates a gateway failure, with any future expiry date and any 3-digit security code. No money moves, and the store only ever uses this gateway.
+3. **Shipping for the demo:** Settings > Markets > add an active **United States** market in USD (a new dev store only has its home country). In that market's shipping, add **Standard shipping** (flat $9.00) and **Free sample shipping** ($0.00, order amount $0.00 to $0.99), so a sample-only order really is free.
 
 ## Credits
 
