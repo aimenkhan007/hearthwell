@@ -14,7 +14,7 @@ Every image, font and 3D model in this repo is listed here before it is committe
 | Asset | Source | Licence |
 | --- | --- | --- |
 | Hearthwell wordmark and house icon (WordPress, and `shopify/theme/snippets/logo.liquid`) | Drawn for this project as inline SVG | Own work |
-| UI icons (phone, menu, close, arrow; Shopify `snippets/icon.liquid` adds cart, search, chevron, plus, minus, truck, return, swatch, trash) | Drawn for this project as inline SVG | Own work |
+| UI icons (phone, menu, close, arrow; Shopify `snippets/icon.liquid` adds cart, search, chevron, plus, minus, truck, return, swatch, filter, trash) | Drawn for this project as inline SVG | Own work |
 | Favicon (`assets/icons/favicon.svg`, copied to `shopify/theme/assets/favicon.svg`) and Apple touch icon (`apple-touch-icon.png`, made by `npm run og`) | The logo mark on a forest square, drawn for this project | Own work |
 
 ## Images

@@ -18,7 +18,7 @@
 | S2 | 40 demo products, collections, metafields, seed script | Done (seed runs against your dev store) |
 | S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
 | S4 | 3D fixture viewer, room kit bundle builder | Done |
-| S5 | Filters and cross-links | Not started |
+| S5 | Filters, cross-links, test checkout | In progress |
 
 ## Run it locally
 
@@ -58,6 +58,7 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run shopify:images` | Draws the 185 Shopify product images into `shopify/seed/images/` |
 | `npm run shopify:seed -- --store <name>.myshopify.com` | Creates or updates the products, collections, metafields and menus on the dev store (`--dry-run` checks the data without a store) |
 | `npm run test:shopify` | Playwright tests on the dev store (needs `SHOPIFY_STOREFRONT_PASSWORD`; `SHOPIFY_THEME_ID` previews an unpublished theme) |
+| `npm run lighthouse:shopify` | Lighthouse on the store's home, collection, product and cart pages, mobile and desktop (reuses the session from `test:shopify`); results in [docs/lighthouse/shopify.md](docs/lighthouse/shopify.md) |
 | `npm run shopify:dev` | Previews the Shopify theme on your dev store (asks you to log in and pick the store) |
 
 ## Design notes
@@ -82,7 +83,7 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 - **Cart drawer:** a native `<dialog>` redrawn through the Ajax Cart API and the Section Rendering API (`sections=cart-drawer`), with quantity steppers, remove, and a status message for screen readers. Without JavaScript the cart link and the product form fall back to the cart page.
 - **Settings:** colours (same palette as WordPress, checked by `npm run lint:contrast`), heading and body fonts (Fraunces and Inter bundled in `assets/`, or system fonts), body size, cart drawer or cart page, shipping note, and the link to the remodeling site.
 - **Demo label:** a fixed bar on every page, including the password page, that the theme editor cannot remove.
-- **Test checkout:** the cart page explains the Bogus test gateway (card number `1`). No real payments.
+- **Test checkout:** the cart page explains Shopify's test payment gateway, formerly the Bogus Gateway (card number `1`). No real payments.
 
 Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -- --store <your-dev-store>.myshopify.com` and sign in when the CLI asks.
 
@@ -115,6 +116,31 @@ The home page "Build a kit" button links to the Room kits page (S4).
 - **Room kits** (`/pages/room-kits`, template `page.bundle`): choose the Powder room kit or the Kitchen refresh kit, then one product and finish for each of 4 steps (products and quantities are section blocks, editable in the theme editor). The summary and total update live. "Add kit to cart" sends **one** `/cart/add.js` request with all items, each with a visible `Room kit` property and a shared hidden `_bundle_id`. There is no kit discount: the prices are the normal ones.
 
 `tests-shopify/s4.spec.mjs` checks that the model loads and recolours, that it does not auto-rotate with reduced motion, the kit total, the single add request and its properties, and axe on both pages.
+
+## Filters, cross-links and test checkout (S5)
+
+- **Filters:** collection pages use Shopify's own storefront filtering (`collection.filters`), so the store does the filtering and the theme draws it. The seed adds three short filter fields next to the existing colour family:
+  - Material: product `material_type` (Wood, Vinyl, Porcelain, Brass, ...)
+  - Colour: variant `colour_family`, shown with a colour dot and its name
+  - Finish: variant `finish_type` (Matte, Satin, Gloss, Brushed, ...)
+  - Price: product `price_band` (Under $25 ... $500 and up), shown in price order. Shopify's own price filter is hidden when this one is on, because it would match every floor and tile through its $0 free-sample variant.
+
+  Which filters appear is chosen in Shopify's free **Search & Discovery** app (see the setup below).
+- **URL state and keyboard:** the filter form is a plain GET form, so a filtered page has its own address (`?filter.p.m.custom.material_type=Wood&sort_by=price-ascending`) and works without JavaScript (Apply button). With JavaScript each change redraws the section through the Section Rendering API, the address follows with `history.pushState` (Back works), the product count is announced, and focus stays on the control you used. Groups are `<details>` elements; checkboxes, links and the sort menu are normal form controls. Active filters show as removable chips, plus "Clear all filters". On phones the filters fold into a "Filters" button.
+- **Cross-links:**
+  - The WordPress footer links to the store.
+  - The Materials section of the Kitchen, Bathroom and Flooring pages links to the matching collection (`shop:/collections/...` links, resolved from `shop_url` in `inc/brand.php`; empty hides them).
+  - The store header and footer link to the remodeling site, and product pages offer "Get a free installation estimate". All use Theme settings > Brand > Hearthwell Remodeling site, and are hidden while that is empty.
+
+### Checks
+
+- `tests-shopify/s5.spec.mjs`: a filter narrows the grid by keyboard (Space), the URL follows, focus stays put, Back and Forward restore the list, chips remove filters, a filtered address loads filtered, sorting keeps the filter, the form works with JavaScript off, the four filters are present, and axe finds no WCAG A or AA violations on home, collection, product and cart.
+- Lighthouse on the same four pages: see [docs/lighthouse/shopify.md](docs/lighthouse/shopify.md). The only accessibility audit below full marks is Shopify's preview bar iframe, which is not part of the theme.
+
+### Store setup (once, in the Shopify admin, free)
+
+1. **Filters:** install **Search & Discovery** (by Shopify, free). Under Filters, add the product metafields *Material type* and *Price band* and the variant metafields *Colour family* and *Finish type*, and keep Availability.
+2. **Test payments:** Settings > Payments > activate the **Test payment gateway** (Shopify's new name for the Bogus Gateway; development stores can only take test payments). At checkout, card number `1` approves, `2` declines and `3` simulates a gateway failure, with any future expiry date and any 3-digit security code. No money moves, and the store only ever uses this gateway.
 
 ## Credits
 

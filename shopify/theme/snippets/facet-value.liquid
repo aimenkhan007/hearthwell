@@ -1,0 +1,27 @@
+{%- comment -%}
+  One filter checkbox. Usage: {% render 'facet-value', value: value, id: value_id, swatch: hex %}
+  `swatch` is an optional hex for colour filters; the name is always shown as text too.
+{%- endcomment -%}
+{%- liquid
+  assign is_empty = false
+  if value.count == 0 and value.active == false
+    assign is_empty = true
+  endif
+  assign dot = swatch
+  if value.swatch.color
+    assign dot = value.swatch.color
+  endif
+-%}
+<li class="facet__item{% if is_empty %} is-empty{% endif %}">
+  <input class="facet__check" type="checkbox" id="{{ id }}"
+    name="{{ value.param_name }}" value="{{ value.value | escape }}"
+    {% if value.active %}checked{% endif %}
+    {% if is_empty %}disabled{% endif %}>
+  <label for="{{ id }}">
+    {%- if dot != blank -%}
+      <span class="facet__swatch" style="--swatch: {{ dot }}" aria-hidden="true"></span>
+    {%- endif -%}
+    <span class="facet__label">{{ value.label | escape }}</span>
+    <span class="facet__value-count">({{ value.count }}<span class="visually-hidden"> {{ 'collections.filters.products' | t }}</span>)</span>
+  </label>
+</li>

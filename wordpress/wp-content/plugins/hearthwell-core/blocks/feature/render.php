@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 $hw_a    = $attributes;
 $hw_id   = wp_unique_id( 'hw-feature-' );
 $hw_list = hearthwell_core_list( $hw_a['list'], false );
+$hw_btn  = $hw_a['buttonLabel'] ? hearthwell_core_url( $hw_a['buttonUrl'] ) : '';
 $hw_cls  = 'hw-section hw-feature hw-tone--' . sanitize_html_class( $hw_a['tone'] ) . ( $hw_a['reverse'] ? ' hw-feature--reverse' : '' ) . ( $hw_a['imageId'] ? '' : ' hw-feature--no-image' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => $hw_cls ) ); // phpcs:ignore ?> aria-labelledby="<?php echo esc_attr( $hw_id ); ?>">
@@ -30,8 +31,8 @@ $hw_cls  = 'hw-section hw-feature hw-tone--' . sanitize_html_class( $hw_a['tone'
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
-			<?php if ( $hw_a['buttonLabel'] && $hw_a['buttonUrl'] ) : ?>
-				<p><a class="btn btn--primary" href="<?php echo esc_url( hearthwell_core_url( $hw_a['buttonUrl'] ) ); ?>"><?php echo esc_html( $hw_a['buttonLabel'] ); ?></a></p>
+			<?php if ( $hw_btn ) : ?>
+				<p><a class="btn btn--primary" href="<?php echo esc_url( $hw_btn ); ?>"><?php echo esc_html( $hw_a['buttonLabel'] ); ?></a></p>
 			<?php endif; ?>
 		</div>
 	</div>

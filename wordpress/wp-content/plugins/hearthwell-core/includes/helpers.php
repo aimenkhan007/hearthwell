@@ -32,13 +32,19 @@ function hearthwell_core_brand( $key ) {
 }
 
 /**
- * Resolves a link stored in a block attribute: site-relative paths become full URLs.
+ * Resolves a link stored in a block attribute: site-relative paths become full URLs, and
+ * "shop:/collections/kitchen" becomes a link into the Hearthwell Supply store (the brand's
+ * shop_url). Returns '' for a shop link while no store address is set, so the link is hidden.
  *
  * @param string $url Stored URL or path.
  * @return string
  */
 function hearthwell_core_url( $url ) {
 	$url = (string) $url;
+	if ( str_starts_with( $url, 'shop:' ) ) {
+		$shop = rtrim( (string) hearthwell_core_brand( 'shop_url' ), '/' );
+		return $shop ? $shop . substr( $url, 5 ) : '';
+	}
 	if ( str_starts_with( $url, '/' ) ) {
 		return home_url( $url );
 	}

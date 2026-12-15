@@ -1069,6 +1069,266 @@ dialog {
   display: none;
 }
 
+/* Text link with a bit more weight, used for "Clear all filters" and cross-links. */
+.link {
+  font-weight: 600;
+}
+
+/* Installation cross-link (S5) */
+
+.product__install {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--hw-radius-m);
+  background: var(--hw-sand);
+}
+
+.product__install p {
+  margin: 0 0 0.5rem;
+}
+
+.product__install-title {
+  font-weight: 600;
+}
+
+/* Collection filters (S5) */
+
+.facets__layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .facets__layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .facets__panel {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.facets__results {
+  min-width: 0;
+}
+
+.facets [aria-busy='true'] .product-grid,
+[data-facets][aria-busy='true'] .product-grid {
+  opacity: 0.55;
+}
+
+.facets__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(34 38 42 / 25%);
+  border-radius: var(--hw-radius-s);
+  background: var(--hw-white);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.facets__toggle::-webkit-details-marker,
+.facet__summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (min-width: 800px) {
+  .facets__toggle {
+    display: none;
+  }
+}
+
+.facets__badge {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--hw-forest);
+  color: var(--hw-white);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.facets__groups {
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 800px) {
+  .facets__groups {
+    margin-top: 0;
+  }
+}
+
+.facet {
+  border-bottom: 1px solid rgb(34 38 42 / 15%);
+}
+
+.facet__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.facet__summary .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: auto;
+  transition: transform 0.2s var(--hw-ease);
+}
+
+.facet[open] > .facet__summary .icon {
+  transform: rotate(180deg);
+}
+
+.facet__count {
+  color: var(--hw-muted);
+  font-weight: 400;
+}
+
+.facet__values,
+.facet__price {
+  margin: 0;
+  padding: 0 0 1rem;
+  border: 0;
+  min-width: 0;
+}
+
+.facet__list {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facet__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 36px;
+}
+
+.facet__check {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--hw-forest);
+}
+
+.facet__item label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.facet__item.is-empty label {
+  color: var(--hw-muted);
+  cursor: default;
+}
+
+.facet__swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(34 38 42 / 30%);
+}
+
+.facet__value-count {
+  color: var(--hw-muted);
+}
+
+.facet__price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.facet__money {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.facet__hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--hw-muted);
+  font-size: 0.9rem;
+}
+
+.facets__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.js [data-facets-apply] {
+  display: none;
+}
+
+.facets__results .facets__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--hw-forest);
+  border-radius: 999px;
+  background: var(--hw-white);
+  color: var(--hw-forest);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.chip:hover {
+  background: var(--hw-sand);
+}
+
+.chip .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.collection__count:focus {
+  outline: none;
+}
+
+.collection__count:focus-visible {
+  outline: var(--hw-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facet__summary .icon {
+    transition: none;
+  }
+}
+
 /* Pagination */
 
 .pagination {

@@ -35,8 +35,8 @@ function hearthwell_brand( $key = null ) {
 				'region'        => 'Greater Larkfield',
 				'hours'         => 'Mon to Fri 8am to 6pm, Sat 9am to 1pm',
 				'estimate_path' => '/estimate/',
-				// Set to the Hearthwell Supply storefront in phase S5. Empty hides the link.
-				'shop_url'      => '',
+				// The Hearthwell Supply demo store (password on the portfolio page). Empty hides shop links.
+				'shop_url'      => 'https://hearthwell-supply.myshopify.com',
 				'demo_label'    => 'Demo company, fictional brand',
 				'attribution'   => 'Independent demo inspired by remodeling and flooring sites I built for clients. I rebuilt the idea from scratch with a custom theme.',
 			)

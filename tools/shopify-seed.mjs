@@ -11,7 +11,7 @@ import { mkdtempSync, readFileSync, writeFileSync, existsSync, statSync } from '
 import { tmpdir } from 'node:os';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { products, collections, ROOMS, VENDOR } from '../shopify/seed/catalog.mjs';
+import { products, collections, ROOMS, VENDOR, materialType, finishType, priceBand } from '../shopify/seed/catalog.mjs';
 import { drawAll, IMAGE_DIR, imageName, variantsOf, hasRoomView } from './shopify-images.mjs';
 import { buildAll as buildModels, MODEL_DIR, MODELS } from './shopify-models.mjs';
 
@@ -43,6 +43,10 @@ const DEFINITIONS = [
   { ownerType: 'PRODUCTVARIANT', key: 'swatch', name: 'Swatch colour', type: 'color' },
   { ownerType: 'PRODUCTVARIANT', key: 'colour_family', name: 'Colour family', type: 'single_line_text_field' },
   { ownerType: 'PRODUCTVARIANT', key: 'room_image', name: 'Room image', type: 'file_reference' },
+  // S5 collection filters (turned on in the free Shopify Search & Discovery app).
+  { ownerType: 'PRODUCT', key: 'material_type', name: 'Material type', type: 'single_line_text_field' },
+  { ownerType: 'PRODUCT', key: 'price_band', name: 'Price band', type: 'single_line_text_field' },
+  { ownerType: 'PRODUCTVARIANT', key: 'finish_type', name: 'Finish type', type: 'single_line_text_field' },
 ];
 
 /* ---------- build inputs from the catalogue ---------- */
@@ -109,6 +113,7 @@ export function productInput(p, source) {
         metafields: [
           { namespace: NS, key: 'swatch', type: 'color', value: hex },
           { namespace: NS, key: 'colour_family', type: 'single_line_text_field', value: family },
+          { namespace: NS, key: 'finish_type', type: 'single_line_text_field', value: finishType(p, value) },
         ],
       });
     }
@@ -116,6 +121,8 @@ export function productInput(p, source) {
 
   const metafields = [
     { namespace: NS, key: 'material', type: 'single_line_text_field', value: p.material },
+    { namespace: NS, key: 'material_type', type: 'single_line_text_field', value: materialType(p) },
+    { namespace: NS, key: 'price_band', type: 'single_line_text_field', value: priceBand(p.price) },
     { namespace: NS, key: 'sample_available', type: 'boolean', value: String(Boolean(p.sample)) },
     {
       namespace: NS,

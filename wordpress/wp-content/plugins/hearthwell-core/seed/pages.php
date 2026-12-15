@@ -67,6 +67,9 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 					'list'    => implode( "\n", $materials['list'] ),
 					'imageId' => 'img:' . $materials['image'],
 					'reverse' => true,
+					// Cross-link to the matching Hearthwell Supply collection (S5).
+					'buttonLabel' => 'flooring' === $room ? 'Order free floor samples' : 'Shop ' . $room . ' materials',
+					'buttonUrl'   => 'shop:/collections/' . $room,
 				),
 			),
 			array(

@@ -108,6 +108,9 @@
       "note": "Simplified demo model made for this project; the finish follows your choice above.",
       "loading": "Loading the 3D model…",
       "ready": "3D model ready. Use the arrow keys to turn it."
+    },
+    "install": {
+      "link": "Get a free installation estimate"
     }
   },
   "collections": {
@@ -118,7 +121,21 @@
     "sort_by": "Sort by",
     "apply": "Apply",
     "empty": "No products in this collection yet.",
-    "view_all": "Browse all products"
+    "view_all": "Browse all products",
+    "filters": {
+      "label": "Filter and sort products",
+      "title": "Filters",
+      "active": "active",
+      "active_label": "Active filters",
+      "from": "From",
+      "to": "To",
+      "price_hint": "Whole dollars, up to {{ max }}.",
+      "clear_all": "Clear all filters",
+      "remove": "Remove filter",
+      "none": "No products match these filters. Try removing one.",
+      "products": "products",
+      "band_order": "Under $25|$25 to $99|$100 to $249|$250 to $499|$500 and up"
+    }
   },
   "cart": {
     "title": "Your cart",
@@ -136,7 +153,7 @@
     "remove_title": "Remove {{ title }}",
     "test": {
       "title": "Test checkout",
-      "body": "This demo store uses Shopify's Bogus test gateway. At checkout, enter 1 as the card number, any future expiry date, any security code and the name Bogus Gateway. No money moves."
+      "body": "This demo store uses Shopify's test payment gateway (formerly the Bogus Gateway). At checkout, enter 1 as the card number, any future expiry date and any security code. No money moves."
     },
     "status": {
       "added": "Added to your cart.",

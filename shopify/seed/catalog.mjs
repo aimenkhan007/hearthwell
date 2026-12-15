@@ -597,3 +597,68 @@ export const collections = [
   { handle: 'free-samples', title: 'Free samples', tag: 'sample', text: 'Order up to 5 free samples of any floor or tile.' },
   { handle: 'best-sellers', title: 'Best sellers', tag: 'best-seller', text: 'The materials Hearthwell Remodeling uses most often (demo data).' },
 ];
+
+/* ---------- Filter values (S5) ----------
+   Short, shared values for the collection filters, derived from the catalogue above. */
+
+const MATERIAL_TYPES = [
+  [/oak|hickory/i, 'Wood'],
+  [/bamboo/i, 'Bamboo'],
+  [/cork/i, 'Cork'],
+  [/laminate/i, 'Laminate'],
+  [/vinyl/i, 'Vinyl'],
+  [/plywood/i, 'Plywood'],
+  [/leather/i, 'Leather'],
+  [/terracotta/i, 'Terracotta'],
+  [/porcelain/i, 'Porcelain'],
+  [/ceramic/i, 'Ceramic'],
+  [/brass/i, 'Brass'],
+  [/zinc/i, 'Zinc'],
+  [/aluminium/i, 'Aluminium'],
+  [/stainless/i, 'Stainless steel'],
+  [/steel/i, 'Steel'],
+];
+
+/** Main material, for the Material filter: "Engineered oak, 3 mm wear layer" -> "Wood". */
+export function materialType(p) {
+  const hit = MATERIAL_TYPES.find(([re]) => re.test(p.material));
+  if (!hit) throw new Error(`No material type for ${p.handle}: ${p.material}`);
+  return hit[1];
+}
+
+const SURFACE = [
+  [/oil/i, 'Oiled'],
+  [/texture/i, 'Textured'],
+  [/matte|honed/i, 'Matte'],
+  [/satin|low sheen/i, 'Satin'],
+  [/polished|chrome/i, 'Polished'],
+  [/gloss/i, 'Gloss'],
+  [/brushed/i, 'Brushed'],
+  [/aged/i, 'Aged'],
+];
+
+/** Finish type of one variant, for the Finish filter. Floors and tile take the product's
+    surface finish; hardware, faucets and vanities take it from the variant's own name. */
+export function finishType(p, variantName) {
+  if (p.finish) {
+    const hit = SURFACE.find(([re]) => re.test(p.finish));
+    if (hit) return hit[1];
+  }
+  if (/leather/i.test(p.material)) return 'Natural';
+  if (p.type === 'Vanities' && p.colours && !/brass|black/i.test(variantName)) {
+    return /oak/i.test(variantName) ? 'Oiled' : 'Painted';
+  }
+  const hit = SURFACE.find(([re]) => re.test(variantName));
+  if (!hit) throw new Error(`No finish type for ${p.handle} / ${variantName}`);
+  return hit[1];
+}
+
+/** Price band of the full product (never the $0 sample), for the Price filter. */
+export const PRICE_BANDS = [
+  [25, 'Under $25'],
+  [100, '$25 to $99'],
+  [250, '$100 to $249'],
+  [500, '$250 to $499'],
+  [Infinity, '$500 and up'],
+];
+export const priceBand = (price) => PRICE_BANDS.find(([max]) => price < max)[1];

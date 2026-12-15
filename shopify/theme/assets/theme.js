@@ -744,18 +744,107 @@
     render();
   }
 
-  /* ---------- Collection sort ---------- */
+  /* ---------- Collection filters and sort (S5) ---------- */
+
+  // The filter form is a plain GET form, so it works without JavaScript. With JavaScript each
+  // change redraws the section through the Section Rendering API and the URL follows with
+  // history.pushState, so the back button and shared links keep the same filters.
+  const facetsRoot = () => $('[data-facets]');
+  const narrow = () => window.matchMedia('(max-width: 799px)').matches;
+  let facetTimer = null;
+  let facetRequest = null;
+
+  function facetQuery(form) {
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(form)) {
+      if (String(value).trim() !== '') params.append(key, value);
+    }
+    return params.toString();
+  }
+
+  function openGroups(root) {
+    return $$('details.facet', root).map((d) => d.open);
+  }
+
+  async function renderFacets(query, { push = true, focus = null } = {}) {
+    const root = facetsRoot();
+    if (!root) return;
+    const pageUrl = `${window.location.pathname}${query ? `?${query}` : ''}`;
+    const sectionUrl = `${window.location.pathname}?${query ? `${query}&` : ''}section_id=${root.dataset.sectionId}`;
+    if (facetRequest) facetRequest.abort();
+    facetRequest = new AbortController();
+    const groups = openGroups(root);
+    const panelOpen = $('[data-facets-panel]', root)?.open;
+    root.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(sectionUrl, { signal: facetRequest.signal, headers: { Accept: 'text/html' } });
+      if (!response.ok) throw new Error(String(response.status));
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const next = $('[data-facets]', doc);
+      if (!next) throw new Error('No filter section in the response');
+      root.innerHTML = next.innerHTML;
+      // Keep what the visitor had open.
+      $$('details.facet', root).forEach((d, i) => {
+        if (groups[i] !== undefined) d.open = groups[i];
+      });
+      const panel = $('[data-facets-panel]', root);
+      if (panel && panelOpen !== undefined) panel.open = narrow() ? panelOpen : true;
+      if (push) window.history.pushState({ facets: true }, '', pageUrl);
+      const count = $('[data-facets-count]', root);
+      if (count) announce(count.textContent.trim());
+      const target = (focus && document.getElementById(focus)) || null;
+      if (target) target.focus();
+      else if (focus === 'count' && count) count.focus();
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      // Bot check or network trouble: load the filtered page normally.
+      window.location.href = pageUrl;
+    } finally {
+      root.removeAttribute('aria-busy');
+    }
+  }
 
   document.addEventListener('change', (event) => {
-    const select = event.target.closest('[data-sort-select]');
-    if (select) select.form.submit();
+    const form = event.target.closest('[data-facets-form]');
+    if (!form) return;
+    window.clearTimeout(facetTimer);
+    const delay = event.target.matches('[data-price-input]') ? 400 : 0;
+    const focus = event.target.id;
+    facetTimer = window.setTimeout(() => renderFacets(facetQuery(form), { focus }), delay);
   });
+
+  document.addEventListener('submit', (event) => {
+    const form = event.target.closest('[data-facets-form]');
+    if (!form) return;
+    event.preventDefault();
+    renderFacets(facetQuery(form), { focus: 'count' });
+  });
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-facets-link]');
+    if (!link || !facetsRoot() || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const url = new URL(link.href, window.location.href);
+    renderFacets(url.searchParams.toString(), { focus: 'count' });
+  });
+
+  window.addEventListener('popstate', () => {
+    if (facetsRoot()) renderFacets(window.location.search.slice(1), { push: false });
+  });
+
+  function initFacets() {
+    const panel = $('[data-facets-panel]');
+    if (!panel) return;
+    // On small screens the filters start folded away; the chips and the badge show what is on.
+    if (narrow()) panel.open = false;
+  }
 
   /* ---------- Init ---------- */
 
   function init() {
     enhanceQuantities();
     initialSwatch();
+    initFacets();
     $$('[data-bundle]').forEach(initBundle);
     $$('[data-product]').forEach((root) => {
       initVariantPicker(root);

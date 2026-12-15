@@ -29,6 +29,13 @@
         },
         "specs": {
           "type": "specs"
+        },
+        "install": {
+          "type": "install",
+          "settings": {
+            "heading": "Want it fitted?",
+            "text": "Hearthwell Remodeling installs floors, tile, vanities and fixtures across Greater Larkfield (same fictional brand)."
+          }
         }
       },
       "block_order": [
@@ -39,6 +46,7 @@
         "buy_buttons",
         "specs",
         "description",
+        "install",
         "note"
       ]
     },
