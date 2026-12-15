@@ -21,7 +21,8 @@
     "shopify:check": "shopify theme check --path shopify/theme --fail-level error",
     "shopify:dev": "shopify theme dev --path shopify/theme",
     "shopify:images": "node tools/shopify-images.mjs",
-    "shopify:seed": "node tools/shopify-seed.mjs"
+    "shopify:seed": "node tools/shopify-seed.mjs",
+    "test:shopify": "playwright test --config playwright.shopify.config.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

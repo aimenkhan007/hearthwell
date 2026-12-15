@@ -4,7 +4,15 @@
   A native <dialog> gives focus containment, Escape to close and an inert page behind it.
 {%- endcomment -%}
 <dialog class="cart-drawer" id="CartDrawer" aria-labelledby="CartDrawerTitle" data-cart-drawer>
-  <div class="cart-drawer__inner" data-cart-drawer-body data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}">
+  {%- liquid
+  assign sample_count = 0
+  for item in cart.items
+    if item.variant.options contains 'Free sample'
+      assign sample_count = sample_count | plus: item.quantity
+    endif
+  endfor
+-%}
+<div class="cart-drawer__inner" data-cart-drawer-body data-sample-count="{{ sample_count }}" data-cart-count-value="{{ cart.item_count }}" data-cart-count-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}">
     <div class="cart-drawer__head">
       <h2 class="cart-drawer__title" id="CartDrawerTitle">
         {{- 'cart.title' | t }}
@@ -19,6 +27,7 @@
     {%- if cart.item_count > 0 -%}
       <form class="cart-drawer__form" action="{{ routes.cart_url }}" method="post" id="CartDrawerForm" data-cart-form>
         <div class="cart-drawer__lines">
+          {% render 'sample-progress', context: 'drawer' %}
           {% render 'cart-lines', context: 'drawer' %}
         </div>
 

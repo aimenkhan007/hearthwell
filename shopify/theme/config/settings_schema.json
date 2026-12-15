@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "Hearthwell Supply",
     "theme_version": "0.1.0",
-    "theme_author": "Hearthwell demo (fictional brand)",
+    "theme_author": "Hearthwell (demo)",
     "theme_documentation_url": "https://github.com/aimenkhan007/hearthwell",
     "theme_support_url": "https://github.com/aimenkhan007/hearthwell/issues"
   },
@@ -14,17 +14,72 @@
         "type": "paragraph",
         "content": "Every text and button pair must reach 4.5:1 contrast. npm run lint:contrast checks the defaults below."
       },
-      { "type": "color", "id": "color_forest", "label": "Forest (headings, header, footer)", "default": "#1F3D36" },
-      { "type": "color", "id": "color_forest_deep", "label": "Deep forest (footer)", "default": "#16302A" },
-      { "type": "color", "id": "color_cream", "label": "Cream (page background)", "default": "#F7F1E6" },
-      { "type": "color", "id": "color_sand", "label": "Sand (panels)", "default": "#E8DCC8" },
-      { "type": "color", "id": "color_clay", "label": "Clay (accents, borders)", "default": "#C4693D" },
-      { "type": "color", "id": "color_clay_dark", "label": "Dark clay (buttons, accent text)", "default": "#A4512B" },
-      { "type": "color", "id": "color_clay_light", "label": "Light clay (demo bar, badges)", "default": "#F2C9AE" },
-      { "type": "color", "id": "color_clay_deep", "label": "Deep clay (accent text on sand)", "default": "#8F4424" },
-      { "type": "color", "id": "color_charcoal", "label": "Charcoal (body text)", "default": "#22262A" },
-      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#5A5F63" },
-      { "type": "color", "id": "color_error", "label": "Error text", "default": "#A3321F" }
+      {
+        "type": "color",
+        "id": "color_forest",
+        "label": "Forest (headings, header, footer)",
+        "default": "#1F3D36"
+      },
+      {
+        "type": "color",
+        "id": "color_forest_deep",
+        "label": "Deep forest (footer)",
+        "default": "#16302A"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream (page background)",
+        "default": "#F7F1E6"
+      },
+      {
+        "type": "color",
+        "id": "color_sand",
+        "label": "Sand (panels)",
+        "default": "#E8DCC8"
+      },
+      {
+        "type": "color",
+        "id": "color_clay",
+        "label": "Clay (accents, borders)",
+        "default": "#C4693D"
+      },
+      {
+        "type": "color",
+        "id": "color_clay_dark",
+        "label": "Dark clay (buttons, accent text)",
+        "default": "#A4512B"
+      },
+      {
+        "type": "color",
+        "id": "color_clay_light",
+        "label": "Light clay (demo bar, badges)",
+        "default": "#F2C9AE"
+      },
+      {
+        "type": "color",
+        "id": "color_clay_deep",
+        "label": "Deep clay (accent text on sand)",
+        "default": "#8F4424"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Charcoal (body text)",
+        "default": "#22262A"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#5A5F63"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error text",
+        "default": "#A3321F"
+      }
     ]
   },
   {
@@ -35,8 +90,14 @@
         "id": "type_heading",
         "label": "Heading font",
         "options": [
-          { "value": "fraunces", "label": "Fraunces (bundled with the theme)" },
-          { "value": "system_serif", "label": "System serif" }
+          {
+            "value": "fraunces",
+            "label": "Fraunces (bundled with the theme)"
+          },
+          {
+            "value": "system_serif",
+            "label": "System serif"
+          }
         ],
         "default": "fraunces"
       },
@@ -45,8 +106,14 @@
         "id": "type_body",
         "label": "Body font",
         "options": [
-          { "value": "inter", "label": "Inter (bundled with the theme)" },
-          { "value": "system_sans", "label": "System sans-serif" }
+          {
+            "value": "inter",
+            "label": "Inter (bundled with the theme)"
+          },
+          {
+            "value": "system_sans",
+            "label": "System sans-serif"
+          }
         ],
         "default": "inter"
       },
@@ -70,10 +137,26 @@
         "id": "cart_type",
         "label": "When something is added",
         "options": [
-          { "value": "drawer", "label": "Open the cart drawer" },
-          { "value": "page", "label": "Go to the cart page" }
+          {
+            "value": "drawer",
+            "label": "Open the cart drawer"
+          },
+          {
+            "value": "page",
+            "label": "Go to the cart page"
+          }
         ],
         "default": "drawer"
+      },
+      {
+        "type": "range",
+        "id": "sample_limit",
+        "label": "Free samples per order",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "default": 5,
+        "info": "Checked in the browser only (demo rule). A real store would use a Cart and Checkout Validation Function."
       },
       {
         "type": "text",
@@ -86,7 +169,11 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "favicon", "label": "Favicon (optional; the Hearthwell mark is used otherwise)" },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon (optional; the Hearthwell mark is used otherwise)"
+      },
       {
         "type": "url",
         "id": "remodeling_url",

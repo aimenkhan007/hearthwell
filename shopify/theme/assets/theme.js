@@ -121,6 +121,9 @@
     return ids;
   }
 
+  const isBotCheck = (response) => response.status === 429
+    || (response.headers.get('content-type') || '').includes('text/html');
+
   async function cartRequest(url, body) {
     const sections = sectionIds();
     const payload = Object.assign({}, body, sections.length ? {
@@ -132,6 +135,14 @@
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(payload),
     });
+    // Shopify can answer with an HTML bot check (HTTP 429) instead of cart data. Flag it so the
+    // caller can fall back to a normal form post, which lets Shopify show its own check page.
+    // (Normal answers from the .js endpoints are served as JavaScript or JSON, never HTML.)
+    if (isBotCheck(response)) {
+      const error = new Error(strings.error);
+      error.fallback = true;
+      throw error;
+    }
     const data = await response.json();
     if (!response.ok || data.status) {
       const error = new Error(data.description || data.message || strings.error);
@@ -200,12 +211,38 @@
   }
 
   async function changeLine(line, quantity, scope) {
+    const lineEl = scope && scope.closest ? scope.closest('.cart-line') || scope : null;
+    if (lineEl && lineEl.hasAttribute('data-sample')) {
+      const holder = lineEl.closest('[data-sample-count]');
+      const input = $('[data-line-input]', lineEl);
+      const before = Number(input && input.defaultValue) || 0;
+      const total = Number(holder && holder.dataset.sampleCount) || 0;
+      if (quantity > before && total - before + quantity > SAMPLE_LIMIT) {
+        if (input) input.value = String(before);
+        announce(strings.sampleLimitCart);
+        const errorHost = lineEl.closest('form');
+        let note = errorHost && $('[data-sample-error]', errorHost);
+        if (errorHost && !note) {
+          note = document.createElement('p');
+          note.className = 'form-error';
+          note.setAttribute('data-sample-error', '');
+          note.setAttribute('role', 'alert');
+          errorHost.prepend(note);
+        }
+        if (note) note.textContent = strings.sampleLimitCart;
+        return;
+      }
+    }
     if (scope) scope.classList.add('is-busy');
     try {
       const data = await cartRequest(routes.cartChange, { line: Number(line), quantity: Number(quantity) });
       renderSections(data.sections);
       announce(quantity === 0 ? strings.removed : strings.updated);
     } catch (error) {
+      if (error.fallback) {
+        window.location.href = routes.cart;
+        return;
+      }
       announce(error.message || strings.error);
       if (scope) scope.classList.remove('is-busy');
     }
@@ -265,14 +302,42 @@
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
-  /* ---------- Product form ---------- */
+  /* ---------- Free sample limit (browser-side demo rule) ---------- */
+
+  // A real store would enforce this on the server with a Cart and Checkout Validation Function.
+  // Here the theme checks the live cart before adding a sample and before raising a sample line.
+  const SAMPLE_LIMIT = Number(config.sampleLimit) || 5;
+  const isSampleItem = (item) => (item.options_with_values || []).some((o) => o.value === 'Free sample')
+    || Boolean(item.properties && item.properties._sample);
+
+  async function samplesInCart() {
+    const response = await fetch(`${routes.cart}.js`, { headers: { Accept: 'application/json' } });
+    if (isBotCheck(response)) {
+      const error = new Error(strings.error);
+      error.fallback = true;
+      throw error;
+    }
+    const cart = await response.json();
+    return cart.items.filter(isSampleItem).reduce((sum, item) => sum + item.quantity, 0);
+  }
+
+  /* ---------- Product forms (buy and free sample) ---------- */
+
+  function showFormError(form, message) {
+    const errorEl = $('[data-form-error]', form);
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+    }
+    announce(message);
+  }
 
   document.addEventListener('submit', async (event) => {
     const form = event.target.closest('[data-product-form]');
     if (!form) return;
-    if (config.cartType !== 'drawer' || !drawer()) return; // cart page mode: normal POST
     event.preventDefault();
 
+    const isSample = form.hasAttribute('data-sample-form');
     const button = $('[data-add-button]', form);
     const errorEl = $('[data-form-error]', form);
     if (errorEl) {
@@ -291,97 +356,180 @@
     if (Object.keys(properties).length) item.properties = properties;
 
     try {
+      if (isSample && (await samplesInCart()) + item.quantity > SAMPLE_LIMIT) {
+        showFormError(form, strings.sampleLimit);
+        return;
+      }
       const data = await cartRequest(routes.cartAdd, { items: [item] });
+      if (!useDrawer()) {
+        window.location.href = routes.cart;
+        return;
+      }
       renderSections(data.sections);
       openDialog(drawer(), button);
-      announce(strings.added);
+      announce(isSample ? strings.sampleAdded : strings.added);
     } catch (error) {
-      if (errorEl) {
-        errorEl.textContent = error.message || strings.error;
-        errorEl.hidden = false;
+      if (error.fallback) {
+        form.submit();
+        return;
       }
-      announce(error.message || strings.error);
+      showFormError(form, error.message || strings.error);
     } finally {
       if (button) button.removeAttribute('aria-disabled');
     }
   });
 
-  /* ---------- Variant picker ---------- */
+  /* ---------- Variant picker, swatches and gallery ---------- */
+
+  function setImage(img, data) {
+    if (!img || !data) return;
+    const widths = [480, 720, 960, 1200, 1400];
+    img.srcset = data.widths.map((url, i) => `${url} ${widths[i]}w`).join(', ');
+    img.src = data.widths[data.widths.length - 1];
+    img.alt = data.alt || '';
+  }
 
   function initVariantPicker(root) {
     const picker = $('[data-variant-picker]', root);
     const json = $('[data-variants]', root);
-    const form = $('[data-product-form]', root);
+    const form = $('[data-product-form]:not([data-sample-form])', root);
     if (!picker || !json || !form) return;
-    const variants = JSON.parse(json.textContent);
+    const { variants, purchaseIndex } = JSON.parse(json.textContent);
     const idInput = $('[data-variant-id]', form);
     const button = $('[data-add-button]', form);
     const label = $('[data-add-label]', form);
+    const addText = label ? label.textContent.trim() : '';
     const priceEl = $('[data-product-price] [data-price]', root);
-    const soldOut = button ? button.dataset.soldOut || null : null;
+    const sampleForm = $('[data-sample-form]', root);
+    const sampleId = sampleForm && $('[data-sample-id]', sampleForm);
+    const calc = $('[data-calc]', root);
+
+    const matches = (variant, options, purchase) => options.every((value, i) => {
+      if (i === purchaseIndex) return variant.options[i] === purchase;
+      return value === null || variant.options[i] === value;
+    });
 
     function selected() {
-      return $$('fieldset', picker).map((fs) => {
-        const checked = $('input:checked', fs);
-        return checked ? checked.value : null;
+      const options = variants[0].options.map(() => null);
+      $$('input[data-option-index]:checked', picker).forEach((input) => {
+        options[Number(input.dataset.optionIndex)] = input.value;
       });
+      return options;
     }
 
     function markAvailability(current) {
       $$('input[data-option-index]', picker).forEach((input) => {
-        const index = Number(input.dataset.optionIndex);
         const options = current.slice();
-        options[index] = input.value;
-        const match = variants.find((v) => v.options.every((o, i) => o === options[i]));
+        options[Number(input.dataset.optionIndex)] = input.value;
+        const match = variants.find((v) => matches(v, options, 'Box'));
         input.classList.toggle('is-unavailable', !match || !match.available);
       });
     }
 
     function update() {
       const options = selected();
-      const variant = variants.find((v) => v.options.every((o, i) => o === options[i]));
+      const variant = variants.find((v) => matches(v, options, 'Box'));
       options.forEach((value, i) => {
         const span = $(`[data-option-selected="${i}"]`, picker);
-        if (span) span.textContent = value;
+        if (span && value !== null) span.textContent = value;
       });
       markAvailability(options);
 
       if (!variant) {
         if (button) button.disabled = true;
-        if (label) label.textContent = button.dataset.unavailable || 'Unavailable';
+        if (label) label.textContent = button.dataset.unavailable;
         return;
       }
       idInput.value = variant.id;
       if (button) button.disabled = !variant.available;
-      if (label) {
-        label.textContent = variant.available ? (button.dataset.addText || label.textContent) : (soldOut || 'Sold out');
-      }
+      if (label) label.textContent = variant.available ? addText : button.dataset.soldOut;
       if (priceEl) {
         priceEl.classList.toggle('price--sale', Boolean(variant.compare));
         priceEl.innerHTML = variant.compare
           ? `<span class="price__now">${variant.price}</span><s class="price__was">${variant.compare}</s>`
           : `<span class="price__now">${variant.price}</span>`;
       }
-      if (variant.media) {
-        $$('[data-media-id]', root).forEach((li) => {
-          li.classList.toggle('is-active', Number(li.dataset.mediaId) === variant.media);
-        });
-        const active = $(`[data-media-id="${variant.media}"]`, root);
-        const list = active && active.parentElement;
-        if (active && list && list.scrollWidth > list.clientWidth) {
-          list.scrollTo({ left: active.offsetLeft - list.offsetLeft, behavior: 'auto' });
-        }
+
+      // Swatches change both the close-up and the room view.
+      setImage($('[data-main-figure] img', root), variant.image);
+      const roomFigure = $('[data-room-figure]', root);
+      if (roomFigure) {
+        roomFigure.hidden = !variant.room;
+        setImage($('[data-room-figure] img', root), variant.room);
+        const caption = $('[data-room-caption]', root);
+        if (caption) caption.textContent = variant.options[0];
       }
+
+      if (sampleForm && purchaseIndex >= 0) {
+        const sample = variants.find((v) => matches(v, options, 'Free sample'));
+        sampleForm.hidden = !sample;
+        if (sample && sampleId) sampleId.value = sample.id;
+      }
+      if (calc) {
+        calc.dataset.priceCents = variant.priceCents;
+        calc.dispatchEvent(new Event('recalc'));
+      }
+
       const url = new URL(window.location.href);
       url.searchParams.set('variant', variant.id);
       window.history.replaceState({}, '', url);
     }
 
-    if (button) {
-      button.dataset.addText = label ? label.textContent.trim() : '';
-    }
     picker.addEventListener('change', update);
     markAvailability(selected());
+  }
+
+  /* ---------- Flooring calculator: square feet + 10% waste -> boxes and price ---------- */
+
+  function initCalculator(root) {
+    const calc = $('[data-calc]', root);
+    if (!calc) return;
+    const input = $('[data-calc-input]', calc);
+    const output = $('[data-calc-output]', calc);
+    const apply = $('[data-calc-apply]', calc);
+    const quantity = $('[data-product-form]:not([data-sample-form]) [data-quantity]', root);
+    const coverage = Number(calc.dataset.coverage);
+    const fmtMoney = new Intl.NumberFormat(config.locale || 'en', { style: 'currency', currency: config.currency || 'USD' });
+    const fmtNumber = new Intl.NumberFormat(config.locale || 'en', { maximumFractionDigits: 1 });
+    let boxes = 0;
+
+    function run() {
+      const raw = input.value.trim();
+      const area = Number(raw);
+      if (raw === '') {
+        output.textContent = strings.calcEmpty;
+        apply.hidden = true;
+        return;
+      }
+      if (!Number.isFinite(area) || area < 1 || area > 20000) {
+        output.textContent = strings.calcInvalid;
+        apply.hidden = true;
+        return;
+      }
+      const withWaste = area * 1.1;
+      boxes = Math.ceil(withWaste / coverage);
+      const total = (boxes * Number(calc.dataset.priceCents)) / 100;
+      output.textContent = strings.calcResult
+        .replace('[area]', fmtNumber.format(withWaste))
+        .replace('[boxes]', String(boxes))
+        .replace('[total]', fmtMoney.format(total));
+      apply.textContent = strings.calcApply.replace('[boxes]', String(boxes));
+      apply.hidden = !quantity;
+    }
+
+    let timer;
+    input.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, 300);
+    });
+    input.addEventListener('change', run);
+    calc.addEventListener('recalc', run);
+    apply.addEventListener('click', () => {
+      if (!quantity || !boxes) return;
+      quantity.value = String(boxes);
+      quantity.focus();
+      announce(apply.textContent);
+    });
   }
 
   /* ---------- Collection sort ---------- */
@@ -395,7 +543,10 @@
 
   function init() {
     enhanceQuantities();
-    $$('[data-product]').forEach(initVariantPicker);
+    $$('[data-product]').forEach((root) => {
+      initVariantPicker(root);
+      initCalculator(root);
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -407,6 +558,9 @@
   // Theme editor: re-run when a section reloads.
   document.addEventListener('shopify:section:load', (event) => {
     enhanceQuantities();
-    $$('[data-product]', event.target).forEach(initVariantPicker);
+    $$('[data-product]', event.target).forEach((root) => {
+      initVariantPicker(root);
+      initCalculator(root);
+    });
   });
 })();

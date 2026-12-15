@@ -1,0 +1,44 @@
+{%- comment -%}
+  Free sample progress for the cart drawer and cart page.
+  Usage: {% render 'sample-progress', context: 'drawer' %}
+  The limit (settings.sample_limit) is a browser-side demo rule enforced in theme.js.
+  A real store would enforce it on the server with a Cart and Checkout Validation Function.
+{%- endcomment -%}
+{%- liquid
+  assign limit = settings.sample_limit
+  assign sample_count = 0
+  for item in cart.items
+    if item.variant.options contains 'Free sample'
+      assign sample_count = sample_count | plus: item.quantity
+    endif
+  endfor
+  assign percent = sample_count | times: 100 | divided_by: limit
+  if percent > 100
+    assign percent = 100
+  endif
+  assign remaining = limit | minus: sample_count
+-%}
+{%- if sample_count > 0 -%}
+  <div class="sample-progress{% if sample_count >= limit %} is-full{% endif %}">
+    <p class="sample-progress__label" id="SampleProgress-{{ context }}">
+      {{- 'cart.samples.count' | t: count: sample_count, limit: limit -}}
+    </p>
+    <div
+      class="sample-progress__bar"
+      role="progressbar"
+      aria-labelledby="SampleProgress-{{ context }}"
+      aria-valuemin="0"
+      aria-valuemax="{{ limit }}"
+      aria-valuenow="{{ sample_count }}"
+    >
+      <span style="width: {{ percent }}%"></span>
+    </div>
+    <p class="sample-progress__hint">
+      {%- if remaining > 0 -%}
+        {{- 'cart.samples.remaining' | t: count: remaining -}}
+      {%- else -%}
+        {{- 'cart.samples.full' | t: limit: limit -}}
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}

@@ -23,13 +23,21 @@
           "settings": {
             "text": "Demo product. Prices are fictional."
           }
+        },
+        "calculator": {
+          "type": "calculator"
+        },
+        "specs": {
+          "type": "specs"
         }
       },
       "block_order": [
         "title",
         "price",
         "variant_picker",
+        "calculator",
         "buy_buttons",
+        "specs",
         "description",
         "note"
       ]

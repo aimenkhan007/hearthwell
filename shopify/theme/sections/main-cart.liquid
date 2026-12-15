@@ -1,8 +1,17 @@
-<div class="container container--narrow cart-page" data-cart-page data-section-id="{{ section.id }}">
+{%- liquid
+  assign sample_count = 0
+  for item in cart.items
+    if item.variant.options contains 'Free sample'
+      assign sample_count = sample_count | plus: item.quantity
+    endif
+  endfor
+-%}
+<div class="container container--narrow cart-page" data-cart-page data-section-id="{{ section.id }}" data-sample-count="{{ sample_count }}">
   <h1 class="page-head__title">{{ 'cart.title' | t }}</h1>
 
   {%- if cart.item_count > 0 -%}
     <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="cart-page__form" data-cart-form>
+      {% render 'sample-progress', context: 'page' %}
       {% render 'cart-lines', context: 'page' %}
 
       {%- if section.settings.show_note -%}

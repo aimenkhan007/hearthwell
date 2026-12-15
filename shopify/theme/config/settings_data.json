@@ -17,7 +17,8 @@
       "type_body": "inter",
       "type_body_size": 18,
       "cart_type": "drawer",
-      "remodeling_label": "Remodeling services"
+      "remodeling_label": "Remodeling services",
+      "sample_limit": 5
     }
   }
 }

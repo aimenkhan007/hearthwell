@@ -1,39 +1,74 @@
 {%- liquid
-  assign current_variant = product.selected_or_first_available_variant
   assign form_id = 'ProductForm-' | append: section.id
+  assign sample_form_id = 'SampleForm-' | append: section.id
+
+  comment
+    Floors and tile have a second option "Purchase" (Box / Free sample). The picker hides it:
+    the main form always buys the Box variant and the sample form adds the $0 sample variant.
+  endcomment
+  assign purchase_position = 0
+  for option in product.options_with_values
+    if option.name == 'Purchase'
+      assign purchase_position = option.position
+    endif
+  endfor
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign sample_variant = nil
+  if purchase_position > 0
+    assign current_colour = current_variant.option1
+    for variant in product.variants
+      if variant.option1 == current_colour
+        if purchase_position == 2 and variant.option2 == 'Box'
+          assign current_variant = variant
+        elsif purchase_position == 2 and variant.option2 == 'Free sample'
+          assign sample_variant = variant
+        endif
+      endif
+    endfor
+  endif
+
+  assign coverage = product.metafields.custom.coverage_per_box.value
+  assign samples_on = product.metafields.custom.sample_available.value
+  assign main_media = current_variant.featured_media | default: product.featured_media
+  assign room_media = current_variant.metafields.custom.room_image.value
 -%}
+
 <div class="container product" data-product data-section-id="{{ section.id }}">
-  <div class="product__gallery">
-    {%- if product.media.size > 0 -%}
-      <ul class="product__media-list" role="list">
-        {%- for media in product.media -%}
-          {%- liquid
-            assign loading = 'lazy'
-            if forloop.first
-              assign loading = 'eager'
-            endif
-          -%}
-          <li class="product__media{% if media.id == current_variant.featured_media.id or forloop.first and current_variant.featured_media == blank %} is-active{% endif %}" data-media-id="{{ media.id }}">
-            {%- case media.media_type -%}
-              {%- when 'image' -%}
-                {{
-                  media
-                  | image_url: width: 1400
-                  | image_tag:
-                    widths: '480, 720, 960, 1200, 1400',
-                    sizes: '(min-width: 1000px) 55vw, 100vw',
-                    loading: loading,
-                    fetchpriority: 'auto',
-                    alt: media.alt | default: product.title
-                }}
-              {%- else -%}
-                {{ media | media_tag: image_size: '1200x' }}
-            {%- endcase -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- else -%}
-      <div class="product__media is-active">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+  <div class="product__gallery" data-gallery>
+    <figure class="product__media product__media--main" data-main-figure>
+      {%- if main_media -%}
+        {{
+          main_media
+          | image_url: width: 1400
+          | image_tag:
+            widths: '480, 720, 960, 1200, 1400',
+            sizes: '(min-width: 1000px) 55vw, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: main_media.alt | default: product.title
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </figure>
+
+    {%- if room_media -%}
+      <figure class="product__media product__media--room" data-room-figure>
+        {{
+          room_media
+          | image_url: width: 1400
+          | image_tag:
+            widths: '480, 720, 960, 1200, 1400',
+            sizes: '(min-width: 1000px) 55vw, 100vw',
+            loading: 'lazy',
+            alt: room_media.alt
+        }}
+        <figcaption class="product__media-caption">
+          {{- 'products.room_caption' | t -}}
+          <span data-room-caption>{{ current_variant.option1 | escape }}</span>
+        </figcaption>
+      </figure>
     {%- endif -%}
   </div>
 
@@ -46,51 +81,137 @@
         {%- when 'price' -%}
           <div class="product__price" data-product-price {{ block.shopify_attributes }}>
             {% render 'price', product: product, variant: current_variant %}
+            {%- if coverage -%}
+              <p class="product__per">{{ 'products.per_box' | t: coverage: coverage }}</p>
+            {%- endif -%}
           </div>
 
         {%- when 'variant_picker' -%}
           {%- unless product.has_only_default_variant -%}
             <div class="variant-picker" data-variant-picker {{ block.shopify_attributes }}>
               {%- for option in product.options_with_values -%}
-                <fieldset class="variant-picker__group">
+                {%- if option.position == purchase_position -%}{%- continue -%}{%- endif -%}
+                <fieldset class="variant-picker__group{% if forloop.first %} variant-picker__group--swatches{% endif %}">
                   <legend class="variant-picker__legend">
                     {{ option.name | escape }}:
-                    <span data-option-selected="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span>
+                    <span data-option-selected="{{ option.position | minus: 1 }}">{{ option.selected_value | escape }}</span>
                   </legend>
                   <div class="variant-picker__values">
                     {%- for value in option.values -%}
-                      {%- assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                      {%- liquid
+                        assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                        assign swatch = blank
+                        if option.position == 1
+                          for variant in product.variants
+                            if variant.option1 == value
+                              assign swatch = variant.metafields.custom.swatch.value
+                              break
+                            endif
+                          endfor
+                        endif
+                        assign is_checked = false
+                        if option.position == 1 and value == current_variant.option1
+                          assign is_checked = true
+                        elsif option.position != 1 and value == option.selected_value
+                          assign is_checked = true
+                        endif
+                      -%}
                       <input
                         class="visually-hidden variant-picker__input"
                         type="radio"
                         id="{{ input_id }}"
-                        name="{{ option.name | escape }}-{{ section.id }}"
+                        name="{{ option.name | handleize }}-{{ section.id }}"
                         value="{{ value | escape }}"
-                        form="{{ form_id }}"
                         data-option-index="{{ option.position | minus: 1 }}"
-                        {% if value == option.selected_value %}checked{% endif %}
+                        {% if is_checked %}checked{% endif %}
                       >
-                      <label class="variant-picker__pill" for="{{ input_id }}">{{ value | escape }}</label>
+                      <label class="variant-picker__pill{% if swatch != blank %} variant-picker__pill--swatch{% endif %}" for="{{ input_id }}">
+                        {%- if swatch != blank -%}
+                          <span class="swatch" style="--swatch: {{ swatch }}" aria-hidden="true"></span>
+                        {%- endif -%}
+                        {{- value | escape -}}
+                      </label>
                     {%- endfor -%}
                   </div>
                 </fieldset>
               {%- endfor -%}
             </div>
             <script type="application/json" data-variants>
-              [
-                {%- for variant in product.variants -%}
-                  {
-                    "id": {{ variant.id }},
-                    "options": {{ variant.options | json }},
-                    "available": {{ variant.available | json }},
-                    "price": {{ variant.price | money | json }},
-                    "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},
-                    "media": {{ variant.featured_media.id | json }}
-                  }{%- unless forloop.last -%},{%- endunless -%}
-                {%- endfor -%}
-              ]
+              {
+                "purchaseIndex": {{ purchase_position | minus: 1 }},
+                "variants": [
+                  {%- for variant in product.variants -%}
+                    {%- liquid
+                      assign v_media = variant.featured_media
+                      assign v_room = variant.metafields.custom.room_image.value
+                    -%}
+                    {
+                      "id": {{ variant.id }},
+                      "options": {{ variant.options | json }},
+                      "available": {{ variant.available | json }},
+                      "price": {{ variant.price | money | json }},
+                      "priceCents": {{ variant.price }},
+                      "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},
+                      "image": {%- if v_media -%}{
+                        "src": {{ v_media | image_url: width: 1400 | json }},
+                        "widths": [
+                          {{ v_media | image_url: width: 480 | json }},
+                          {{ v_media | image_url: width: 720 | json }},
+                          {{ v_media | image_url: width: 960 | json }},
+                          {{ v_media | image_url: width: 1200 | json }},
+                          {{ v_media | image_url: width: 1400 | json }}
+                        ],
+                        "alt": {{ v_media.alt | default: product.title | json }}
+                      }{%- else -%}null{%- endif -%},
+                      "room": {%- if v_room -%}{
+                        "widths": [
+                          {{ v_room | image_url: width: 480 | json }},
+                          {{ v_room | image_url: width: 720 | json }},
+                          {{ v_room | image_url: width: 960 | json }},
+                          {{ v_room | image_url: width: 1200 | json }},
+                          {{ v_room | image_url: width: 1400 | json }}
+                        ],
+                        "alt": {{ v_room.alt | json }}
+                      }{%- else -%}null{%- endif -%}
+                    }{%- unless forloop.last -%},{%- endunless -%}
+                  {%- endfor -%}
+                ]
+              }
             </script>
           {%- endunless -%}
+
+        {%- when 'calculator' -%}
+          {%- if coverage -%}
+            <div
+              class="calc"
+              data-calc
+              data-coverage="{{ coverage }}"
+              data-price-cents="{{ current_variant.price }}"
+              data-currency="{{ cart.currency.iso_code }}"
+              data-locale="{{ request.locale.iso_code }}"
+              {{ block.shopify_attributes }}
+            >
+              <h2 class="calc__title">{{ 'products.calculator.title' | t }}</h2>
+              <label class="field__label" for="CalcArea-{{ section.id }}">{{ 'products.calculator.label' | t }}</label>
+              <div class="calc__row">
+                <input
+                  class="input calc__input"
+                  type="number"
+                  id="CalcArea-{{ section.id }}"
+                  min="1"
+                  max="20000"
+                  step="any"
+                  inputmode="decimal"
+                  aria-describedby="CalcHint-{{ section.id }}"
+                  data-calc-input
+                >
+                <span class="calc__unit" aria-hidden="true">sq ft</span>
+              </div>
+              <p class="calc__hint" id="CalcHint-{{ section.id }}">{{ 'products.calculator.hint' | t: coverage: coverage }}</p>
+              <p class="calc__result" data-calc-output role="status" aria-live="polite">{{ 'products.calculator.empty' | t }}</p>
+              <button type="button" class="button button--ghost button--small" data-calc-apply hidden></button>
+            </div>
+          {%- endif -%}
 
         {%- when 'buy_buttons' -%}
           <div class="product__buy" {{ block.shopify_attributes }}>
@@ -102,8 +223,9 @@
                     <label class="field__label" for="VariantSelect-{{ section.id }}">{{ 'products.choose' | t }}</label>
                     <select class="input" id="VariantSelect-{{ section.id }}" name="id">
                       {%- for variant in product.variants -%}
+                        {%- if purchase_position > 0 and variant.option2 == 'Free sample' -%}{%- continue -%}{%- endif -%}
                         <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
-                          {{- variant.title | escape }} – {{ variant.price | money -}}
+                          {{- variant.option1 | escape }} – {{ variant.price | money -}}
                         </option>
                       {%- endfor -%}
                     </select>
@@ -112,8 +234,10 @@
               {%- endunless -%}
               <div class="product-form__row">
                 <div class="field field--qty">
-                  <label class="field__label" for="Quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
-                  <input class="input qty__input" type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" inputmode="numeric">
+                  <label class="field__label" for="Quantity-{{ section.id }}">
+                    {%- if coverage -%}{{ 'products.boxes' | t }}{%- else -%}{{ 'products.quantity' | t }}{%- endif -%}
+                  </label>
+                  <input class="input qty__input" type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" inputmode="numeric" data-quantity>
                 </div>
                 <button
                   type="submit"
@@ -135,7 +259,58 @@
               </div>
               <p class="form-error" data-form-error role="alert" hidden></p>
             {%- endform -%}
+
+            {%- if samples_on and sample_variant -%}
+              {%- form 'product', product, id: sample_form_id, class: 'sample-form', data-product-form: '', data-sample-form: '' -%}
+                <input type="hidden" name="id" value="{{ sample_variant.id }}" data-sample-id>
+                <noscript>
+                  <label class="field__label" for="SampleSelect-{{ section.id }}">{{ 'products.sample.choose' | t }}</label>
+                  <select class="input" id="SampleSelect-{{ section.id }}" name="id">
+                    {%- for variant in product.variants -%}
+                      {%- if variant.option2 == 'Free sample' -%}
+                        <option value="{{ variant.id }}" {% if variant == sample_variant %}selected{% endif %}>{{ variant.option1 | escape }}</option>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </select>
+                </noscript>
+                <input type="hidden" name="quantity" value="1">
+                <input type="hidden" name="properties[{{ 'products.sample.property' | t }}]" value="{{ product.title | escape }}">
+                <input type="hidden" name="properties[_parent_product_id]" value="{{ product.id }}">
+                <input type="hidden" name="properties[_sample]" value="1">
+                <div class="sample-form__row">
+                  <button type="submit" class="button button--ghost sample-form__button" data-add-button>
+                    {%- render 'icon', name: 'swatch' -%}
+                    <span data-add-label>{{ 'products.sample.add' | t }}</span>
+                  </button>
+                  <p class="sample-form__note">{{ 'products.sample.note' | t: limit: settings.sample_limit }}</p>
+                </div>
+                <p class="form-error" data-form-error role="alert" hidden></p>
+              {%- endform -%}
+            {%- endif -%}
           </div>
+
+        {%- when 'specs' -%}
+          {%- liquid
+            assign material = product.metafields.custom.material.value
+            assign finishes = product.metafields.custom.finish.value
+          -%}
+          {%- if material or finishes or coverage -%}
+            <div class="specs" {{ block.shopify_attributes }}>
+              <h2 class="specs__title">{{ 'products.specs.title' | t }}</h2>
+              <dl class="specs__list">
+                {%- if material -%}
+                  <div><dt>{{ 'products.specs.material' | t }}</dt><dd>{{ material | escape }}</dd></div>
+                {%- endif -%}
+                {%- if finishes -%}
+                  <div><dt>{{ 'products.specs.finish' | t }}</dt><dd>{{ finishes | join: ', ' | escape }}</dd></div>
+                {%- endif -%}
+                {%- if coverage -%}
+                  <div><dt>{{ 'products.specs.coverage' | t }}</dt><dd>{{ 'products.specs.coverage_value' | t: coverage: coverage }}</dd></div>
+                {%- endif -%}
+                <div><dt>{{ 'products.specs.sample' | t }}</dt><dd>{% if samples_on %}{{ 'products.specs.yes' | t }}{% else %}{{ 'products.specs.no' | t }}{% endif %}</dd></div>
+              </dl>
+            </div>
+          {%- endif -%}
 
         {%- when 'description' -%}
           {%- if product.description != blank -%}
@@ -164,7 +339,9 @@
     { "type": "title", "name": "Title", "limit": 1 },
     { "type": "price", "name": "Price", "limit": 1 },
     { "type": "variant_picker", "name": "Variant picker", "limit": 1 },
-    { "type": "buy_buttons", "name": "Buy buttons", "limit": 1 },
+    { "type": "calculator", "name": "Flooring calculator", "limit": 1 },
+    { "type": "buy_buttons", "name": "Buy and free sample", "limit": 1 },
+    { "type": "specs", "name": "Specifications", "limit": 1 },
     { "type": "description", "name": "Description", "limit": 1 },
     {
       "type": "text",

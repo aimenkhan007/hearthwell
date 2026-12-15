@@ -1,8 +1,37 @@
 {%- comment -%}
   Usage: {% render 'price', product: product %} or {% render 'price', product: product, variant: variant %}
+  $0 "Free sample" variants are ignored, so floors and tile show their box price, not "From $0.00".
 {%- endcomment -%}
 {%- liquid
-  assign target = variant | default: product.selected_or_first_available_variant
+  assign target = variant
+  if target == blank
+    assign target = product.selected_or_first_available_variant
+    if target.options contains 'Free sample'
+      for v in product.variants
+        unless v.options contains 'Free sample'
+          assign target = v
+          break
+        endunless
+      endfor
+    endif
+  endif
+
+  assign min_price = target.price
+  assign varies = false
+  if variant == blank
+    for v in product.variants
+      if v.options contains 'Free sample'
+        continue
+      endif
+      if v.price != target.price
+        assign varies = true
+      endif
+      if v.price < min_price
+        assign min_price = v.price
+      endif
+    endfor
+  endif
+
   assign compare = target.compare_at_price
   assign on_sale = false
   if compare > target.price
@@ -15,8 +44,8 @@
     <span class="price__now">{{ target.price | money }}</span>
     <span class="visually-hidden">{{ 'products.price.regular' | t }}</span>
     <s class="price__was">{{ compare | money }}</s>
-  {%- elsif product.price_varies and variant == blank -%}
-    {%- assign price_min = product.price_min | money -%}
+  {%- elsif varies -%}
+    {%- assign price_min = min_price | money -%}
     <span class="price__now">{{ 'products.price.from' | t: price: price_min }}</span>
   {%- else -%}
     <span class="price__now">{{ target.price | money }}</span>

@@ -16,7 +16,8 @@
 | W5 | SEO, structured data, speed, static export | Done |
 | S1 | Shopify theme foundation (Online Store 2.0) | Done |
 | S2 | 40 demo products, collections, metafields, seed script | Done (seed runs against your dev store) |
-| S3 to S5 | Swatches and samples, bundles and 3D, filters | Not started |
+| S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
+| S4 and S5 | Bundles and 3D, filters and cross-links | Not started |
 
 ## Run it locally
 
@@ -55,6 +56,7 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run shopify:check` | Theme Check on `shopify/theme` (fails on errors) |
 | `npm run shopify:images` | Draws the 185 Shopify product images into `shopify/seed/images/` |
 | `npm run shopify:seed -- --store <name>.myshopify.com` | Creates or updates the products, collections, metafields and menus on the dev store (`--dry-run` checks the data without a store) |
+| `npm run test:shopify` | Playwright tests on the dev store (needs `SHOPIFY_STOREFRONT_PASSWORD`; `SHOPIFY_THEME_ID` previews an unpublished theme) |
 | `npm run shopify:dev` | Previews the Shopify theme on your dev store (asks you to log in and pick the store) |
 
 ## Design notes
@@ -94,6 +96,16 @@ Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -
 - **Images:** drawn by `tools/shopify-images.mjs` (own work); see the credits.
 
 The home page "Build a kit" button links to Vanities until the bundle builder arrives in S4.
+
+## Product page and free samples (S3)
+
+- **Swatches:** the Colour or Finish option is a radio group of swatch pills (the colour comes from the variant `swatch` metafield, and the name is always shown, so colour is never the only cue). Picking one swaps the close-up and the room view (variant `room_image`), updates the price and the URL, and works with arrow keys.
+- **Flooring calculator:** on floors and tile. Room size in square feet + 10% waste, divided by the box coverage (`coverage_per_box`) and rounded up, gives boxes and a price; "Use N boxes" fills the quantity. The result is announced to screen readers.
+- **Free samples:** floors and tile have a $0 "Free sample" variant. The "Add free sample" form adds it with a visible `Sample of` property, plus hidden `_parent_product_id` and `_sample` properties, through the Ajax Cart API. The picker hides the Purchase option, so the main button always buys boxes.
+- **Limit of 5:** a **browser-side demo rule**. theme.js reads `/cart.js` before adding a sample and refuses a sixth; it also refuses raising a sample line in the cart. The cart drawer and cart page show "N of 5 free samples" with a progress bar. A real store would enforce this on the server with a Cart and Checkout Validation Function, because anyone can post to `/cart/add` directly. The limit is a theme setting (Cart > Free samples per order).
+- **Product cards:** a "Free sample" badge and the first five swatches with a count ("4 colours").
+
+`npm run test:shopify` covers the swatches (including the keyboard), the calculator, the drawer (Escape returns focus), the sample limit, and axe checks on the product page, drawer and cart.
 
 ## Credits
 

@@ -21,11 +21,42 @@
       {%- endif -%}
       {%- if product.available == false -%}
         <span class="badge badge--muted">{{ 'products.card.sold_out' | t }}</span>
+      {%- elsif product.metafields.custom.sample_available.value -%}
+        <span class="badge">{{ 'products.card.sample' | t }}</span>
       {%- endif -%}
     </div>
     <div class="product-card__body">
       <{{ heading_tag }} class="product-card__title">{{ product.title | escape }}</{{ heading_tag }}>
       {% render 'price', product: product %}
+      {%- liquid
+        assign first_option = product.options_with_values.first
+        assign shown = 0
+      -%}
+      {%- if product.has_only_default_variant == false and first_option.values.size > 1 -%}
+        <div class="card-swatches">
+          <span class="card-swatches__dots" aria-hidden="true">
+            {%- for value in first_option.values -%}
+              {%- for variant in product.variants -%}
+                {%- if variant.option1 == value -%}
+                  {%- assign hex = variant.metafields.custom.swatch.value -%}
+                  {%- if hex != blank and shown < 5 -%}
+                    <span class="swatch swatch--small" style="--swatch: {{ hex }}"></span>
+                    {%- assign shown = shown | plus: 1 -%}
+                  {%- endif -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </span>
+          <span class="card-swatches__text">
+            {%- if first_option.name == 'Finish' -%}
+              {{- 'products.card.finishes' | t: count: first_option.values.size -}}
+            {%- else -%}
+              {{- 'products.card.colours' | t: count: first_option.values.size -}}
+            {%- endif -%}
+          </span>
+        </div>
+      {%- endif -%}
     </div>
   </a>
 </article>

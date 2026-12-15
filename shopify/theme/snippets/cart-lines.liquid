@@ -6,7 +6,9 @@
 {%- endcomment -%}
 <ul class="cart-lines" role="list">
   {%- for item in cart.items -%}
-    <li class="cart-line" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+    {%- assign is_sample = false -%}
+    {%- if item.variant.options contains 'Free sample' -%}{%- assign is_sample = true -%}{%- endif -%}
+    <li class="cart-line{% if is_sample %} cart-line--sample{% endif %}" data-line="{{ forloop.index }}" data-key="{{ item.key }}" {% if is_sample %}data-sample{% endif %}>
       <div class="cart-line__media">
         {%- if item.image -%}
           {{
@@ -39,7 +41,7 @@
             <span>{{ item.final_line_price | money }}</span>
             <s class="price__was">{{ item.original_line_price | money }}</s>
           {%- else -%}
-            <span>{{ item.final_line_price | money }}</span>
+            <span>{% if is_sample and item.final_line_price == 0 %}{{ 'cart.samples.free' | t }}{% else %}{{ item.final_line_price | money }}{% endif %}</span>
           {%- endif -%}
         </div>
 

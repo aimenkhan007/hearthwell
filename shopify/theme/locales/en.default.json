@@ -54,13 +54,52 @@
       "from": "From {{ price }}"
     },
     "card": {
-      "sold_out": "Sold out"
+      "sold_out": "Sold out",
+      "sample": "Free sample",
+      "colours": {
+        "one": "{{ count }} colour",
+        "other": "{{ count }} colours"
+      },
+      "finishes": {
+        "one": "{{ count }} finish",
+        "other": "{{ count }} finishes"
+      }
     },
     "quantity": "Quantity",
     "add_to_cart": "Add to cart",
     "sold_out": "Sold out",
     "unavailable": "Unavailable",
-    "choose": "Choose an option"
+    "choose": "Choose an option",
+    "room_caption": "In a room: ",
+    "per_box": "per box, covers {{ coverage }} sq ft",
+    "boxes": "Boxes",
+    "calculator": {
+      "title": "How many boxes do you need?",
+      "label": "Room size (square feet)",
+      "hint": "We add 10% for cuts and waste. Each box covers {{ coverage }} sq ft.",
+      "empty": "Enter your room size to see boxes and price.",
+      "result": "With 10% waste: {{ area }} sq ft, so {{ boxes }} boxes for {{ total }}.",
+      "apply": "Use {{ boxes }} boxes",
+      "invalid": "Enter a room size between 1 and 20,000 sq ft."
+    },
+    "sample": {
+      "add": "Add free sample",
+      "choose": "Sample colour",
+      "note": "Free, up to {{ limit }} per order.",
+      "property": "Sample of",
+      "limit": "You already have {{ limit }} free samples in your cart, the most per order. Remove one to add another.",
+      "added": "Free sample added to your cart."
+    },
+    "specs": {
+      "title": "Specifications",
+      "material": "Material",
+      "finish": "Finish",
+      "coverage": "Coverage",
+      "coverage_value": "{{ coverage }} sq ft per box",
+      "sample": "Free sample",
+      "yes": "Available",
+      "no": "Not available"
+    }
   },
   "collections": {
     "count": {
@@ -95,6 +134,16 @@
       "updated": "Cart updated.",
       "removed": "Removed from your cart.",
       "error": "Something went wrong. Please try again."
+    },
+    "samples": {
+      "count": "{{ count }} of {{ limit }} free samples",
+      "remaining": {
+        "one": "You can add {{ count }} more.",
+        "other": "You can add {{ count }} more."
+      },
+      "full": "That is the most per order ({{ limit }}).",
+      "free": "Free",
+      "limit": "Free samples are limited to {{ limit }} per order."
     }
   },
   "templates": {

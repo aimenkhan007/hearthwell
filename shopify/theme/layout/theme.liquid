@@ -73,11 +73,21 @@
           cartUpdate: {{ routes.cart_update_url | json }}
         },
         cartType: {{ settings.cart_type | json }},
+        sampleLimit: {{ settings.sample_limit | json }},
+        currency: {{ cart.currency.iso_code | json }},
+        locale: {{ request.locale.iso_code | json }},
         strings: {
           added: {{ 'cart.status.added' | t | json }},
           updated: {{ 'cart.status.updated' | t | json }},
           removed: {{ 'cart.status.removed' | t | json }},
-          error: {{ 'cart.status.error' | t | json }}
+          error: {{ 'cart.status.error' | t | json }},
+          sampleLimit: {{ 'products.sample.limit' | t: limit: settings.sample_limit | json }},
+          sampleLimitCart: {{ 'cart.samples.limit' | t: limit: settings.sample_limit | json }},
+          sampleAdded: {{ 'products.sample.added' | t | json }},
+          calcResult: {{ 'products.calculator.result' | t: area: '[area]', boxes: '[boxes]', total: '[total]' | json }},
+          calcApply: {{ 'products.calculator.apply' | t: boxes: '[boxes]' | json }},
+          calcInvalid: {{ 'products.calculator.invalid' | t | json }},
+          calcEmpty: {{ 'products.calculator.empty' | t | json }}
         }
       };
     </script>
