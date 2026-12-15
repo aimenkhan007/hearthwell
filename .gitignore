@@ -16,6 +16,9 @@ wordpress/wp-config.php
 # Shopify CLI
 shopify/theme/.shopify/
 
+# Shopify product images are redrawn by npm run shopify:images (own work, see assets/credits.md)
+shopify/seed/images/
+
 # Test output
 test-results/
 playwright-report/

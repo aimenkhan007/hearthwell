@@ -25,7 +25,9 @@ Every image, font and 3D model in this repo is listed here before it is committe
 | `plugins/hearthwell-core/assets/finish-picker/*.webp` (12 transparent layers: base, details, 4 cabinet colours, 3 counters, 3 floors) | Kitchen illustration split into layers by `tools/illustrations.mjs` for the finish picker | Own work |
 | `plugins/hearthwell-core/assets/og/*.jpg` (26 link-preview cards, 1200x630) | Rendered by `tools/og.mjs` from the illustrations above, with the Fraunces and Inter fonts listed here and the own-work logo | Own work |
 
-Shopify theme: until products and images are added (S2), empty spots show Shopify's built-in `placeholder_svg_tag` drawings, served by Shopify and not stored in this repo.
+| `shopify/seed/images/*.jpg` (185 Shopify product images, 1200x1200: material close-ups and room views for 18 floors and tiles, drawings of 10 hardware pieces, 6 faucets and 6 vanities in every finish; 2 of them are also uploaded as home page images) | Drawn by `tools/shopify-images.mjs` for this project and saved as JPEG with sharp. Not committed: `npm run shopify:images` redraws them | Own work |
+
+Shopify theme: until products and images are added, empty spots show Shopify's built-in `placeholder_svg_tag` drawings, served by Shopify and not stored in this repo.
 
 To replace an illustration with a photo, keep the file name, add a row here with the source URL, author, licence and the date you checked it, then run `wp hearthwell seed --reset`.
 

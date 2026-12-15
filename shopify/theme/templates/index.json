@@ -7,7 +7,10 @@
         "heading": "Materials for a calm, well-made home",
         "text": "<p>Flooring, tile, cabinet hardware and bath fixtures. Order free samples first, then buy with confidence.</p>",
         "button_label": "Shop materials",
-        "button2_label": "Order free samples"
+        "button2_label": "Order free samples",
+        "image": "shopify://shop_images/hearthwell-home-hero.jpg",
+        "button_link": "shopify://collections/all",
+        "button2_link": "shopify://collections/free-samples"
       }
     },
     "rooms": {
@@ -18,16 +21,28 @@
       },
       "blocks": {
         "r1": {
-          "type": "collection"
+          "type": "collection",
+          "settings": {
+            "collection": "kitchen"
+          }
         },
         "r2": {
-          "type": "collection"
+          "type": "collection",
+          "settings": {
+            "collection": "bathroom"
+          }
         },
         "r3": {
-          "type": "collection"
+          "type": "collection",
+          "settings": {
+            "collection": "powder-room"
+          }
         },
         "r4": {
-          "type": "collection"
+          "type": "collection",
+          "settings": {
+            "collection": "living-spaces"
+          }
         }
       },
       "block_order": [
@@ -44,14 +59,16 @@
         "eyebrow": "Free samples",
         "heading": "See it in your own light first",
         "text": "<p>Order up to 5 free samples of flooring and tile. Hold them against your cabinets before you decide.</p>",
-        "button_label": "Order free samples"
+        "button_label": "Order free samples",
+        "button_link": "shopify://collections/free-samples"
       }
     },
     "best": {
       "type": "featured-collection",
       "settings": {
         "heading": "Best sellers",
-        "limit": 4
+        "limit": 4,
+        "collection": "best-sellers"
       }
     },
     "bundle": {
@@ -60,7 +77,9 @@
         "eyebrow": "Room kits",
         "heading": "Build a room kit in four choices",
         "text": "<p>Pick a powder room or kitchen refresh kit, choose one item per category and add the lot in one go. You see the running total as you build.</p>",
-        "button_label": "Build a kit"
+        "button_label": "Build a kit",
+        "image": "shopify://shop_images/hearthwell-home-kits.jpg",
+        "button_link": "shopify://collections/vanities"
       }
     },
     "trust": {

@@ -15,7 +15,8 @@
 | W4 | Quote funnel and forms | Done |
 | W5 | SEO, structured data, speed, static export | Done |
 | S1 | Shopify theme foundation (Online Store 2.0) | Done |
-| S2 to S5 | Shopify products, swatches, bundles, filters | Not started |
+| S2 | 40 demo products, collections, metafields, seed script | Done (seed runs against your dev store) |
+| S3 to S5 | Swatches and samples, bundles and 3D, filters | Not started |
 
 ## Run it locally
 
@@ -52,6 +53,8 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run wp` | WordPress Playground with the theme, plugin and images mounted, seeded with demo content |
 | `npm run images` | Redraws the room illustrations into `assets/images/` |
 | `npm run shopify:check` | Theme Check on `shopify/theme` (fails on errors) |
+| `npm run shopify:images` | Draws the 185 Shopify product images into `shopify/seed/images/` |
+| `npm run shopify:seed -- --store <name>.myshopify.com` | Creates or updates the products, collections, metafields and menus on the dev store (`--dry-run` checks the data without a store) |
 | `npm run shopify:dev` | Previews the Shopify theme on your dev store (asks you to log in and pick the store) |
 
 ## Design notes
@@ -79,6 +82,18 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 - **Test checkout:** the cart page explains the Bogus test gateway (card number `1`). No real payments.
 
 Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -- --store <your-dev-store>.myshopify.com` and sign in when the CLI asks.
+
+## Shopify catalogue (S2)
+
+`shopify/seed/catalog.mjs` holds 40 fictional products: 10 floors, 8 tiles, 10 cabinet hardware pieces, 6 faucets and 6 vanities, with invented names, text and prices. `npm run shopify:seed` sends them to the dev store through the Admin GraphQL API via `shopify store execute`, so no custom app, access token or paid plan is needed. It runs again safely: products are matched by handle.
+
+- **Variants:** a Colour or Finish option on every product (185 variants). Every floor and tile also has a Purchase option, Box or Free sample, and the Free sample variant costs $0.
+- **Metafields** (namespace `custom`): product `material`, `finish`, `coverage_per_box` (sq ft), `sample_available`, `model_3d`; variant `swatch` (colour), `colour_family`, `room_image` (the room view for that colour, for S3).
+- **Collections:** by room (Kitchen, Bathroom, Powder room, Living spaces, by tag), by category (Flooring, Tile, Cabinet hardware, Faucets, Vanities, by product type), plus Free samples and Best sellers.
+- **Menus:** the main and footer menus are rebuilt from these collections, and the home page sections point at them.
+- **Images:** drawn by `tools/shopify-images.mjs` (own work); see the credits.
+
+The home page "Build a kit" button links to Vanities until the bundle builder arrives in S4.
 
 ## Credits
 
