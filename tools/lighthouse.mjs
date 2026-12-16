@@ -4,6 +4,9 @@
 // result. Writes docs/lighthouse/README.md and results.json, and the full HTML
 // reports to lighthouse-reports/ (git-ignored).
 //
+// BASE_URL=https://… runs it on the published site instead (no local server) and
+// writes docs/lighthouse/live.md and live-results.json.
+//
 // Scores depend on this machine; they are real measurements, not targets.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,7 +18,8 @@ import { serve } from './serve.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.PORT || 8080);
-const base = `http://localhost:${port}`;
+const live = (process.env.BASE_URL || '').replace(/\/+$/, '');
+const base = live || `http://localhost:${port}`;
 const runs = Number(process.env.RUNS || 3);
 
 const pages = [
@@ -38,9 +42,9 @@ const METRICS = {
 	'speed-index': 'SI',
 };
 
-const server = await serve({ port, quiet: true });
+const server = live ? null : await serve({ port, quiet: true });
 const chrome = await chromeLauncher.launch({ chromeFlags: ['--headless=new', '--no-first-run'] });
-const reportDir = join(root, 'lighthouse-reports');
+const reportDir = join(root, 'lighthouse-reports', live ? 'live' : '');
 mkdirSync(reportDir, { recursive: true });
 
 const results = [];
@@ -81,7 +85,7 @@ try {
 	}
 } finally {
 	chrome.kill();
-	server.close();
+	server?.close();
 }
 
 const version = results.length ? (await import('lighthouse/package.json', { with: { type: 'json' } })).default.version : '';
@@ -96,11 +100,11 @@ const table = (device) =>
 	].join('\n');
 const issues = results.filter((r) => Object.values(r.failing).some((list) => list.length));
 
-const md = `# Lighthouse results
+const md = `# Lighthouse results${live ? ': published site' : ''}
 
-Measured on ${date} with Lighthouse ${version} on the static export (\`npm run export\`, served by \`npm run serve\` with gzip), on the developer's Mac. Each page and device ran ${runs} time${runs > 1 ? 's' : ''}; the table shows the run with the median performance score. Mobile uses Lighthouse's default simulated slow 4G and mid-range phone; desktop uses its desktop preset.
+Measured on ${date} with Lighthouse ${version} ${live ? `on the published site, ${live}, from the developer's Mac` : "on the static export (`npm run export`, served by `npm run serve` with gzip), on the developer's Mac"}. Each page and device ran ${runs} time${runs > 1 ? 's' : ''}; the table shows the run with the median performance score. Mobile uses Lighthouse's default simulated slow 4G and mid-range phone; desktop uses its desktop preset.
 
-These are real measurements from one machine. Scores on the live host will differ a little.
+These are real measurements from one machine${live ? ' over a home connection' : '. Scores on the live host will differ a little'}.
 
 ## Mobile
 
@@ -114,9 +118,10 @@ ${table('desktop')}
 
 ${issues.length ? issues.map((r) => `- ${r.page}, ${r.device}: ${Object.entries(r.failing).filter(([, l]) => l.length).map(([c, l]) => `${c}: ${l.join(', ')}`).join('; ')}`).join('\n') : 'None in accessibility, best practices or SEO.'}
 
-Rerun with \`npm run export && npm run lighthouse\`. Full reports go to \`lighthouse-reports/\` (not committed).
+Rerun with ${live ? '`BASE_URL=' + live + ' npm run lighthouse`' : '`npm run export && npm run lighthouse`'}. Full reports go to \`lighthouse-reports/\` (not committed).
 `;
 mkdirSync(join(root, 'docs/lighthouse'), { recursive: true });
-writeFileSync(join(root, 'docs/lighthouse/README.md'), md);
-writeFileSync(join(root, 'docs/lighthouse/results.json'), JSON.stringify({ date, lighthouse: version, runs, results }, null, '\t') + '\n');
-console.log('\nWrote docs/lighthouse/README.md and results.json');
+const [mdName, jsonName] = live ? ['live.md', 'live-results.json'] : ['README.md', 'results.json'];
+writeFileSync(join(root, 'docs/lighthouse', mdName), md);
+writeFileSync(join(root, 'docs/lighthouse', jsonName), JSON.stringify({ date, lighthouse: version, base, runs, results }, null, '\t') + '\n');
+console.log(`\nWrote docs/lighthouse/${mdName} and ${jsonName}`);

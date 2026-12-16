@@ -1,0 +1,456 @@
+{
+	"date": "2026-12-16",
+	"lighthouse": "13.8.0",
+	"base": "https://hearthwell-remodeling.pages.dev",
+	"runs": 3,
+	"results": [
+		{
+			"page": "Home",
+			"path": "/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Home",
+			"path": "/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Service page",
+			"path": "/kitchen-remodeling/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Service page",
+			"path": "/kitchen-remodeling/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Cost estimator",
+			"path": "/estimate/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "1.0 s",
+				"LCP": "1.0 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "1.0 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Cost estimator",
+			"path": "/estimate/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Contact and quote form",
+			"path": "/contact/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "1.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Contact and quote form",
+			"path": "/contact/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Projects list",
+			"path": "/projects/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0.003",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Projects list",
+			"path": "/projects/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0.009",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Project",
+			"path": "/projects/wren-hollow-spa-bathroom/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Project",
+			"path": "/projects/wren-hollow-spa-bathroom/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "City page",
+			"path": "/service-areas/merrow-park/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "City page",
+			"path": "/service-areas/merrow-park/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.3 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Content page",
+			"path": "/financing/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.9 s",
+				"LCP": "0.9 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Content page",
+			"path": "/financing/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				100,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.3 s",
+				"LCP": "0.4 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.3 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		}
+	]
+}

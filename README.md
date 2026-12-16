@@ -19,6 +19,13 @@
 | S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
 | S4 | 3D fixture viewer, room kit bundle builder | Done |
 | S5 | Filters, cross-links, test checkout | Done |
+| Publishing | Static site on Cloudflare Pages, store linked to it | In progress |
+
+## Live demo
+
+- **Hearthwell Remodeling (WordPress, static copy):** https://hearthwell-remodeling.pages.dev
+- **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; the password is on the portfolio page)
+- **Code:** this repository
 
 ## Run it locally
 
@@ -195,6 +202,16 @@ With no endpoint set, the forms run in **demo mode**: they validate and show the
 `npm run export` starts a logged-out WordPress Playground, crawls the site from the home page and the sitemap, and writes a plain HTML copy to `static/` (pages, CSS, JS, fonts, images, sitemap, `robots.txt`, `404.html` and a Cloudflare `_headers` file). Set `SITE_URL` to the address the copy will live at. `npm run serve` serves it on http://localhost:8080.
 
 The build guide suggests the Simply Static plugin. This script does the same job from npm, without an admin screen, so the export can be repeated exactly.
+
+### Publishing to Cloudflare Pages
+
+The static copy is hosted on Cloudflare Pages (free plan) as a direct upload, because `static/` is built on this machine from WordPress Playground and is not committed.
+
+1. `SITE_URL=https://hearthwell-remodeling.pages.dev npm run export`
+2. Zip the contents of `static/` and upload them to the `hearthwell-remodeling` Pages project (Workers & Pages → the project → Create deployment). No build command.
+3. Check the live site: `BASE_URL=https://hearthwell-remodeling.pages.dev npm test` and `BASE_URL=https://hearthwell-remodeling.pages.dev npm run lighthouse` (writes [docs/lighthouse/live.md](docs/lighthouse/live.md)).
+
+The Shopify theme setting **Hearthwell Remodeling site** (`remodeling_url`) points at the same address, so the store's header, footer and product pages link back to it.
 
 ### Tests and Lighthouse
 
