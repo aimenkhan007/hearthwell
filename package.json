@@ -23,7 +23,8 @@
     "shopify:images": "node tools/shopify-images.mjs",
     "shopify:seed": "node tools/shopify-seed.mjs",
     "test:shopify": "playwright test --config playwright.shopify.config.mjs",
-    "lighthouse:shopify": "node tools/shopify-lighthouse.mjs"
+    "lighthouse:shopify": "node tools/shopify-lighthouse.mjs",
+    "playground:zips": "npm run build && node tools/playground-zips.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

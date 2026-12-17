@@ -24,6 +24,7 @@
 ## Live demo
 
 - **Hearthwell Remodeling (WordPress, static copy):** https://hearthwell-remodeling.pages.dev
+- **Open the real WordPress demo (WordPress Playground):** https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json (runs WordPress in your browser with the custom theme and plugin and the seeded demo content, logged in as admin; nothing is saved when you close the tab)
 - **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; the password is on the portfolio page)
 - **Code:** this repository
 
@@ -59,6 +60,7 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run build` | Builds theme CSS and JS with esbuild into `wordpress/wp-content/themes/hearthwell/dist/` |
 | `npm run dev` | Rebuilds on change |
 | `npm run lint` | JSON validity, JS syntax, PHP file guards, no external font or tracking calls, `php -l` when PHP is installed, palette contrast |
+| `npm run playground:zips` | Builds, then packs the theme, plugin and images for the browser demo link |
 | `npm run wp` | WordPress Playground with the theme, plugin and images mounted, seeded with demo content |
 | `npm run images` | Redraws the room illustrations into `assets/images/` |
 | `npm run shopify:check` | Theme Check on `shopify/theme` (fails on errors) |
@@ -235,6 +237,10 @@ The static copy is hosted on Cloudflare Pages (free plan) as a direct upload, be
 3. Check the live site: `BASE_URL=https://hearthwell-remodeling.pages.dev npm test` and `BASE_URL=https://hearthwell-remodeling.pages.dev npm run lighthouse` (writes [docs/lighthouse/live.md](docs/lighthouse/live.md)).
 
 The Shopify theme setting **Hearthwell Remodeling site** (`remodeling_url`) points at the same address, so the store's header, footer and product pages link back to it.
+
+### Browser demo (WordPress Playground)
+
+[`playground/blueprint-web.json`](playground/blueprint-web.json) installs the theme, plugin and demo images from [`playground/zips/`](playground/zips/) and runs the seed, so the link above shows the real WordPress site with no server. The zips are fetched from `raw.githubusercontent.com`, which allows downloads from other sites. After changing the theme, plugin or images, run `npm run playground:zips` and commit the zips.
 
 ### Tests and Lighthouse
 
