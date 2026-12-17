@@ -158,7 +158,7 @@ The home page "Build a kit" button links to the Room kits page (S4).
 
 ## Shopify portfolio
 
-Screenshots are in [docs/portfolio/shopify](docs/portfolio/shopify/). The store is a password-protected dev store, so the password is given on the portfolio page.
+Screenshots are in [docs/portfolio/shopify](docs/portfolio/shopify/). The store is a password-protected dev store, so the password is given on the portfolio page. The build guide's walkthrough video was left out by choice; the screenshots below cover the same flows.
 
 | Screenshot | Shows |
 | --- | --- |
