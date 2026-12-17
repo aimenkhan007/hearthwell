@@ -26,6 +26,7 @@ Every image, font and 3D model in this repo is listed here before it is committe
 | `plugins/hearthwell-core/assets/og/*.jpg` (26 link-preview cards, 1200x630) | Rendered by `tools/og.mjs` from the illustrations above, with the Fraunces and Inter fonts listed here and the own-work logo | Own work |
 
 | `shopify/seed/images/*.jpg` (185 Shopify product images, 1200x1200: material close-ups and room views for 18 floors and tiles, drawings of 10 hardware pieces, 6 faucets and 6 vanities in every finish; 2 of them are also uploaded as home page images) | Drawn by `tools/shopify-images.mjs` for this project and saved as JPEG with sharp. Not committed: `npm run shopify:images` redraws them | Own work |
+| `docs/portfolio/shopify/*` (8 PNG screenshots of the store at 1440 and 390 px; 6 JPEG screenshots of the product, cart, room kit and filter flows and of the admin order list with the two test orders) | Screenshots of this project's own Shopify theme and demo data, taken with Playwright and with the Claude Chrome extension | Own work |
 
 Shopify theme: until products and images are added, empty spots show Shopify's built-in `placeholder_svg_tag` drawings, served by Shopify and not stored in this repo.
 

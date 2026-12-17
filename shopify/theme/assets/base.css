@@ -406,6 +406,7 @@ ul[role="list"] {
   color: var(--hw-charcoal);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   list-style: none;
 }
@@ -474,6 +475,7 @@ ul[role="list"] {
 .cross-link {
   display: none;
   margin-right: 0.5rem;
+  white-space: nowrap;
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -573,7 +575,8 @@ ul[role="list"] {
   position: relative;
 }
 
-@media (min-width: 1000px) {
+/* The full menu needs about 1200px; below that the menu drawer is used, so labels never wrap. */
+@media (min-width: 1200px) {
   .menu-drawer {
     display: none;
   }
@@ -581,7 +584,16 @@ ul[role="list"] {
   .primary-nav {
     display: block;
   }
+}
 
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .primary-nav__link {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* The header cross-link joins the full menu once there is room; below that it is in the footer (and the drawer). */
+@media (min-width: 1440px) {
   .cross-link {
     display: inline;
   }
