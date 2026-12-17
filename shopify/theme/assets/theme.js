@@ -86,10 +86,21 @@
     });
   }
 
-  document.addEventListener('click', (event) => {
-    const inside = event.target.closest('details[data-dropdown], details[data-menu-drawer]');
-    closeDetails(inside);
-  });
+  // A tap outside an open phone menu only closes the menu: the page behind it is dimmed,
+  // so the tap must not follow a link or press a button there.
+  document.addEventListener(
+    'click',
+    (event) => {
+      const inside = event.target.closest('details[data-dropdown], details[data-menu-drawer]');
+      const drawer = document.querySelector('details[data-menu-drawer][open]');
+      if (drawer && !inside) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      closeDetails(inside);
+    },
+    true
+  );
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;

@@ -2279,3 +2279,32 @@ a.pagination__item:hover {
   font-size: 0.9rem;
   color: var(--hw-muted);
 }
+
+/* Touch screens: footer links get 44px rows, inline text links a taller tap area. */
+@media (pointer: coarse) {
+  .site-footer__links li + li {
+    margin-top: 0;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .product__install a {
+    display: inline-block;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+  }
+}
+
+/* The open phone menu dims the page below it (the shadow is clipped so the header stays clear).
+   theme.js closes the menu on a tap outside it without following what was tapped. */
+@media (max-width: 1199px) {
+  .menu-drawer__panel {
+    max-height: calc(100dvh - 120px);
+    box-shadow: 0 0 0 100vmax rgb(31 58 50 / 0.45);
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+  }
+}

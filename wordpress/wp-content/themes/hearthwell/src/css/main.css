@@ -1191,3 +1191,22 @@ html:not(.js) [data-q-progress] {
 html.js .hw-quote:not(.is-enhanced) .hw-est__step:not([data-step="0"]) {
 	display: none;
 }
+
+/* Touch screens: footer links get 44px rows, breadcrumb links a taller tap area. */
+@media (pointer: coarse) {
+	.site-footer__list {
+		gap: 0;
+	}
+
+	.site-footer__list a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.breadcrumbs a {
+		display: inline-block;
+		padding-block: 0.75rem;
+		margin-block: -0.75rem;
+	}
+}
