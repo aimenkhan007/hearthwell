@@ -19,13 +19,15 @@
 | S3 | Swatches, flooring calculator, free samples (limit 5) | Done |
 | S4 | 3D fixture viewer, room kit bundle builder | Done |
 | S5 | Filters, cross-links, test checkout | Done |
-| Publishing | Static site on Cloudflare Pages, store linked to it | In progress |
+| Publishing | Static site on Cloudflare Pages, Playground demo link, store linked to it, screenshots | Done |
+| Final checks | Live tests, Lighthouse, mobile pass; case study on the portfolio | Done |
 
 ## Live demo
 
 - **Hearthwell Remodeling (WordPress, static copy):** https://hearthwell-remodeling.pages.dev
 - **Open the real WordPress demo (WordPress Playground):** https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json (runs WordPress in your browser with the custom theme and plugin and the seeded demo content, logged in as admin; nothing is saved when you close the tab)
 - **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; the password is on the portfolio page)
+- **Case study:** https://aimen-khan.vercel.app/projects/hearthwell
 - **Code:** this repository
 
 ## Run it locally
