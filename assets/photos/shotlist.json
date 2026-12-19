@@ -1,56 +1,307 @@
 {
-  "slots": [
-    { "key": "hero", "q": "modern kitchen interior", "kind": "wide", "alt": "Bright modern kitchen with a long island and pendant lights" },
-    { "key": "kitchen-1", "q": "kitchen remodel white cabinets", "kind": "wide", "alt": "White shaker kitchen with stone counters" },
-    { "key": "kitchen-2", "q": "kitchen island modern", "kind": "wide", "alt": "Kitchen island with bar stools under pendant lights" },
-    { "key": "kitchen-3", "q": "dark kitchen cabinets", "kind": "wide", "alt": "Kitchen with dark cabinets and brass handles" },
-    { "key": "kitchen-4", "q": "scandinavian kitchen wood", "kind": "wide", "alt": "Light wood kitchen with open shelves" },
-    { "key": "kitchen-5", "q": "farmhouse kitchen", "kind": "wide", "alt": "Farmhouse kitchen with a deep sink and wood counters" },
-    { "key": "bathroom-1", "q": "modern bathroom interior", "kind": "wide", "alt": "Modern bathroom with a walk-in shower and large tiles" },
-    { "key": "bathroom-2", "q": "bathroom freestanding bathtub", "kind": "wide", "alt": "Bathroom with a freestanding tub by the window" },
-    { "key": "bathroom-3", "q": "bathroom vanity mirror", "kind": "wide", "alt": "Double vanity with round mirrors" },
-    { "key": "bathroom-4", "q": "small bathroom tiles", "kind": "wide", "alt": "Compact bathroom with patterned floor tiles" },
-    { "key": "flooring-1", "q": "hardwood floor installation", "kind": "wide", "alt": "Hardwood planks being laid across a room" },
-    { "key": "flooring-2", "q": "laminate flooring living room", "kind": "wide", "alt": "Living room with new oak-look plank flooring" },
-    { "key": "flooring-3", "q": "parquet floor room", "kind": "wide", "alt": "Herringbone parquet floor in an empty room" },
-    { "key": "tile-1", "q": "tiling wall installation", "kind": "wide", "alt": "Wall tiles being set with spacers" },
-    { "key": "tile-2", "q": "tile backsplash kitchen", "kind": "wide", "alt": "Kitchen backsplash in glazed tile" },
-    { "key": "cabinets", "q": "kitchen cabinets", "kind": "wide", "alt": "Row of new kitchen cabinets" },
-    { "key": "countertops", "q": "marble countertop", "kind": "wide", "alt": "Marble countertop with a built-in sink" },
-    { "key": "crew-1", "q": "renovation worker", "kind": "wide", "people": true, "alt": "Contractor working on a home renovation" },
-    { "key": "crew-2", "q": "carpenter working", "kind": "wide", "people": true, "alt": "Carpenter cutting a board on site" },
-    { "key": "crew-3", "q": "construction tools renovation", "kind": "wide", "alt": "Tools laid out on a renovation site" },
-    { "key": "crew-4", "q": "drywall renovation room", "kind": "wide", "people": true, "alt": "Room stripped back during a renovation" },
-    { "key": "living-1", "q": "living room interior design", "kind": "wide", "alt": "Bright living room with a sofa and wood floor" },
-    { "key": "living-2", "q": "dining room interior", "kind": "wide", "alt": "Dining room with a wood table and pendant light" },
-    { "key": "living-3", "q": "open plan kitchen living room", "kind": "wide", "alt": "Open-plan kitchen and living space" },
-    { "key": "living-4", "q": "bedroom interior modern", "kind": "wide", "alt": "Calm bedroom with wood flooring" },
-    { "key": "living-5", "q": "basement living room", "kind": "wide", "alt": "Finished basement lounge" },
-    { "key": "living-6", "q": "home office interior", "kind": "wide", "alt": "Home office with a desk by the window" },
-    { "key": "ba-kitchen-before", "q": "old kitchen", "kind": "wide", "alt": "Dated kitchen before the remodel" },
-    { "key": "ba-kitchen-after", "q": "renovated kitchen white", "kind": "wide", "alt": "Bright kitchen after the remodel" },
-    { "key": "ba-bath-before", "q": "old bathroom", "kind": "wide", "alt": "Dated bathroom before the remodel" },
-    { "key": "ba-bath-after", "q": "renovated bathroom", "kind": "wide", "alt": "Fresh bathroom after the remodel" },
-    { "key": "ba-floor-before", "q": "old wooden floor", "kind": "wide", "alt": "Worn floor before refinishing" },
-    { "key": "ba-floor-after", "q": "new wooden floor room", "kind": "wide", "alt": "Room with a new wood floor" },
-    { "key": "mat-tile-1", "q": "ceramic tiles texture", "kind": "square", "alt": "Glazed ceramic tiles, close up" },
-    { "key": "mat-tile-2", "q": "mosaic tiles", "kind": "square", "alt": "Small mosaic tiles, close up" },
-    { "key": "mat-tile-3", "q": "porcelain tile floor", "kind": "square", "alt": "Large porcelain floor tiles" },
-    { "key": "mat-tile-4", "q": "terracotta tiles", "kind": "square", "alt": "Terracotta floor tiles" },
-    { "key": "mat-tile-5", "q": "subway tiles", "kind": "square", "alt": "Subway tile wall" },
-    { "key": "mat-wood-1", "q": "wood floor texture", "kind": "square", "alt": "Oak floor planks, close up" },
-    { "key": "mat-wood-2", "q": "parquet texture", "kind": "square", "alt": "Herringbone parquet, close up" },
-    { "key": "mat-wood-3", "q": "wooden planks floor", "kind": "square", "alt": "Wide wood planks, close up" },
-    { "key": "mat-paint", "q": "paint roller wall", "kind": "square", "alt": "Paint roller on a freshly painted wall" },
-    { "key": "mat-faucet-1", "q": "kitchen faucet", "kind": "square", "alt": "Kitchen faucet over a sink" },
-    { "key": "mat-faucet-2", "q": "bathroom faucet", "kind": "square", "alt": "Bathroom basin faucet" },
-    { "key": "mat-hardware-1", "q": "cabinet handle", "kind": "square", "alt": "Cabinet pull on a painted door" },
-    { "key": "mat-hardware-2", "q": "door knob", "kind": "square", "alt": "Round metal knob, close up" },
-    { "key": "mat-vanity", "q": "bathroom sink vanity", "kind": "square", "alt": "Bathroom vanity with a basin" },
-    { "key": "mat-stone", "q": "quartz stone texture", "kind": "square", "alt": "Stone countertop surface, close up" },
-    { "key": "store-hero", "q": "tiles samples", "kind": "wide", "alt": "Tile and stone samples laid out on a table" },
-    { "key": "store-2", "q": "hardware store tiles shelves", "kind": "wide", "alt": "Shelves of tile and flooring samples" },
-    { "key": "shower", "q": "rain shower head", "kind": "square", "alt": "Rain shower head in a tiled shower" },
-    { "key": "texture-concrete", "q": "concrete wall texture", "kind": "wide", "alt": "" }
-  ]
+	"slots": [
+		{
+			"key": "hero",
+			"q": "modern kitchen interior",
+			"kind": "wide",
+			"alt": "Bright modern kitchen with a long island and pendant lights"
+		},
+		{
+			"key": "kitchen-1",
+			"q": "kitchen remodel white cabinets",
+			"kind": "wide",
+			"alt": "White shaker kitchen with stone counters"
+		},
+		{
+			"key": "kitchen-2",
+			"q": "kitchen island modern",
+			"kind": "wide",
+			"alt": "Kitchen island with bar stools under pendant lights"
+		},
+		{
+			"key": "kitchen-3",
+			"q": "dark kitchen cabinets",
+			"kind": "wide",
+			"alt": "Kitchen with dark cabinets and brass handles"
+		},
+		{
+			"key": "kitchen-4",
+			"q": "scandinavian kitchen wood",
+			"kind": "wide",
+			"alt": "Light wood kitchen with open shelves"
+		},
+		{
+			"key": "kitchen-5",
+			"q": "farmhouse kitchen",
+			"kind": "wide",
+			"alt": "Farmhouse kitchen with a deep sink and wood counters"
+		},
+		{
+			"key": "bathroom-1",
+			"q": "modern bathroom interior",
+			"kind": "wide",
+			"alt": "Modern bathroom with a walk-in shower and large tiles"
+		},
+		{
+			"key": "bathroom-2",
+			"q": "bathroom freestanding bathtub",
+			"kind": "wide",
+			"alt": "Bathroom with a freestanding tub by the window"
+		},
+		{
+			"key": "bathroom-3",
+			"q": "bathroom vanity mirror",
+			"kind": "wide",
+			"alt": "Double vanity with round mirrors"
+		},
+		{
+			"key": "bathroom-4",
+			"q": "small bathroom tiles",
+			"kind": "wide",
+			"alt": "Compact bathroom with patterned floor tiles"
+		},
+		{
+			"key": "flooring-1",
+			"q": "hardwood floor installation",
+			"kind": "wide",
+			"alt": "Hardwood planks being laid across a room"
+		},
+		{
+			"key": "flooring-2",
+			"q": "laminate flooring living room",
+			"kind": "wide",
+			"alt": "Living room with new oak-look plank flooring"
+		},
+		{
+			"key": "flooring-3",
+			"q": "parquet floor room",
+			"kind": "wide",
+			"alt": "Herringbone parquet floor in an empty room"
+		},
+		{
+			"key": "tile-1",
+			"q": "tiling wall installation",
+			"kind": "wide",
+			"alt": "Wall tiles being set with spacers"
+		},
+		{
+			"key": "tile-2",
+			"q": "tile backsplash kitchen",
+			"kind": "wide",
+			"alt": "Kitchen backsplash in glazed tile"
+		},
+		{
+			"key": "cabinets",
+			"q": "kitchen cabinets",
+			"kind": "wide",
+			"alt": "Row of new kitchen cabinets"
+		},
+		{
+			"key": "countertops",
+			"q": "marble countertop",
+			"kind": "wide",
+			"alt": "Marble countertop with a built-in sink"
+		},
+		{
+			"key": "crew-1",
+			"q": "renovation worker",
+			"kind": "wide",
+			"people": true,
+			"alt": "Contractor working on a home renovation"
+		},
+		{
+			"key": "crew-2",
+			"q": "carpenter working",
+			"kind": "wide",
+			"people": true,
+			"alt": "Carpenter cutting a board on site"
+		},
+		{
+			"key": "crew-3",
+			"q": "construction tools renovation",
+			"kind": "wide",
+			"alt": "Tools laid out on a renovation site"
+		},
+		{
+			"key": "crew-4",
+			"q": "drywall renovation room",
+			"kind": "wide",
+			"people": true,
+			"alt": "Room stripped back during a renovation"
+		},
+		{
+			"key": "living-1",
+			"q": "living room interior design",
+			"kind": "wide",
+			"alt": "Bright living room with a sofa and wood floor"
+		},
+		{
+			"key": "living-2",
+			"q": "dining room interior",
+			"kind": "wide",
+			"alt": "Dining room with a wood table and pendant light"
+		},
+		{
+			"key": "living-3",
+			"q": "open plan kitchen living room",
+			"kind": "wide",
+			"alt": "Open-plan kitchen and living space"
+		},
+		{
+			"key": "living-4",
+			"q": "bedroom interior modern",
+			"kind": "wide",
+			"alt": "Calm bedroom with wood flooring"
+		},
+		{
+			"key": "living-5",
+			"q": "basement living room",
+			"kind": "wide",
+			"alt": "Finished basement lounge"
+		},
+		{
+			"key": "living-6",
+			"q": "home office interior",
+			"kind": "wide",
+			"alt": "Home office with a desk by the window"
+		},
+		{
+			"key": "ba-kitchen-before",
+			"q": "old kitchen",
+			"kind": "wide",
+			"alt": "Dated kitchen before the remodel"
+		},
+		{
+			"key": "ba-kitchen-after",
+			"q": "renovated kitchen white",
+			"kind": "wide",
+			"alt": "Bright kitchen after the remodel"
+		},
+		{
+			"key": "ba-bath-before",
+			"q": "old bathroom",
+			"kind": "wide",
+			"alt": "Dated bathroom before the remodel"
+		},
+		{
+			"key": "ba-bath-after",
+			"q": "renovated bathroom",
+			"kind": "wide",
+			"alt": "Fresh bathroom after the remodel"
+		},
+		{
+			"key": "ba-floor-before",
+			"q": "old wooden floor",
+			"kind": "wide",
+			"alt": "Worn floor before refinishing"
+		},
+		{
+			"key": "ba-floor-after",
+			"q": "new wooden floor room",
+			"kind": "wide",
+			"alt": "Room with a new wood floor"
+		},
+		{
+			"key": "mat-tile-1",
+			"q": "ceramic tiles texture",
+			"kind": "square",
+			"alt": "Glazed ceramic tiles, close up"
+		},
+		{
+			"key": "mat-tile-2",
+			"q": "mosaic tiles",
+			"kind": "square",
+			"alt": "Small mosaic tiles, close up"
+		},
+		{
+			"key": "mat-tile-3",
+			"q": "porcelain tile floor",
+			"kind": "square",
+			"alt": "Large porcelain floor tiles"
+		},
+		{
+			"key": "mat-tile-4",
+			"q": "terracotta tiles",
+			"kind": "square",
+			"alt": "Terracotta floor tiles"
+		},
+		{
+			"key": "mat-tile-5",
+			"q": "subway tiles",
+			"kind": "square",
+			"alt": "Subway tile wall"
+		},
+		{
+			"key": "mat-wood-1",
+			"q": "wood floor texture",
+			"kind": "square",
+			"alt": "Oak floor planks, close up"
+		},
+		{
+			"key": "mat-wood-2",
+			"q": "parquet texture",
+			"kind": "square",
+			"alt": "Herringbone parquet, close up"
+		},
+		{
+			"key": "mat-wood-3",
+			"q": "wooden planks floor",
+			"kind": "square",
+			"alt": "Wide wood planks, close up"
+		},
+		{
+			"key": "mat-paint",
+			"q": "paint roller wall",
+			"kind": "square",
+			"alt": "Paint roller on a freshly painted wall"
+		},
+		{
+			"key": "mat-faucet-1",
+			"q": "kitchen faucet",
+			"kind": "square",
+			"alt": "Kitchen faucet over a sink"
+		},
+		{
+			"key": "mat-faucet-2",
+			"q": "bathroom faucet",
+			"kind": "square",
+			"alt": "Bathroom basin faucet"
+		},
+		{
+			"key": "mat-hardware-1",
+			"q": "cabinet handle",
+			"kind": "square",
+			"alt": "Bronze cabinet pulls, close up"
+		},
+		{
+			"key": "mat-hardware-2",
+			"q": "door knob",
+			"kind": "square",
+			"alt": "Round metal knob, close up"
+		},
+		{
+			"key": "mat-vanity",
+			"q": "bathroom sink vanity",
+			"kind": "square",
+			"alt": "Bathroom vanity with a basin"
+		},
+		{
+			"key": "mat-stone",
+			"q": "quartz stone texture",
+			"kind": "square",
+			"alt": "Stone countertop surface, close up"
+		},
+		{
+			"key": "shower",
+			"q": "rain shower head",
+			"kind": "square",
+			"alt": "Rain shower head in a tiled shower"
+		},
+		{
+			"key": "texture-concrete",
+			"q": "concrete wall texture",
+			"kind": "wide",
+			"alt": ""
+		}
+	]
 }
