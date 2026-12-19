@@ -151,7 +151,7 @@ None of these pages scrolls sideways at any of the three widths (`scrollWidth` m
 
 ### Playground demo
 
-The public link (`playground.wordpress.net` with `playground/blueprint-web.json`, now pinned to the `v2.0.0` tag) loaded the redesigned home page, logged in as admin, in 99 seconds. A Lighthouse run was using the same machine at the time. Before the redesign the same check took 36 seconds; the images zip is now 5.0 MB instead of 0.4 MB, because real photos replaced drawn illustrations.
+The public link (`playground.wordpress.net` with `playground/blueprint-web.json`, pinned to the `v2.0.0` tag) loaded the redesigned home page, logged in as admin, in 24 seconds with nothing else running. An earlier check of the `main` link took 99 seconds while a Lighthouse run was using the same machine. The images zip is 5.0 MB (0.4 MB before the redesign), because real photos replaced drawn illustrations.
 
 ## What is simulated
 
