@@ -1,0 +1,105 @@
+{
+  "home": {
+    "initialGzip": 7915,
+    "totalGzip": 60816,
+    "files": [
+      {
+        "file": "wp-content/themes/hearthwell/dist/main.js",
+        "gzip": 1181,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/chunk-IHRIUEAN.js",
+        "gzip": 159,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/motion-YH23CB2U.js",
+        "gzip": 52901,
+        "loadedLater": true
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/before-after/view.js",
+        "gzip": 295,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/promise/view.js",
+        "gzip": 677,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/assets/forms.js",
+        "gzip": 2051,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/quote-form/view.js",
+        "gzip": 3552,
+        "loadedLater": false
+      }
+    ]
+  },
+  "quote": {
+    "initialGzip": 6943,
+    "totalGzip": 59844,
+    "files": [
+      {
+        "file": "wp-content/themes/hearthwell/dist/main.js",
+        "gzip": 1181,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/chunk-IHRIUEAN.js",
+        "gzip": 159,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/motion-YH23CB2U.js",
+        "gzip": 52901,
+        "loadedLater": true
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/assets/forms.js",
+        "gzip": 2051,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/quote-form/view.js",
+        "gzip": 3552,
+        "loadedLater": false
+      }
+    ]
+  },
+  "kitchen": {
+    "initialGzip": 2779,
+    "totalGzip": 55680,
+    "files": [
+      {
+        "file": "wp-content/themes/hearthwell/dist/main.js",
+        "gzip": 1181,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/chunk-IHRIUEAN.js",
+        "gzip": 159,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/themes/hearthwell/dist/chunks/motion-YH23CB2U.js",
+        "gzip": 52901,
+        "loadedLater": true
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/finish-picker/view.js",
+        "gzip": 1144,
+        "loadedLater": false
+      },
+      {
+        "file": "wp-content/plugins/hearthwell-core/blocks/before-after/view.js",
+        "gzip": 295,
+        "loadedLater": false
+      }
+    ]
+  }
+}

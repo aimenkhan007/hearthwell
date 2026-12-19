@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-19",
   "lighthouse": "13.8.0",
-  "runs": 1,
+  "runs": 3,
   "themeId": "170759454785",
   "results": [
     {
@@ -9,24 +9,21 @@
       "path": "/",
       "device": "mobile",
       "scores": {
-        "performance": 97,
-        "accessibility": 96,
-        "best-practices": 77,
+        "performance": 99,
+        "accessibility": 97,
+        "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "LCP": "1.5 s",
+        "LCP": "1.0 s",
         "CLS": "0",
-        "TBT": "200 ms"
+        "TBT": "120 ms"
       },
       "failing": {
         "accessibility": [
           "frame-title"
         ],
-        "best-practices": [
-          "third-party-cookies",
-          "inspector-issues"
-        ],
+        "best-practices": [],
         "seo": []
       }
     },
@@ -36,7 +33,7 @@
       "device": "desktop",
       "scores": {
         "performance": 100,
-        "accessibility": 96,
+        "accessibility": 97,
         "best-practices": 100,
         "seo": 100
       },
@@ -58,15 +55,15 @@
       "path": "/collections/flooring",
       "device": "mobile",
       "scores": {
-        "performance": 100,
+        "performance": 99,
         "accessibility": 96,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "LCP": "1.3 s",
+        "LCP": "1.2 s",
         "CLS": "0",
-        "TBT": "60 ms"
+        "TBT": "100 ms"
       },
       "failing": {
         "accessibility": [
@@ -89,7 +86,7 @@
       "metrics": {
         "LCP": "0.3 s",
         "CLS": "0",
-        "TBT": "0 ms"
+        "TBT": "10 ms"
       },
       "failing": {
         "accessibility": [
@@ -110,9 +107,9 @@
         "seo": 100
       },
       "metrics": {
-        "LCP": "1.3 s",
+        "LCP": "1.1 s",
         "CLS": "0",
-        "TBT": "50 ms"
+        "TBT": "80 ms"
       },
       "failing": {
         "accessibility": [
@@ -150,7 +147,7 @@
       "path": "/cart",
       "device": "mobile",
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 96,
         "best-practices": 100,
         "seo": 100
@@ -158,7 +155,7 @@
       "metrics": {
         "LCP": "1.0 s",
         "CLS": "0",
-        "TBT": "90 ms"
+        "TBT": "80 ms"
       },
       "failing": {
         "accessibility": [

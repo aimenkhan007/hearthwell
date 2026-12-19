@@ -1,6 +1,7 @@
 {
-	"date": "2026-12-14",
+	"date": "2026-12-19",
 	"lighthouse": "13.8.0",
+	"base": "http://localhost:8080",
 	"runs": 3,
 	"results": [
 		{
@@ -8,22 +9,22 @@
 			"path": "/",
 			"device": "mobile",
 			"scores": {
-				"performance": 100,
+				"performance": 94,
 				"accessibility": 100,
 				"best-practices": 100,
 				"seo": 100
 			},
 			"performanceRuns": [
-				100,
-				100,
-				100
+				94,
+				94,
+				98
 			],
 			"metrics": {
-				"FCP": "0.9 s",
-				"LCP": "0.9 s",
-				"TBT": "0 ms",
+				"FCP": "1.0 s",
+				"LCP": "2.1 s",
+				"TBT": "250 ms",
 				"CLS": "0",
-				"SI": "0.9 s"
+				"SI": "2.4 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -47,11 +48,11 @@
 				100
 			],
 			"metrics": {
-				"FCP": "0.2 s",
-				"LCP": "0.3 s",
+				"FCP": "0.3 s",
+				"LCP": "0.7 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.7 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -64,22 +65,22 @@
 			"path": "/kitchen-remodeling/",
 			"device": "mobile",
 			"scores": {
-				"performance": 100,
+				"performance": 99,
 				"accessibility": 100,
 				"best-practices": 100,
 				"seo": 100
 			},
 			"performanceRuns": [
-				100,
-				100,
+				99,
+				99,
 				100
 			],
 			"metrics": {
-				"FCP": "0.9 s",
-				"LCP": "0.9 s",
-				"TBT": "0 ms",
+				"FCP": "0.8 s",
+				"LCP": "1.8 s",
+				"TBT": "100 ms",
 				"CLS": "0",
-				"SI": "0.9 s"
+				"SI": "2.0 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -104,10 +105,10 @@
 			],
 			"metrics": {
 				"FCP": "0.2 s",
-				"LCP": "0.3 s",
+				"LCP": "0.6 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.7 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -132,10 +133,10 @@
 			],
 			"metrics": {
 				"FCP": "0.8 s",
-				"LCP": "0.8 s",
-				"TBT": "0 ms",
+				"LCP": "1.4 s",
+				"TBT": "30 ms",
 				"CLS": "0",
-				"SI": "0.8 s"
+				"SI": "1.7 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -159,11 +160,11 @@
 				100
 			],
 			"metrics": {
-				"FCP": "0.2 s",
-				"LCP": "0.2 s",
+				"FCP": "0.3 s",
+				"LCP": "0.4 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.7 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -176,22 +177,22 @@
 			"path": "/contact/",
 			"device": "mobile",
 			"scores": {
-				"performance": 100,
+				"performance": 99,
 				"accessibility": 100,
 				"best-practices": 100,
 				"seo": 100
 			},
 			"performanceRuns": [
-				100,
-				100,
+				99,
+				99,
 				100
 			],
 			"metrics": {
-				"FCP": "0.9 s",
+				"FCP": "0.8 s",
 				"LCP": "1.6 s",
-				"TBT": "0 ms",
+				"TBT": "70 ms",
 				"CLS": "0",
-				"SI": "0.9 s"
+				"SI": "1.8 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -219,7 +220,7 @@
 				"LCP": "0.4 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.6 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -232,6 +233,34 @@
 			"path": "/projects/",
 			"device": "mobile",
 			"scores": {
+				"performance": 99,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				99,
+				99,
+				99
+			],
+			"metrics": {
+				"FCP": "0.8 s",
+				"LCP": "2.1 s",
+				"TBT": "20 ms",
+				"CLS": "0",
+				"SI": "1.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Projects list",
+			"path": "/projects/",
+			"device": "desktop",
+			"scores": {
 				"performance": 100,
 				"accessibility": 100,
 				"best-practices": 100,
@@ -243,11 +272,11 @@
 				100
 			],
 			"metrics": {
-				"FCP": "0.8 s",
-				"LCP": "0.8 s",
+				"FCP": "0.3 s",
+				"LCP": "0.5 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.8 s"
+				"SI": "0.7 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -256,8 +285,92 @@
 			}
 		},
 		{
-			"page": "Projects list",
-			"path": "/projects/",
+			"page": "Project",
+			"path": "/projects/wren-hollow-spa-bathroom/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				96,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.8 s",
+				"LCP": "0.8 s",
+				"TBT": "30 ms",
+				"CLS": "0",
+				"SI": "1.8 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "Project",
+			"path": "/projects/wren-hollow-spa-bathroom/",
+			"device": "desktop",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				69,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.2 s",
+				"LCP": "0.2 s",
+				"TBT": "0 ms",
+				"CLS": "0",
+				"SI": "0.6 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "City page",
+			"path": "/service-areas/merrow-park/",
+			"device": "mobile",
+			"scores": {
+				"performance": 100,
+				"accessibility": 100,
+				"best-practices": 100,
+				"seo": 100
+			},
+			"performanceRuns": [
+				99,
+				100,
+				100
+			],
+			"metrics": {
+				"FCP": "0.8 s",
+				"LCP": "1.6 s",
+				"TBT": "60 ms",
+				"CLS": "0",
+				"SI": "1.9 s"
+			},
+			"failing": {
+				"accessibility": [],
+				"best-practices": [],
+				"seo": []
+			}
+		},
+		{
+			"page": "City page",
+			"path": "/service-areas/merrow-park/",
 			"device": "desktop",
 			"scores": {
 				"performance": 100,
@@ -274,120 +387,8 @@
 				"FCP": "0.2 s",
 				"LCP": "0.4 s",
 				"TBT": "0 ms",
-				"CLS": "0.009",
-				"SI": "0.2 s"
-			},
-			"failing": {
-				"accessibility": [],
-				"best-practices": [],
-				"seo": []
-			}
-		},
-		{
-			"page": "Project",
-			"path": "/projects/wren-hollow-spa-bathroom/",
-			"device": "mobile",
-			"scores": {
-				"performance": 100,
-				"accessibility": 100,
-				"best-practices": 100,
-				"seo": 100
-			},
-			"performanceRuns": [
-				100,
-				100,
-				100
-			],
-			"metrics": {
-				"FCP": "0.8 s",
-				"LCP": "0.8 s",
-				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.8 s"
-			},
-			"failing": {
-				"accessibility": [],
-				"best-practices": [],
-				"seo": []
-			}
-		},
-		{
-			"page": "Project",
-			"path": "/projects/wren-hollow-spa-bathroom/",
-			"device": "desktop",
-			"scores": {
-				"performance": 100,
-				"accessibility": 100,
-				"best-practices": 100,
-				"seo": 100
-			},
-			"performanceRuns": [
-				100,
-				100,
-				100
-			],
-			"metrics": {
-				"FCP": "0.2 s",
-				"LCP": "0.2 s",
-				"TBT": "0 ms",
-				"CLS": "0",
-				"SI": "0.2 s"
-			},
-			"failing": {
-				"accessibility": [],
-				"best-practices": [],
-				"seo": []
-			}
-		},
-		{
-			"page": "City page",
-			"path": "/service-areas/merrow-park/",
-			"device": "mobile",
-			"scores": {
-				"performance": 100,
-				"accessibility": 100,
-				"best-practices": 100,
-				"seo": 100
-			},
-			"performanceRuns": [
-				100,
-				100,
-				100
-			],
-			"metrics": {
-				"FCP": "0.8 s",
-				"LCP": "0.8 s",
-				"TBT": "0 ms",
-				"CLS": "0",
-				"SI": "0.8 s"
-			},
-			"failing": {
-				"accessibility": [],
-				"best-practices": [],
-				"seo": []
-			}
-		},
-		{
-			"page": "City page",
-			"path": "/service-areas/merrow-park/",
-			"device": "desktop",
-			"scores": {
-				"performance": 100,
-				"accessibility": 100,
-				"best-practices": 100,
-				"seo": 100
-			},
-			"performanceRuns": [
-				100,
-				100,
-				100
-			],
-			"metrics": {
-				"FCP": "0.2 s",
-				"LCP": "0.2 s",
-				"TBT": "0 ms",
-				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.6 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -411,11 +412,11 @@
 				100
 			],
 			"metrics": {
-				"FCP": "0.9 s",
-				"LCP": "0.9 s",
-				"TBT": "0 ms",
+				"FCP": "0.8 s",
+				"LCP": "1.6 s",
+				"TBT": "40 ms",
 				"CLS": "0",
-				"SI": "0.9 s"
+				"SI": "1.8 s"
 			},
 			"failing": {
 				"accessibility": [],
@@ -440,10 +441,10 @@
 			],
 			"metrics": {
 				"FCP": "0.2 s",
-				"LCP": "0.3 s",
+				"LCP": "0.4 s",
 				"TBT": "0 ms",
 				"CLS": "0",
-				"SI": "0.2 s"
+				"SI": "0.6 s"
 			},
 			"failing": {
 				"accessibility": [],
