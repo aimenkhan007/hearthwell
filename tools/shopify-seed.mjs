@@ -348,13 +348,14 @@ console.log('Collections...');
 const collectionImage = (c) => source(drawn.extra[c.handle]);
 const collectionIds = {};
 for (const c of collections) {
-  const found = gql(`query($q: String!) { collections(first: 1, query: $q) { nodes { id handle image { id } } } }`, { q: `handle:${c.handle}` });
+  const found = gql(`query($q: String!) { collections(first: 1, query: $q) { nodes { id handle image { id url } } } }`, { q: `handle:${c.handle}` });
   const existing = found.collections.nodes.find((n) => n.handle === c.handle);
   const input = collectionInput(c, collectionImage(c));
   let data;
   if (existing) {
     delete input.ruleSet; // rules cannot change type after creation; ours never do
-    if (existing.image) delete input.image; // keep the image set on the first run; Shopify refuses a re-upload
+    // Replace the image only when it changes: photo-*.jpg files are the photo redesign.
+    if (existing.image?.url?.includes('photo-')) delete input.image;
     data = gql(
       `mutation($input: CollectionInput!) { collectionUpdate(input: $input) { collection { id } userErrors { field message } } }`,
       { input: { ...input, id: existing.id } },
@@ -389,10 +390,10 @@ console.log(`  ${toPublish.length} items published`);
 
 console.log('Home page images...');
 const homeFiles = [
-  ['hearthwell-home-hero.jpg', 'home-hero', 'Clay subway tile behind a forest green kitchen cabinet run'],
-  ['hearthwell-home-kits.jpg', 'home-kits', 'A forest green 24 inch vanity with a brass faucet and round mirror'],
+  ['hearthwell-photo-home-hero.jpg', 'home-hero', 'Bright white kitchen with a wood floor and an island with stools'],
+  ['hearthwell-photo-home-kits.jpg', 'home-kits', 'Bathroom with a double vanity and two round mirrors'],
 ];
-const existingFiles = gql(`query { files(first: 10, query: "filename:hearthwell-home*") { nodes { ... on MediaImage { image { url } } } } }`);
+const existingFiles = gql(`query { files(first: 10, query: "filename:hearthwell-photo-home*") { nodes { ... on MediaImage { image { url } } } } }`);
 if (existingFiles.files.nodes.length < homeFiles.length) {
   const data = gql(
     `mutation($files: [FileCreateInput!]!) { fileCreate(files: $files) { files { id } userErrors { field message } } }`,
@@ -403,7 +404,7 @@ if (existingFiles.files.nodes.length < homeFiles.length) {
 }
 
 console.log('Room kits page...');
-const ROOM_KITS = { title: 'Build a room kit', handle: 'room-kits', templateSuffix: 'bundle', body: '<p>Choose a powder room or kitchen refresh kit, one item per category, and add the lot in one go. Demo store: prices are fictional.</p>', isPublished: true };
+const ROOM_KITS = { title: 'Build a room kit', handle: 'room-kits', templateSuffix: 'bundle', body: '<p>Choose a powder room or kitchen refresh kit, one item per category, and add the lot in one go.</p>', isPublished: true };
 const foundPage = gql(`query { pages(first: 1, query: "handle:room-kits") { nodes { id handle } } }`);
 let roomKitsId = foundPage.pages.nodes.find((n) => n.handle === 'room-kits')?.id;
 if (roomKitsId) {
