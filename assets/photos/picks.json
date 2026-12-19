@@ -1,0 +1,12 @@
+{
+	"hero": 2, "kitchen-1": 3, "kitchen-2": 2, "kitchen-3": 4, "kitchen-4": 2, "kitchen-5": 6,
+	"bathroom-1": 6, "bathroom-2": 3, "bathroom-3": 2, "bathroom-4": 1,
+	"flooring-1": 6, "flooring-2": 1, "flooring-3": 1, "tile-1": 4, "tile-2": 3, "cabinets": 4, "countertops": 4,
+	"crew-1": 6, "crew-2": 2, "crew-3": 3, "crew-4": 4,
+	"living-1": 6, "living-2": 2, "living-3": 5, "living-4": 4, "living-5": 3, "living-6": 1,
+	"ba-kitchen-before": 3, "ba-kitchen-after": 3, "ba-bath-before": 3, "ba-bath-after": 4, "ba-floor-before": 2, "ba-floor-after": 5,
+	"mat-tile-1": 1, "mat-tile-2": 3, "mat-tile-3": 1, "mat-tile-4": 6, "mat-tile-5": 2,
+	"mat-wood-1": 3, "mat-wood-2": 6, "mat-wood-3": 3, "mat-paint": 5, "mat-faucet-1": 1, "mat-faucet-2": 2,
+	"mat-hardware-1": 4, "mat-hardware-2": 4, "mat-vanity": 5, "mat-stone": 4,
+	"store-hero": 1, "store-2": 1, "shower": 3, "texture-concrete": 2
+}

@@ -1,0 +1,126 @@
+/*
+ * Hearthwell design tokens: every colour, font and radius used by both themes.
+ * Source of truth for the WordPress theme (bundled into dist/main.css) and the Shopify theme
+ * (copied to shopify/theme/assets/tokens.css by `npm run build`). Edit here, never in the copies.
+ *
+ * Presets: A (default) black + signal yellow + hot orange, B black + electric blue + lime,
+ * C deep navy + orange + cream. Switch with ONE value: `preset` in the WordPress theme's
+ * inc/brand.php, or "Colour preset" in the Shopify theme settings. Both set data-preset on <html>.
+ *
+ * Roles, not colour names, so a preset can change every colour safely:
+ *   ink / ink-2      dark sections and body text          paper / paper-2  page and panel backgrounds
+ *   brand            buttons and highlights (background)  on-brand         text on brand
+ *   accent           second highlight (background)        on-accent        text on accent
+ *   accent-text      accent colour safe as text on paper  brand-on-dark    brand colour safe as text on ink
+ *   muted            secondary text on paper              muted-on-dark    secondary text on ink
+ * Brand yellow is never text on a light background: on paper, use ink or accent-text.
+ * `npm run lint:contrast` checks every pair the themes use, in every preset, at 4.5:1.
+ */
+:root,
+[data-preset="a"] {
+	--hw-ink: #0e0e0e;
+	--hw-ink-2: #1b1a18;
+	--hw-paper: #faf7f0;
+	--hw-paper-2: #f0e9da;
+	--hw-white: #ffffff;
+	--hw-brand: #ffc400;
+	--hw-brand-hover: #ffd24d;
+	--hw-on-brand: #0e0e0e;
+	--hw-accent: #ff5a1f;
+	--hw-on-accent: #0e0e0e;
+	--hw-accent-text: #b2390b;
+	--hw-brand-on-dark: #ffc400;
+	--hw-muted: #57524a;
+	--hw-muted-on-dark: #c9c2b4;
+	--hw-line: #ddd4c3;
+	--hw-line-strong: #7a7263;
+	--hw-line-on-dark: #3a3833;
+	--hw-error: #b3261e;
+	--hw-success: #1e6b3a;
+	--hw-overlay: rgb(14 14 14 / 0.62);
+	--hw-tint: rgb(255 196 0 / 0.38);
+}
+
+[data-preset="b"] {
+	--hw-ink: #0b0b0f;
+	--hw-ink-2: #17171e;
+	--hw-paper: #f6f7f9;
+	--hw-paper-2: #e8ebf1;
+	--hw-white: #ffffff;
+	--hw-brand: #2d5bff;
+	--hw-brand-hover: #1f47e0;
+	--hw-on-brand: #ffffff;
+	--hw-accent: #c6ff3d;
+	--hw-on-accent: #0b0b0f;
+	--hw-accent-text: #2448cc;
+	--hw-brand-on-dark: #c6ff3d;
+	--hw-muted: #4f5361;
+	--hw-muted-on-dark: #b9bdca;
+	--hw-line: #d3d8e2;
+	--hw-line-strong: #6e7384;
+	--hw-line-on-dark: #34343f;
+	--hw-error: #b3261e;
+	--hw-success: #1e6b3a;
+	--hw-overlay: rgb(11 11 15 / 0.62);
+	--hw-tint: rgb(45 91 255 / 0.4);
+}
+
+[data-preset="c"] {
+	--hw-ink: #0e2a59;
+	--hw-ink-2: #0a2149;
+	--hw-paper: #fbf5e9;
+	--hw-paper-2: #f2e7d2;
+	--hw-white: #ffffff;
+	--hw-brand: #ff7a00;
+	--hw-brand-hover: #ff9533;
+	--hw-on-brand: #0e2a59;
+	--hw-accent: #ff7a00;
+	--hw-on-accent: #0e2a59;
+	--hw-accent-text: #a34a00;
+	--hw-brand-on-dark: #ff9a3d;
+	--hw-muted: #4d5566;
+	--hw-muted-on-dark: #c3cbe0;
+	--hw-line: #e0d4bd;
+	--hw-line-strong: #737a8a;
+	--hw-line-on-dark: #22406e;
+	--hw-error: #b3261e;
+	--hw-success: #1e6b3a;
+	--hw-overlay: rgb(14 42 89 / 0.7);
+	--hw-tint: rgb(255 122 0 / 0.38);
+}
+
+:root {
+	/* Type: one heavy display face, one clean body face. Both self-hosted, font-display: swap. */
+	--hw-font-display: "Bricolage Grotesque", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+	--hw-font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--hw-weight-display: 800;
+	--hw-size-mega: clamp(3rem, 1.4rem + 7.6vw, 8.5rem);
+	--hw-size-display: clamp(2.5rem, 1.5rem + 4.6vw, 5.5rem);
+	--hw-size-h1: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+	--hw-size-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+	--hw-size-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+	--hw-size-body: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+	--hw-size-small: 0.9375rem;
+	--hw-leading-tight: 0.95;
+	--hw-tracking-display: -0.03em;
+
+	/* Shape */
+	--hw-radius-s: 8px;
+	--hw-radius-m: 16px;
+	--hw-radius-l: 28px;
+	--hw-radius-pill: 999px;
+
+	/* Space and layout */
+	--hw-gutter: clamp(1.25rem, 4vw, 2.5rem);
+	--hw-section: clamp(4rem, 9vw, 8rem);
+	--hw-wide: 1320px;
+	--hw-narrow: 760px;
+
+	/* Depth and motion */
+	--hw-shadow: 0 2px 4px rgb(0 0 0 / 6%), 0 14px 36px rgb(0 0 0 / 12%);
+	--hw-shadow-lift: 0 4px 8px rgb(0 0 0 / 8%), 0 24px 56px rgb(0 0 0 / 18%);
+	--hw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--hw-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--hw-focus-ring: 3px solid var(--hw-accent-text);
+	--hw-focus-ring-dark: 3px solid var(--hw-brand-on-dark);
+}

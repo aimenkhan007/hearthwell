@@ -1,0 +1,252 @@
+{
+	"hero": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Bright modern kitchen with a long island and pendant lights"
+	},
+	"kitchen-1": {
+		"width": 1280,
+		"height": 853,
+		"alt": "White shaker kitchen with stone counters"
+	},
+	"kitchen-2": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Kitchen island with bar stools under pendant lights"
+	},
+	"kitchen-3": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Kitchen with dark cabinets and brass handles"
+	},
+	"kitchen-4": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Light wood kitchen with open shelves"
+	},
+	"kitchen-5": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Farmhouse kitchen with a deep sink and wood counters"
+	},
+	"bathroom-1": {
+		"width": 1205,
+		"height": 803,
+		"alt": "Modern bathroom with a walk-in shower and large tiles"
+	},
+	"bathroom-2": {
+		"width": 1080,
+		"height": 720,
+		"alt": "Bathroom with a freestanding tub by the window"
+	},
+	"bathroom-3": {
+		"width": 1080,
+		"height": 720,
+		"alt": "Double vanity with round mirrors"
+	},
+	"bathroom-4": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Compact bathroom with patterned floor tiles"
+	},
+	"flooring-1": {
+		"width": 1080,
+		"height": 720,
+		"alt": "Hardwood planks being laid across a room"
+	},
+	"flooring-2": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Living room with new oak-look plank flooring"
+	},
+	"flooring-3": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Herringbone parquet floor in an empty room"
+	},
+	"tile-1": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Wall tiles being set with spacers"
+	},
+	"tile-2": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Kitchen backsplash in glazed tile"
+	},
+	"cabinets": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Row of new kitchen cabinets"
+	},
+	"countertops": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Marble countertop with a built-in sink"
+	},
+	"crew-1": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Contractor working on a home renovation"
+	},
+	"crew-2": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Carpenter cutting a board on site"
+	},
+	"crew-3": {
+		"width": 1152,
+		"height": 768,
+		"alt": "Tools laid out on a renovation site"
+	},
+	"crew-4": {
+		"width": 1278,
+		"height": 852,
+		"alt": "Room stripped back during a renovation"
+	},
+	"living-1": {
+		"width": 1080,
+		"height": 720,
+		"alt": "Bright living room with a sofa and wood floor"
+	},
+	"living-2": {
+		"width": 1143,
+		"height": 762,
+		"alt": "Dining room with a wood table and pendant light"
+	},
+	"living-3": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Open-plan kitchen and living space"
+	},
+	"living-4": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Calm bedroom with wood flooring"
+	},
+	"living-5": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Finished basement lounge"
+	},
+	"living-6": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Home office with a desk by the window"
+	},
+	"ba-kitchen-before": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Dated kitchen before the remodel"
+	},
+	"ba-kitchen-after": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Bright kitchen after the remodel"
+	},
+	"ba-bath-before": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Dated bathroom before the remodel"
+	},
+	"ba-bath-after": {
+		"width": 1275,
+		"height": 850,
+		"alt": "Fresh bathroom after the remodel"
+	},
+	"ba-floor-before": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Worn floor before refinishing"
+	},
+	"ba-floor-after": {
+		"width": 1280,
+		"height": 853,
+		"alt": "Room with a new wood floor"
+	},
+	"mat-tile-1": {
+		"width": 960,
+		"height": 960,
+		"alt": "Glazed ceramic tiles, close up"
+	},
+	"mat-tile-2": {
+		"width": 852,
+		"height": 852,
+		"alt": "Small mosaic tiles, close up"
+	},
+	"mat-tile-3": {
+		"width": 640,
+		"height": 640,
+		"alt": "Large porcelain floor tiles"
+	},
+	"mat-tile-4": {
+		"width": 853,
+		"height": 853,
+		"alt": "Terracotta floor tiles"
+	},
+	"mat-tile-5": {
+		"width": 955,
+		"height": 955,
+		"alt": "Subway tile wall"
+	},
+	"mat-wood-1": {
+		"width": 852,
+		"height": 852,
+		"alt": "Oak floor planks, close up"
+	},
+	"mat-wood-2": {
+		"width": 640,
+		"height": 640,
+		"alt": "Herringbone parquet, close up"
+	},
+	"mat-wood-3": {
+		"width": 853,
+		"height": 853,
+		"alt": "Wide wood planks, close up"
+	},
+	"mat-paint": {
+		"width": 1280,
+		"height": 1280,
+		"alt": "Paint roller on a freshly painted wall"
+	},
+	"mat-faucet-1": {
+		"width": 853,
+		"height": 853,
+		"alt": "Kitchen faucet over a sink"
+	},
+	"mat-faucet-2": {
+		"width": 854,
+		"height": 854,
+		"alt": "Bathroom basin faucet"
+	},
+	"mat-hardware-1": {
+		"width": 853,
+		"height": 853,
+		"alt": "Cabinet pull on a painted door"
+	},
+	"mat-hardware-2": {
+		"width": 853,
+		"height": 853,
+		"alt": "Round metal knob, close up"
+	},
+	"mat-vanity": {
+		"width": 720,
+		"height": 720,
+		"alt": "Bathroom vanity with a basin"
+	},
+	"mat-stone": {
+		"width": 857,
+		"height": 857,
+		"alt": "Stone countertop surface, close up"
+	},
+	"shower": {
+		"width": 853,
+		"height": 853,
+		"alt": "Rain shower head in a tiled shower"
+	},
+	"texture-concrete": {
+		"width": 1022,
+		"height": 681,
+		"alt": ""
+	}
+}

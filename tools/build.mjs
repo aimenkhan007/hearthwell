@@ -1,6 +1,17 @@
 // Builds the WordPress theme's CSS and JS with esbuild. `--watch` rebuilds on change.
+// Also copies the shared design tokens and the two font files into the Shopify theme, so both
+// themes always use the same colours, type and radii (assets/tokens/tokens.css is the source).
 import * as esbuild from 'esbuild';
-import { rmSync } from 'node:fs';
+import { copyFileSync, rmSync } from 'node:fs';
+
+const shared = [
+	['assets/tokens/tokens.css', 'shopify/theme/assets/tokens.css'],
+	['node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2', 'wordpress/wp-content/themes/hearthwell/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2'],
+	['node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2', 'shopify/theme/assets/bricolage-grotesque-latin-wght-normal.woff2'],
+	['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'wordpress/wp-content/themes/hearthwell/assets/fonts/inter-latin-wght-normal.woff2'],
+	['node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'shopify/theme/assets/inter-latin-wght-normal.woff2'],
+];
+for (const [from, to] of shared) copyFileSync(from, to);
 
 const theme = 'wordpress/wp-content/themes/hearthwell';
 const watch = process.argv.includes('--watch');

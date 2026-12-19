@@ -27,3 +27,8 @@ playwright-report/
 # Static export and reports (rebuilt by npm run export / npm run lighthouse)
 static/
 lighthouse-reports/
+
+# Photo originals and contact sheets (npm run photos:fetch)
+assets/photos/originals/
+assets/photos/contact-sheets/
+assets/photos/candidates.json

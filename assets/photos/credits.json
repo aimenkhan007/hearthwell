@@ -1,0 +1,366 @@
+{
+	"hero": {
+		"id": 1940174,
+		"source": "https://pixabay.com/photos/kitchen-interior-design-room-home-1940174/",
+		"author": "shadowfirearts",
+		"authorURL": "https://pixabay.com/users/shadowfirearts-3107153/",
+		"downloaded": "2026-12-19"
+	},
+	"kitchen-1": {
+		"id": 2565105,
+		"source": "https://pixabay.com/photos/kitchen-interior-design-indoors-2565105/",
+		"author": "StockSnap",
+		"authorURL": "https://pixabay.com/users/StockSnap-894430/",
+		"downloaded": "2026-12-19"
+	},
+	"kitchen-2": {
+		"id": 1171462,
+		"source": "https://pixabay.com/photos/architecture-interior-furniture-1171462/",
+		"author": "Giovanni_cg",
+		"authorURL": "https://pixabay.com/users/Giovanni_cg-1760325/",
+		"downloaded": "2026-12-19"
+	},
+	"kitchen-3": {
+		"id": 8403074,
+		"source": "https://pixabay.com/photos/kitchen-cabinets-real-estate-8403074/",
+		"author": "23555986",
+		"authorURL": "https://pixabay.com/users/23555986-23555986/",
+		"downloaded": "2026-12-19"
+	},
+	"kitchen-4": {
+		"id": 8323940,
+		"source": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8323940/",
+		"author": "23555986",
+		"authorURL": "https://pixabay.com/users/23555986-23555986/",
+		"downloaded": "2026-12-19"
+	},
+	"kitchen-5": {
+		"id": 1940177,
+		"source": "https://pixabay.com/photos/kitchen-real-estate-interior-design-1940177/",
+		"author": "shadowfirearts",
+		"authorURL": "https://pixabay.com/users/shadowfirearts-3107153/",
+		"downloaded": "2026-12-19"
+	},
+	"bathroom-1": {
+		"id": 3115450,
+		"source": "https://pixabay.com/photos/modern-minimalist-bathroom-bath-3115450/",
+		"author": "jeanvdmeulen",
+		"authorURL": "https://pixabay.com/users/jeanvdmeulen-919322/",
+		"downloaded": "2026-12-19"
+	},
+	"bathroom-2": {
+		"id": 1872193,
+		"source": "https://pixabay.com/photos/bathroom-window-space-tub-1872193/",
+		"author": "manbob86",
+		"authorURL": "https://pixabay.com/users/manbob86-2516790/",
+		"downloaded": "2026-12-19"
+	},
+	"bathroom-3": {
+		"id": 3563272,
+		"source": "https://pixabay.com/photos/bathroom-blue-tile-design-white-3563272/",
+		"author": "5460160",
+		"authorURL": "https://pixabay.com/users/5460160-5460160/",
+		"downloaded": "2026-12-19"
+	},
+	"bathroom-4": {
+		"id": 4786777,
+		"source": "https://pixabay.com/photos/restroom-wash-basin-seats-water-4786777/",
+		"author": "EDDIE_LEE_KR",
+		"authorURL": "https://pixabay.com/users/EDDIE_LEE_KR-8272482/",
+		"downloaded": "2026-12-19"
+	},
+	"flooring-1": {
+		"id": 346776,
+		"source": "https://pixabay.com/photos/maple-flooring-wooden-wood-346776/",
+		"author": "jactod",
+		"authorURL": "https://pixabay.com/users/jactod-255683/",
+		"downloaded": "2026-12-19"
+	},
+	"flooring-2": {
+		"id": 2094645,
+		"source": "https://pixabay.com/photos/apartment-room-house-2094645/",
+		"author": "jarmoluk",
+		"authorURL": "https://pixabay.com/users/jarmoluk-143740/",
+		"downloaded": "2026-12-19"
+	},
+	"flooring-3": {
+		"id": 5339245,
+		"source": "https://pixabay.com/photos/architecture-real-estate-property-5339245/",
+		"author": "RandyJost",
+		"authorURL": "https://pixabay.com/users/RandyJost-4341842/",
+		"downloaded": "2026-12-19"
+	},
+	"tile-1": {
+		"id": 3307033,
+		"source": "https://pixabay.com/photos/bath-renovate-tiles-tiled-wall-3307033/",
+		"author": "stux",
+		"authorURL": "https://pixabay.com/users/stux-12364/",
+		"downloaded": "2026-12-19"
+	},
+	"tile-2": {
+		"id": 330737,
+		"source": "https://pixabay.com/photos/ginsburgconstruction-kitchen-3-330737/",
+		"author": "ginsburgconstruction",
+		"authorURL": "https://pixabay.com/users/ginsburgconstruction-232702/",
+		"downloaded": "2026-12-19"
+	},
+	"cabinets": {
+		"id": 1317996,
+		"source": "https://pixabay.com/photos/kitchen-house-cottage-1317996/",
+		"author": "kathrina5",
+		"authorURL": "https://pixabay.com/users/kathrina5-2363075/",
+		"downloaded": "2026-12-19"
+	},
+	"countertops": {
+		"id": 3534940,
+		"source": "https://pixabay.com/photos/marble-background-context-3534940/",
+		"author": "Annagiang",
+		"authorURL": "https://pixabay.com/users/Annagiang-6970466/",
+		"downloaded": "2026-12-19"
+	},
+	"crew-1": {
+		"id": 2247395,
+		"source": "https://pixabay.com/photos/painter-paint-house-indoor-2247395/",
+		"author": "MamaShaw",
+		"authorURL": "https://pixabay.com/users/MamaShaw-5136746/",
+		"downloaded": "2026-12-19"
+	},
+	"crew-2": {
+		"id": 7986789,
+		"source": "https://pixabay.com/photos/hands-saw-carpenter-wood-cutting-7986789/",
+		"author": "toppeyjob",
+		"authorURL": "https://pixabay.com/users/toppeyjob-16025918/",
+		"downloaded": "2026-12-19"
+	},
+	"crew-3": {
+		"id": 1629587,
+		"source": "https://pixabay.com/photos/hammer-nails-wood-board-tool-work-1629587/",
+		"author": "Grieslightnin",
+		"authorURL": "https://pixabay.com/users/Grieslightnin-3193937/",
+		"downloaded": "2026-12-19"
+	},
+	"crew-4": {
+		"id": 1080599,
+		"source": "https://pixabay.com/photos/building-tiler-ceramic-tiles-1080599/",
+		"author": "jarmoluk",
+		"authorURL": "https://pixabay.com/users/jarmoluk-143740/",
+		"downloaded": "2026-12-19"
+	},
+	"living-1": {
+		"id": 4013531,
+		"source": "https://pixabay.com/photos/living-room-sofa-furniture-room-4013531/",
+		"author": "5460160",
+		"authorURL": "https://pixabay.com/users/5460160-5460160/",
+		"downloaded": "2026-12-19"
+	},
+	"living-2": {
+		"id": 3108037,
+		"source": "https://pixabay.com/photos/dining-room-living-room-modern-3108037/",
+		"author": "jeanvdmeulen",
+		"authorURL": "https://pixabay.com/users/jeanvdmeulen-919322/",
+		"downloaded": "2026-12-19"
+	},
+	"living-3": {
+		"id": 185779,
+		"source": "https://pixabay.com/photos/apartment-window-glass-wall-hallway-185779/",
+		"author": "BM10777",
+		"authorURL": "https://pixabay.com/users/BM10777-54683/",
+		"downloaded": "2026-12-19"
+	},
+	"living-4": {
+		"id": 7132435,
+		"source": "https://pixabay.com/photos/bedroom-interior-design-7132435/",
+		"author": "23555986",
+		"authorURL": "https://pixabay.com/users/23555986-23555986/",
+		"downloaded": "2026-12-19"
+	},
+	"living-5": {
+		"id": 2181947,
+		"source": "https://pixabay.com/photos/chairs-floor-furniture-indoors-2181947/",
+		"author": "Pexels",
+		"authorURL": "https://pixabay.com/users/Pexels-2286921/",
+		"downloaded": "2026-12-19"
+	},
+	"living-6": {
+		"id": 5517744,
+		"source": "https://pixabay.com/photos/workplace-workspace-home-office-5517744/",
+		"author": "ricardorv30",
+		"authorURL": "https://pixabay.com/users/ricardorv30-2418232/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-kitchen-before": {
+		"id": 4474824,
+		"source": "https://pixabay.com/photos/east-places-kitchen-abandoned-4474824/",
+		"author": "652234",
+		"authorURL": "https://pixabay.com/users/652234-652234/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-kitchen-after": {
+		"id": 8323945,
+		"source": "https://pixabay.com/photos/kitchen-dining-area-sink-cabinet-8323945/",
+		"author": "23555986",
+		"authorURL": "https://pixabay.com/users/23555986-23555986/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-bath-before": {
+		"id": 426383,
+		"source": "https://pixabay.com/photos/bath-bathroom-hdr-monastery-426383/",
+		"author": "depaulus",
+		"authorURL": "https://pixabay.com/users/depaulus-59413/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-bath-after": {
+		"id": 4130000,
+		"source": "https://pixabay.com/photos/bathroom-remodel-modern-remodeling-4130000/",
+		"author": "stellalunacypress",
+		"authorURL": "https://pixabay.com/users/stellalunacypress-12204978/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-floor-before": {
+		"id": 540833,
+		"source": "https://pixabay.com/photos/room-empty-abandoned-window-540833/",
+		"author": "FrankyFromGermany",
+		"authorURL": "https://pixabay.com/users/FrankyFromGermany-64960/",
+		"downloaded": "2026-12-19"
+	},
+	"ba-floor-after": {
+		"id": 4799243,
+		"source": "https://pixabay.com/photos/interior-design-living-room-home-4799243/",
+		"author": "boixperales",
+		"authorURL": "https://pixabay.com/users/boixperales-15057294/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-tile-1": {
+		"id": 2617112,
+		"source": "https://pixabay.com/photos/tiles-shapes-texture-pattern-art-2617112/",
+		"author": "StockSnap",
+		"authorURL": "https://pixabay.com/users/StockSnap-894430/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-tile-2": {
+		"id": 1846980,
+		"source": "https://pixabay.com/photos/tiles-backdrop-bathroom-ceramic-1846980/",
+		"author": "Pexels",
+		"authorURL": "https://pixabay.com/users/Pexels-2286921/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-tile-3": {
+		"id": 3535011,
+		"source": "https://pixabay.com/photos/marble-background-context-3535011/",
+		"author": "Annagiang",
+		"authorURL": "https://pixabay.com/users/Annagiang-6970466/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-tile-4": {
+		"id": 3110237,
+		"source": "https://pixabay.com/photos/brick-paving-brickwork-street-3110237/",
+		"author": "MabelAmber",
+		"authorURL": "https://pixabay.com/users/MabelAmber-1377835/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-tile-5": {
+		"id": 248638,
+		"source": "https://pixabay.com/photos/tiles-tile-gray-square-pattern-248638/",
+		"author": "Brett_Hondow",
+		"authorURL": "https://pixabay.com/users/Brett_Hondow-49958/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-wood-1": {
+		"id": 1853417,
+		"source": "https://pixabay.com/photos/wooden-floor-backdrop-background-1853417/",
+		"author": "Pexels",
+		"authorURL": "https://pixabay.com/users/Pexels-2286921/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-wood-2": {
+		"id": 3097484,
+		"source": "https://pixabay.com/photos/template-tile-floor-wood-tile-wood-3097484/",
+		"author": "anaterate",
+		"authorURL": "https://pixabay.com/users/anaterate-2348028/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-wood-3": {
+		"id": 2045380,
+		"source": "https://pixabay.com/photos/wood-boards-texture-wooden-brown-2045380/",
+		"author": "Daria-Yakovleva",
+		"authorURL": "https://pixabay.com/users/Daria-Yakovleva-3938704/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-paint": {
+		"id": 10500206,
+		"source": "https://pixabay.com/photos/paint-roller-construction-tool-10500206/",
+		"author": "dokudokunomi",
+		"authorURL": "https://pixabay.com/users/dokudokunomi-57741740/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-faucet-1": {
+		"id": 791172,
+		"source": "https://pixabay.com/photos/tap-black-faucet-kitchen-sink-791172/",
+		"author": "olkbp",
+		"authorURL": "https://pixabay.com/users/olkbp-1013994/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-faucet-2": {
+		"id": 8688132,
+		"source": "https://pixabay.com/photos/bathroom-faucet-sink-tap-water-8688132/",
+		"author": "mowbraycourthotel",
+		"authorURL": "https://pixabay.com/users/mowbraycourthotel-40726739/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-hardware-1": {
+		"id": 3415717,
+		"source": "https://pixabay.com/photos/shake-handshandle-restoring-3415717/",
+		"author": "Jacky5202008",
+		"authorURL": "https://pixabay.com/users/Jacky5202008-4852199/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-hardware-2": {
+		"id": 3293601,
+		"source": "https://pixabay.com/photos/wooden-door-door-handle-door-knob-3293601/",
+		"author": "congerdesign",
+		"authorURL": "https://pixabay.com/users/congerdesign-509903/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-vanity": {
+		"id": 3245330,
+		"source": "https://pixabay.com/photos/bathroom-modern-design-lighting-3245330/",
+		"author": "qimono",
+		"authorURL": "https://pixabay.com/users/qimono-1962238/",
+		"downloaded": "2026-12-19"
+	},
+	"mat-stone": {
+		"id": 2362262,
+		"source": "https://pixabay.com/photos/marble-texture-white-pattern-art-2362262/",
+		"author": "North_Studio",
+		"authorURL": "https://pixabay.com/users/North_Studio-5516381/",
+		"downloaded": "2026-12-19"
+	},
+	"store-hero": {
+		"id": 1508277,
+		"source": "https://pixabay.com/photos/pattern-the-palette-web-1508277/",
+		"author": "martynaszulist",
+		"authorURL": "https://pixabay.com/users/martynaszulist-1055898/",
+		"downloaded": "2026-12-19"
+	},
+	"store-2": {
+		"id": 1508273,
+		"source": "https://pixabay.com/photos/the-interior-of-the-arrangement-1508273/",
+		"author": "martynaszulist",
+		"authorURL": "https://pixabay.com/users/martynaszulist-1055898/",
+		"downloaded": "2026-12-19"
+	},
+	"shower": {
+		"id": 5724716,
+		"source": "https://pixabay.com/photos/shower-head-shower-bathroom-water-5724716/",
+		"author": "ReinhardThrainer",
+		"authorURL": "https://pixabay.com/users/ReinhardThrainer-10943633/",
+		"downloaded": "2026-12-19"
+	},
+	"texture-concrete": {
+		"id": 1504364,
+		"source": "https://pixabay.com/photos/texture-rough-plaster-plaster-wall-1504364/",
+		"author": "PIRO4D",
+		"authorURL": "https://pixabay.com/users/PIRO4D-2707530/",
+		"downloaded": "2026-12-19"
+	}
+}
