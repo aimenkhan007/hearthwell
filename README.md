@@ -26,7 +26,7 @@
 ## Live demo
 
 - **Hearthwell Remodeling (WordPress, static copy):** https://hearthwell-remodeling.pages.dev
-- **Open the real WordPress demo (WordPress Playground):** https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json (runs WordPress in your browser with the custom theme and plugin and the seeded demo content, logged in as admin; nothing is saved when you close the tab)
+- **Open the real WordPress demo (WordPress Playground):** https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/v2.0.0/playground/blueprint-web.json (runs WordPress in your browser with the custom theme and plugin and the seeded demo content, logged in as admin; nothing is saved when you close the tab)
 - **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; the password is on the portfolio page)
 - **Case study:** https://aimen-khan.vercel.app/projects/hearthwell
 - **Code:** this repository
