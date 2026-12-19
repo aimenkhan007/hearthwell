@@ -4,13 +4,14 @@
       "type": "hero",
       "settings": {
         "eyebrow": "Hearthwell Supply",
-        "heading": "Materials for a calm, well-made home",
+        "heading": "Materials for a home you love. Samples free.",
         "text": "<p>Flooring, tile, cabinet hardware and bath fixtures. Order free samples first, then buy with confidence.</p>",
         "button_label": "Shop materials",
         "button2_label": "Order free samples",
-        "image": "shopify://shop_images/hearthwell-home-hero.jpg",
+        "image": "shopify://shop_images/hearthwell-photo-home-hero.jpg",
         "button_link": "shopify://collections/all",
-        "button2_link": "shopify://collections/free-samples"
+        "button2_link": "shopify://collections/free-samples",
+        "highlight": "Samples free."
       }
     },
     "rooms": {
@@ -78,7 +79,7 @@
         "heading": "Build a room kit in four choices",
         "text": "<p>Pick a powder room or kitchen refresh kit, choose one item per category and add the lot in one go. You see the running total as you build.</p>",
         "button_label": "Build a kit",
-        "image": "shopify://shop_images/hearthwell-home-kits.jpg",
+        "image": "shopify://shop_images/hearthwell-photo-home-kits.jpg",
         "button_link": "shopify://pages/room-kits"
       }
     },
@@ -93,7 +94,7 @@
           "settings": {
             "icon": "truck",
             "title": "Delivery",
-            "text": "Demo policy: samples ship in 2 to 4 working days."
+            "text": "Samples ship in 2 to 4 working days."
           }
         },
         "t2": {
@@ -101,7 +102,7 @@
           "settings": {
             "icon": "return",
             "title": "Returns",
-            "text": "Demo policy: unopened boxes can be returned within 30 days."
+            "text": "Unopened boxes can be returned within 30 days."
           }
         },
         "t3": {
@@ -118,10 +119,62 @@
         "t2",
         "t3"
       ]
+    },
+    "materials": {
+      "type": "marquee",
+      "settings": {
+        "words": "Flooring\nTile\nCabinet hardware\nFaucets\nVanities\nFree samples\nRoom kits",
+        "label": "Materials we sell",
+        "tone": "dark"
+      }
+    },
+    "numbers": {
+      "type": "stats",
+      "blocks": {
+        "n1": {
+          "type": "stat",
+          "settings": {
+            "number": 40,
+            "label": "products, picked for real rooms"
+          }
+        },
+        "n2": {
+          "type": "stat",
+          "settings": {
+            "number": 5,
+            "label": "free samples per order"
+          }
+        },
+        "n3": {
+          "type": "stat",
+          "settings": {
+            "number": 11,
+            "label": "collections, by room and material"
+          }
+        },
+        "n4": {
+          "type": "stat",
+          "settings": {
+            "number": 4,
+            "label": "choices to build a room kit"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "settings": {
+        "heading": "Hearthwell Supply in numbers"
+      }
     }
   },
   "order": [
     "hero",
+    "materials",
+    "numbers",
     "rooms",
     "samples",
     "best",

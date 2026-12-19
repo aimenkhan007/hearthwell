@@ -377,6 +377,7 @@
         return;
       }
       renderSections(data.sections);
+      addedFeedback(button);
       openDialog(drawer(), button);
       announce(isSample ? strings.sampleAdded : strings.added);
     } catch (error) {
@@ -389,6 +390,70 @@
       if (button) button.removeAttribute('aria-disabled');
     }
   });
+
+  /* ---------- Motion: add-to-cart feedback, count-up stats, marquee pause ---------- */
+
+  function addedFeedback(button) {
+    $$('[data-cart-count]').forEach((el) => {
+      el.classList.remove('is-bumped');
+      if (!reducedMotion()) {
+        void el.offsetWidth;
+        el.classList.add('is-bumped');
+      }
+    });
+    if (!button || button.classList.contains('is-added')) return;
+    const label = button.querySelector('[data-add-label]') || button;
+    const before = label.innerHTML;
+    button.classList.add('is-added');
+    label.textContent = strings.addedShort || 'Added';
+    window.setTimeout(() => {
+      button.classList.remove('is-added');
+      label.innerHTML = before;
+    }, 1800);
+  }
+
+  function initCounts() {
+    const els = $$('[data-count]');
+    if (!els.length || reducedMotion() || !('IntersectionObserver' in window)) return;
+    const run = (el) => {
+      const end = Number(el.dataset.count) || 0;
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / 1400);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          run(entry.target);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    els.forEach((el) => {
+      // Tabular figures and a fixed width: counting causes no layout shift.
+      el.style.display = 'inline-block';
+      el.style.minWidth = `${String(el.dataset.count).length}ch`;
+      io.observe(el);
+    });
+  }
+
+  function initMarquees() {
+    $$('[data-marquee]').forEach((root) => {
+      const toggle = $('[data-marquee-toggle]', root);
+      if (!toggle || toggle.dataset.ready) return;
+      toggle.dataset.ready = '1';
+      toggle.addEventListener('click', () => {
+        const paused = root.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+      });
+    });
+  }
 
   /* ---------- Variant picker, swatches and gallery ---------- */
 
@@ -853,6 +918,8 @@
   /* ---------- Init ---------- */
 
   function init() {
+    initCounts();
+    initMarquees();
     enhanceQuantities();
     initialSwatch();
     initFacets();

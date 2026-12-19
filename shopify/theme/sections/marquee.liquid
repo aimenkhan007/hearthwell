@@ -1,0 +1,47 @@
+{%- comment -%}
+  Materials marquee: words that scroll sideways for ever (CSS), with a pause button.
+  The second copy is hidden from screen readers. It stands still under reduced motion.
+{%- endcomment -%}
+{%- assign words = section.settings.words | newline_to_br | split: '<br />' -%}
+<div class="marquee marquee--{{ section.settings.tone }}" data-marquee>
+  <div class="marquee__viewport">
+    {%- for copy in (1..2) -%}
+      <ul class="marquee__track" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {%- for word in words -%}
+          {%- assign w = word | strip -%}
+          {%- if w != blank -%}
+            <li class="marquee__item">{{ w | escape }}<span class="marquee__dot" aria-hidden="true"></span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+  <button class="marquee__toggle" type="button" aria-pressed="false" data-marquee-toggle>
+    <span class="marquee__toggle-pause">{{ 'sections.marquee.pause' | t }}</span>
+    <span class="marquee__toggle-play">{{ 'sections.marquee.play' | t }}</span>
+    <span class="visually-hidden">{{ section.settings.label | escape }}</span>
+  </button>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    { "type": "textarea", "id": "words", "label": "Words (one per line)", "default": "Flooring\nTile\nHardware\nFaucets\nVanities\nFree samples" },
+    { "type": "text", "id": "label", "label": "Name for screen readers", "default": "Materials we sell" },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "brand", "label": "Brand colour" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "brand"
+    }
+  ],
+  "presets": [{ "name": "Marquee" }]
+}
+{% endschema %}
