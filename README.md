@@ -1,6 +1,6 @@
-# Hearthwell (demo)
+# Hearthwell
 
-**Demo company, fictional brand.** Hearthwell is a portfolio project: a remodeling company website on WordPress (Hearthwell Remodeling) and a materials shop on Shopify (Hearthwell Supply). The business, people, projects, prices and reviews are invented.
+**Hearthwell is a demo project with a fictional brand.** It is a portfolio project: a remodeling company website on WordPress (Hearthwell Remodeling) and a materials shop on Shopify (Hearthwell Supply). The business, people, projects, prices and reviews are invented.
 
 > Independent demo inspired by remodeling and flooring sites I built for clients. I rebuilt the idea from scratch with a custom theme.
 
@@ -21,6 +21,7 @@
 | S5 | Filters, cross-links, test checkout | Done |
 | Publishing | Static site on Cloudflare Pages, Playground demo link, store linked to it, screenshots | Done |
 | Final checks | Live tests, Lighthouse, mobile pass; case study on the portfolio | Done |
+| Redesign (v2) | Bold photo-led look on both sites: shared tokens with 3 presets, 50 Pixabay photos, GSAP motion | Done, see [docs/REPORT.md](docs/REPORT.md) |
 
 ## Live demo
 
@@ -64,9 +65,12 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 | `npm run lint` | JSON validity, JS syntax, PHP file guards, no external font or tracking calls, `php -l` when PHP is installed, palette contrast |
 | `npm run playground:zips` | Builds, then packs the theme, plugin and images for the browser demo link |
 | `npm run wp` | WordPress Playground with the theme, plugin and images mounted, seeded with demo content |
-| `npm run images` | Redraws the room illustrations into `assets/images/` |
+| `npm run photos:fetch` | Fetches the photo shot list from the Pixabay API (needs `PIXABAY_API_KEY` in `.env`, never committed); originals stay out of git |
+| `npm run photos:process` | Crops the photos to WebP (at most 200 KB) in `assets/images/`, writes sizes and alt text to `manifest.json`, and the credits table |
+| `npm run lint:php` / `npm run phpunit` | `php -l` and PHPUnit through Playground's PHP (no local PHP needed) |
+| `npm run budget` | Gzipped JS per page on the static copy, against the 150 KB home page budget |
 | `npm run shopify:check` | Theme Check on `shopify/theme` (fails on errors) |
-| `npm run shopify:images` | Draws the 185 Shopify product images into `shopify/seed/images/` |
+| `npm run shopify:images` | Makes the 198 Shopify product, collection and home images from the photo set into `shopify/seed/images/` |
 | `npm run shopify:seed -- --store <name>.myshopify.com` | Creates or updates the products, collections, metafields and menus on the dev store (`--dry-run` checks the data without a store) |
 | `npm run test:shopify` | Playwright tests on the dev store (needs `SHOPIFY_STOREFRONT_PASSWORD`; `SHOPIFY_THEME_ID` previews an unpublished theme) |
 | `npm run lighthouse:shopify` | Lighthouse on the store's home, collection, product and cart pages, mobile and desktop (reuses the session from `test:shopify`); results in [docs/lighthouse/shopify.md](docs/lighthouse/shopify.md) |
@@ -74,8 +78,12 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 
 ## Design notes
 
-- Palette and fonts live in `theme.json`. Fraunces and Inter are self-hosted (OFL); no external font requests.
-- The brief's clay `#C4693D` reaches only 3.86:1 with white text, so buttons and accent text use a darker clay `#A4512B` (5.54:1 with white). The original clay is kept for decoration. `npm run lint:contrast` checks all 16 text and background pairs.
+- **One tokens file for both sites:** [`assets/tokens/tokens.css`](assets/tokens/tokens.css) holds every colour, font, size and radius as CSS variables. The build copies it into the WordPress theme and `shopify/theme/assets/`.
+- **Three presets, one switch:** A (default) near-black `#0E0E0E`, signal yellow `#FFC400`, off-white `#FAF7F0`, hot orange `#FF5A1F`; B black, electric blue `#2D5BFF`, lime `#C6FF3D`; C navy `#0E2A59`, orange `#FF7A00`, cream. Change `preset` in `inc/brand.php` (WordPress) or Theme settings > Colours (Shopify); it sets `data-preset` on `<html>`.
+- **Contrast:** yellow is never used for text on a light background; text on yellow is black. Accent colours used as text have darker text-only versions. `npm run lint:contrast` checks 87 text and background pairs across all three presets.
+- **Fonts:** Bricolage Grotesque (headings, weight 800) and Inter (body), self-hosted, `font-display: swap`, preloaded. No external font requests.
+- **Photos:** 50 Pixabay photos (Pixabay Content License), credited in [assets/credits.md](assets/credits.md) and on the site's Photo credits page, linked in the footer.
+- **Motion:** GSAP, ScrollTrigger and Lenis load in a separate chunk only when motion is allowed. Page-load curtain, rising headline words, parallax, fade-ups, count-up stats, marquees, hover zoom with a colour wash, magnetic buttons, a pinned sideways gallery, a process line drawn on scroll, the before/after handle hint and a sticky mobile quote bar. With `prefers-reduced-motion` all of it is off.
 - The mobile menu is a native `<dialog>`: focus trap, Escape and an inert page behind it come from the browser.
 
 ## Content model (hearthwell-core)
@@ -92,8 +100,9 @@ ln -s "$PWD/wordpress/wp-content/plugins/hearthwell-core" "<LocalWP site>/app/pu
 
 - **Header:** menu with keyboard-friendly dropdowns (`<details>`, Escape closes), a mobile menu that works without JavaScript, a search dialog, and a cart link with a live item count.
 - **Cart drawer:** a native `<dialog>` redrawn through the Ajax Cart API and the Section Rendering API (`sections=cart-drawer`), with quantity steppers, remove, and a status message for screen readers. Without JavaScript the cart link and the product form fall back to the cart page.
-- **Settings:** colours (same palette as WordPress, checked by `npm run lint:contrast`), heading and body fonts (Fraunces and Inter bundled in `assets/`, or system fonts), body size, cart drawer or cart page, shipping note, and the link to the remodeling site.
-- **Demo label:** a fixed bar on every page, including the password page, that the theme editor cannot remove.
+- **Settings:** colour preset (A, B or C, from the shared tokens file), body size, cart drawer or cart page, shipping note, and the link to the remodeling site.
+- **Home:** full-bleed photo hero with rising words, a materials marquee (with a pause button), count-up stats, room cards, free samples, best sellers, room kits. Product cards zoom with a colour wash; adding to the cart confirms on the button and bumps the cart count.
+- **Notice:** one line in the footer, "Hearthwell is a demo project with a fictional brand.", with the test-checkout note and a Photo credits link.
 - **Test checkout:** the cart page explains Shopify's test payment gateway, formerly the Bogus Gateway (card number `1`). No real payments.
 
 Check it with `npm run shopify:check`. To preview it, run `npm run shopify:dev -- --store <your-dev-store>.myshopify.com` and sign in when the CLI asks.
@@ -218,7 +227,7 @@ With no endpoint set, the forms run in **demo mode**: they validate and show the
 ## SEO, structured data and speed (W5)
 
 - **Titles and descriptions**: every page has its own, written for search (the "Search and sharing" box on pages, projects and service areas; meta `hw_seo_title` and `hw_seo_description`). Every description says the company is fictional. `tests/seo.spec.mjs` checks length and uniqueness on every page in the sitemap.
-- **Sharing**: Open Graph and Twitter tags, with a 1200x630 card per page made by `npm run og` (Chrome renders each card with the brand fonts; each one carries the demo label).
+- **Sharing**: Open Graph and Twitter tags, with a 1200x630 card per page made by `npm run og` (Chrome renders each card from the page's photo with the brand fonts).
 - **Structured data**: one JSON-LD graph per page with the business (`HomeAndConstructionBusiness`, described as a fictional demo), the website, the page, breadcrumbs, a `Service` on each service page and per trade on city pages, and `FAQPage` from FAQ blocks. No ratings, reviews or prices.
 - **Breadcrumbs**: shown on every page below the home page, from the same trail as the structured data.
 - **Sitemap and robots**: WordPress core sitemap without user and taxonomy lists, plus the `/projects/` page; the thank-you page and taxonomy lists are `noindex`.
@@ -246,5 +255,5 @@ The Shopify theme setting **Hearthwell Remodeling site** (`remodeling_url`) poin
 
 ### Tests and Lighthouse
 
-- `npm test`: Playwright on the static copy. Checks titles, descriptions, canonical URLs, Open Graph, structured data, breadcrumbs, the demo label, robots, sitemap, 404, unique city intros, image loading, reduced motion, and axe (WCAG 2.2 AA) on the key pages, including the estimator result and the quote form's error state.
+- `npm test`: Playwright on the static copy. Checks titles, descriptions, canonical URLs, Open Graph, structured data, breadcrumbs, the single footer notice (and no per-image labels), robots, sitemap, 404, unique city intros, image loading, reduced motion, and axe (WCAG 2.2 AA) on the key pages, including the estimator result and the quote form's error state.
 - `npm run lighthouse`: mobile and desktop, results in [docs/lighthouse](docs/lighthouse/README.md).

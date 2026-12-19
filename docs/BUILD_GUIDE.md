@@ -27,7 +27,7 @@ The buyer is a homeowner between 40 and 65 spending real money on their house. T
 - **Name:** Hearthwell. Shop: Hearthwell Supply.
 - **Tone:** warm, calm, plain English, no jargon. Promise: "A clear price and a clear plan before we touch your home."
 - **Palette:** deep forest green `#1F3D36`, warm cream `#F7F1E6`, clay `#C4693D` for buttons and accents, charcoal `#22262A` for text, soft sand `#E8DCC8` for panels. Every text and button pair must reach 4.5:1 contrast.
-- **Type:** Fraunces (serif display) for headlines, Inter for body; body text 18px or larger on desktop.
+- **Type:** Bricolage Grotesque (heavy display) for headlines since the v2 redesign (Fraunces before), Inter for body; body text 18px or larger on desktop.
 - **Photography:** bright, natural light, real-looking rooms. Free licensed or generated images, recorded in `assets/credits.md`.
 
 ### Motion and 3D rules
