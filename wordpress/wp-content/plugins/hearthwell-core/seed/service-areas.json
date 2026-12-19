@@ -7,7 +7,8 @@
 		"excerpt": "Our home base, from the Old Mill District lofts to the 1970s split-levels of Kestrel Heights.",
 		"intro": "Larkfield is where our workshop is, so most of our crews live within fifteen minutes of your street. Many homes here are 1970s split-levels with closed-in kitchens and one small bathroom upstairs. We open walls where it is safe to, add light, and keep the original character where it still works.",
 		"neighbourhoods": "Old Mill District\nJuniper Row\nKestrel Heights\nRiverside Flats",
-		"content": "Parking near the Old Mill District is tight, so we book loading permits and skip bins ahead of time and tell neighbours the week before work starts. Kestrel Heights homes often have original subfloors that need levelling before new tile or wide planks go down; we check that on the first visit, not halfway through."
+		"content": "Parking near the Old Mill District is tight, so we book loading permits and skip bins ahead of time and tell neighbours the week before work starts. Kestrel Heights homes often have original subfloors that need levelling before new tile or wide planks go down; we check that on the first visit, not halfway through.",
+		"photo": "living-3"
 	},
 	{
 		"slug": "wren-hollow",
@@ -17,7 +18,8 @@
 		"excerpt": "Leafy streets of 1950s ranch homes, where we open up kitchens and update the original bathrooms.",
 		"intro": "Wren Hollow is mostly single-storey ranch homes from the 1950s and 60s, with long hallways, low ceilings and the original pink or green bathroom tile. Homeowners here usually want one thing: more light without losing the cosy feel. We plan around the slab foundations, which shape where plumbing can move.",
 		"neighbourhoods": "Hollow Creek\nBirchfield\nPennant Square",
-		"content": "Because most Wren Hollow homes sit on a concrete slab, moving a sink or toilet means cutting the slab. We price that clearly in the written quote so it is never a surprise. Older homes here can have asbestos in vinyl floor tiles; we test before we lift anything."
+		"content": "Because most Wren Hollow homes sit on a concrete slab, moving a sink or toilet means cutting the slab. We price that clearly in the written quote so it is never a surprise. Older homes here can have asbestos in vinyl floor tiles; we test before we lift anything.",
+		"photo": "living-1"
 	},
 	{
 		"slug": "calder-springs",
@@ -27,7 +29,8 @@
 		"excerpt": "1990s and 2000s family homes with builder-grade finishes ready for a lasting upgrade.",
 		"intro": "Calder Springs grew fast in the 1990s and early 2000s, and many kitchens still have the builder-grade oak cabinets and laminate counters they shipped with. The good news is that the layouts are usually sound. Most of our work here keeps the footprint and replaces the finishes, which keeps budgets and timelines tight.",
 		"neighbourhoods": "Springgate\nCalder Commons\nFox Run\nMeadowlark",
-		"content": "Homeowner associations in Springgate and Calder Commons ask for notice before skips and trailers arrive. We send the paperwork for you. Upstairs laundry rooms are common here, so we often add water sensors and a drip tray when we redo a nearby bathroom."
+		"content": "Homeowner associations in Springgate and Calder Commons ask for notice before skips and trailers arrive. We send the paperwork for you. Upstairs laundry rooms are common here, so we often add water sensors and a drip tray when we redo a nearby bathroom.",
+		"photo": "living-2"
 	},
 	{
 		"slug": "merrow-park",
@@ -37,6 +40,7 @@
 		"excerpt": "Historic 1920s bungalows where details matter: trim, plaster walls and original oak floors.",
 		"intro": "Merrow Park is the oldest part of the metro, full of 1920s bungalows with plaster walls, deep trim and original oak floors. We match old profiles instead of ripping them out, refinish floors where they can be saved, and work to the conservation guidelines on Lantern Hill.",
 		"neighbourhoods": "Merrow Village\nTanner's Green\nLantern Hill",
-		"content": "Old wiring and galvanised pipes are common behind Merrow Park walls. If we find them, we stop, show you photos and give a fixed price before going further. Many original oak floors here can be sanded and refinished for far less than new flooring."
+		"content": "Old wiring and galvanised pipes are common behind Merrow Park walls. If we find them, we stop, show you photos and give a fixed price before going further. Many original oak floors here can be sanded and refinished for far less than new flooring.",
+		"photo": "living-5"
 	}
 ]

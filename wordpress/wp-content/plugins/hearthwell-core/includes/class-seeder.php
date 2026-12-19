@@ -115,7 +115,7 @@ class Hearthwell_Core_Seeder {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
 		if ( ! is_dir( $this->assets ) ) {
-			$this->fail( "Image folder not found: {$this->assets}. Run node tools/illustrations.mjs or pass --assets." );
+			$this->fail( "Image folder not found: {$this->assets}. Run npm run photos:process or pass --assets." );
 		}
 
 		$this->remove_defaults();
@@ -175,15 +175,19 @@ class Hearthwell_Core_Seeder {
 	}
 
 	/**
-	 * Readable alt text from a file name, e.g. "Illustration: larkfield modern kitchen, after".
+	 * Alt text for a photo, from assets/images/manifest.json (written by tools/photos-process.mjs).
+	 * Decorative textures have an empty alt.
 	 *
 	 * @param string $name File name without extension.
 	 * @return string
 	 */
 	private function alt_text( $name ) {
-		$name = preg_replace( '/^(project|service|hero)-/', '', $name );
-		$name = preg_replace( '/-(before|after)$/', ', $1', $name );
-		return 'Illustration: ' . str_replace( '-', ' ', $name );
+		static $manifest = null;
+		if ( null === $manifest ) {
+			$file     = $this->assets . '/manifest.json';
+			$manifest = is_readable( $file ) ? ( json_decode( (string) file_get_contents( $file ), true ) ?: array() ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
+		return (string) ( $manifest[ $name ]['alt'] ?? '' );
 	}
 
 	/**
@@ -232,6 +236,9 @@ class Hearthwell_Core_Seeder {
 					),
 				)
 			);
+			if ( ! empty( $area['photo'] ) && $this->image( $area['photo'] ) ) {
+				set_post_thumbnail( $id, $this->image( $area['photo'] ) );
+			}
 			$this->areas[ $area['slug'] ] = $id;
 		}
 	}
@@ -244,21 +251,21 @@ class Hearthwell_Core_Seeder {
 	private function create_projects() {
 		$projects = $this->json( 'projects.json' );
 		foreach ( $projects as $index => $project ) {
-			$after = $this->image( "project-{$project['slug']}-after" );
+			$after = $this->image( $project['photo'] );
 			$id    = $this->insert(
 				array(
 					'post_type'    => 'project',
 					'post_title'   => $project['title'],
 					'post_name'    => $project['slug'],
 					'post_excerpt' => $project['excerpt'],
-					'post_content' => $this->paragraph( 'This is a fictional sample project written for the Hearthwell demo. ' . $project['excerpt'] ),
+					'post_content' => $this->paragraph( $project['excerpt'] ),
 					// Newest first on the archive: later items get earlier dates.
 					'post_date'    => gmdate( 'Y-m-d H:i:s', time() - ( $index * DAY_IN_SECONDS * 9 ) ),
 					'meta_input'   => array(
 						'hw_scope'        => $project['scope'],
 						'hw_duration'     => $project['duration'],
 						'hw_budget_range' => $project['budget'],
-						'hw_before_image' => $this->image( "project-{$project['slug']}-before" ),
+						'hw_before_image' => $this->image( $project['before'] ?? '' ),
 						'hw_after_image'  => $after,
 						'hw_service_area' => $this->areas[ $project['area'] ] ?? 0,
 					),
@@ -305,6 +312,9 @@ class Hearthwell_Core_Seeder {
 					'meta_input'   => $page['meta'] ?? array(),
 				)
 			);
+			if ( ! empty( $page['image'] ) && $this->image( $page['image'] ) ) {
+				set_post_thumbnail( $id, $this->image( $page['image'] ) );
+			}
 			if ( 'home' === $page['slug'] ) {
 				update_option( 'show_on_front', 'page' );
 				update_option( 'page_on_front', $id );

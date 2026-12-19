@@ -1,7 +1,7 @@
 <?php
 /**
- * Demo pages as lists of [block name, attributes]. "img:<file>" values become attachment IDs.
- * All copy is written for the fictional Hearthwell brand. Prices are sample ranges.
+ * Seed pages as lists of [block name, attributes]. "img:<file>" values become attachment IDs.
+ * All copy is written for the fictional Hearthwell brand; the one disclosure is in the footer.
  *
  * @package HearthwellCore
  */
@@ -15,11 +15,25 @@ $hw_process = array(
 		'heading' => 'Five steps, no surprises',
 		'intro'   => 'You always know what happens next, who is doing it and what it costs.',
 		'steps'   => array(
-			array( 'title' => 'Get a sample estimate', 'text' => 'Answer four questions online and see a price range in two minutes.' ),
+			array( 'title' => 'See your price range', 'text' => 'Answer four questions online and see a price range in two minutes.' ),
 			array( 'title' => 'Home visit and measure', 'text' => 'Your project lead measures, checks what is behind the walls and talks through options.' ),
 			array( 'title' => 'Fixed written quote', 'text' => 'One price, every line explained, with a start date and a finish date.' ),
 			array( 'title' => 'Build with weekly updates', 'text' => 'Photos and a short note every Friday. Dust walls up, site tidy every evening.' ),
-			array( 'title' => 'Final walkthrough', 'text' => 'We fix anything on your list before the last payment. Two-year workmanship warranty.' ),
+			array( 'title' => 'Final walkthrough', 'text' => 'We fix anything on your list before the last payment.' ),
+		),
+	),
+);
+
+$hw_promise = array(
+	'hearthwell/promise',
+	array(
+		'eyebrow' => 'Our pricing promise',
+		'heading' => 'The price we quote is the price you pay',
+		'slides'  => array(
+			array( 'title' => 'One fixed price', 'text' => 'Your written quote is what you pay, unless you change the plan.' ),
+			array( 'title' => 'Every line explained', 'text' => 'Labour, materials, permits and disposal, each with its own cost.' ),
+			array( 'title' => 'No surprise invoices', 'text' => 'Find a problem behind a wall? We stop, show you photos and price the fix before we carry on.' ),
+			array( 'title' => 'Pay as work is done', 'text' => 'A small deposit, then stage payments tied to finished work you can see.' ),
 		),
 	),
 );
@@ -29,7 +43,12 @@ $hw_cta = array( 'hearthwell/cta-band', array() );
 /**
  * Service page builder: hero, what is included, materials, recent projects, FAQ, CTA.
  */
-$hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $faq ) use ( $hw_cta ) {
+$hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $faq ) use ( $hw_cta, $hw_process ) {
+	$photos = array(
+		'kitchen'  => array( 'hero' => 'kitchen-1', 'ba' => 'kitchen', 'ba_heading' => 'A dated kitchen, made bright' ),
+		'bathroom' => array( 'hero' => 'bathroom-2', 'ba' => 'bath', 'ba_heading' => 'A tired bathroom, fully refreshed' ),
+		'flooring' => array( 'hero' => 'flooring-2', 'ba' => 'floor', 'ba_heading' => 'A worn floor, brought back' ),
+	)[ $room ];
 	return array(
 		'slug'    => $slug,
 		'title'   => $title,
@@ -41,10 +60,13 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 					'eyebrow'     => $hero['eyebrow'],
 					'heading'     => $hero['heading'],
 					'text'        => $hero['text'],
-					'imageId'     => 'img:service-' . $room,
-					'buttonLabel' => 'Get a free estimate',
-					'buttonUrl'   => '/estimate/',
-					'note'        => $hero['note'],
+					'imageId'        => 'img:' . $photos['hero'],
+					'buttonLabel'    => 'Get a free quote',
+					'buttonUrl'      => '/contact/#quote',
+					'showPhone'      => false,
+					'secondaryLabel' => 'See your price in 2 minutes',
+					'secondaryUrl'   => '/estimate/',
+					'size'           => 'compact',
 				),
 			),
 			...( 'kitchen' === $room ? array( array( 'hearthwell/finish-picker', array( 'heading' => 'Try cabinet colours, counters and floors', 'buttonUrl' => '/contact/#quote' ) ) ) : array() ),
@@ -73,6 +95,19 @@ $hw_service = function ( $slug, $title, $room, $hero, $included, $materials, $fa
 				),
 			),
 			array(
+				'hearthwell/before-after',
+				array(
+					'eyebrow'     => 'Before and after',
+					'heading'     => $photos['ba_heading'],
+					'intro'       => 'Drag the handle, or use the arrow keys, to compare.',
+					'beforeId'    => 'img:ba-' . $photos['ba'] . '-before',
+					'afterId'     => 'img:ba-' . $photos['ba'] . '-after',
+					'beforeLabel' => 'Before',
+					'afterLabel'  => 'After',
+				),
+			),
+			$hw_process,
+			array(
 				'hearthwell/projects-grid',
 				array(
 					'eyebrow'  => 'Recent work',
@@ -96,37 +131,65 @@ $hw_pages = array(
 			array(
 				'hearthwell/hero',
 				array(
-					'eyebrow'     => 'Kitchens, bathrooms and flooring in Greater Larkfield',
-					'heading'     => 'A clear price and a clear plan before we touch your home.',
-					'text'        => 'Tell us about your room and see a sample price range in two minutes. One project lead from the first visit to the final walkthrough.',
-					'imageId'     => 'img:hero-kitchen',
-					'buttonLabel' => 'Get a free estimate',
-					'buttonUrl'   => '/estimate/',
-					'note'        => 'Free, no obligation. Takes about two minutes.',
+					'eyebrow'        => 'Kitchens, bathrooms and floors in Greater Larkfield',
+					'heading'        => 'Big remodels. A clear price before we start.',
+					'highlight'      => 'clear price',
+					'text'           => 'Tell us about your room and see a price range in two minutes. One project lead runs your job from the first visit to the final walkthrough.',
+					'imageId'        => 'img:hero',
+					'buttonLabel'    => 'Get a free quote',
+					'buttonUrl'      => '/contact/#quote',
+					'showPhone'      => false,
+					'secondaryLabel' => 'See your price in 2 minutes',
+					'secondaryUrl'   => '/estimate/',
+					'note'           => 'Free, no obligation. A project lead replies within one working day.',
 				),
 			),
 			array(
-				'hearthwell/trust-bar',
+				'hearthwell/marquee',
 				array(
-					'items' => array(
-						array( 'value' => '16', 'label' => 'Years in business' ),
-						array( 'value' => '640+', 'label' => 'Projects finished' ),
-						array( 'value' => '4.9 / 5', 'label' => 'Average rating' ),
-						array( 'value' => '2 years', 'label' => 'Workmanship warranty' ),
-					),
-					'note'  => 'Sample figures for a fictional company.',
+					'label' => 'Photos of finished rooms',
+					'tone'  => 'dark',
+					'items' => array_map( fn( $n ) => array( 'imageId' => 'img:' . $n ), array( 'kitchen-1', 'bathroom-1', 'flooring-2', 'tile-2', 'living-3', 'kitchen-4', 'bathroom-3', 'cabinets', 'living-1', 'countertops' ) ),
 				),
 			),
+			array( 'hearthwell/trust-bar', array() ),
 			array(
 				'hearthwell/services',
 				array(
 					'eyebrow' => 'What we do',
 					'heading' => 'Three rooms, done properly',
-					'intro'   => 'We focus on the rooms that change how a home feels every day, and we do every part of the job ourselves.',
+					'intro'   => 'We focus on the rooms that change how a home feels every day, and our own crews do every part of the job.',
 					'items'   => array(
-						array( 'title' => 'Kitchen remodeling', 'text' => 'Cabinets, counters, lighting and layout changes, planned around how you cook.', 'price' => 'Most kitchens $28,000 to $95,000 (sample range)', 'url' => '/kitchen-remodeling/', 'imageId' => 'img:service-kitchen' ),
-						array( 'title' => 'Bathroom remodeling', 'text' => 'Showers, tubs, vanities and tile, waterproofed properly behind the walls.', 'price' => 'Most bathrooms $14,000 to $38,000 (sample range)', 'url' => '/bathroom-remodeling/', 'imageId' => 'img:service-bathroom' ),
-						array( 'title' => 'Flooring', 'text' => 'Hardwood, engineered oak, tile and waterproof vinyl, with the subfloor checked first.', 'price' => 'From $7 to $18 per sq ft installed (sample range)', 'url' => '/flooring/', 'imageId' => 'img:service-flooring' ),
+						array( 'title' => 'Kitchen remodeling', 'text' => 'Cabinets, counters, lighting and layout changes, planned around how you cook.', 'price' => 'Most kitchens $28,000 to $95,000', 'url' => '/kitchen-remodeling/', 'imageId' => 'img:kitchen-1' ),
+						array( 'title' => 'Bathroom remodeling', 'text' => 'Showers, tubs, vanities and tile, waterproofed properly behind the walls.', 'price' => 'Most bathrooms $14,000 to $38,000', 'url' => '/bathroom-remodeling/', 'imageId' => 'img:bathroom-1' ),
+						array( 'title' => 'Flooring', 'text' => 'Hardwood, engineered oak, tile and waterproof vinyl, with the subfloor checked first.', 'price' => '$7 to $18 per sq ft installed', 'url' => '/flooring/', 'imageId' => 'img:flooring-1' ),
+					),
+				),
+			),
+			array(
+				'hearthwell/split',
+				array(
+					'eyebrow' => 'Who we work with',
+					'heading' => 'One crew, two kinds of client',
+					'panels'  => array(
+						array(
+							'eyebrow'     => 'Homeowners',
+							'title'       => 'Your home, your budget, one plan',
+							'text'        => 'A fixed written quote, a start date and a finish date, and one person to call.',
+							'list'        => "Price range online in two minutes\nFree home visit and measure\nWeekly photo updates while we build",
+							'buttonLabel' => 'Get a free quote',
+							'buttonUrl'   => '/contact/#quote',
+							'imageId'     => 'img:living-3',
+						),
+						array(
+							'eyebrow'     => 'Builders and businesses',
+							'title'       => 'A finishing crew you can schedule',
+							'text'        => 'Kitchens, bathrooms and floors for builders, landlords and small commercial spaces.',
+							'list'        => "Repeatable specs across units\nOne contact for every site\nClear stage invoices",
+							'buttonLabel' => 'Talk to us about a project',
+							'buttonUrl'   => '/contact/#quote',
+							'imageId'     => 'img:crew-1',
+						),
 					),
 				),
 			),
@@ -134,46 +197,62 @@ $hw_pages = array(
 				'hearthwell/before-after',
 				array(
 					'eyebrow'     => 'Before and after',
-					'heading'     => 'Same room, seven weeks later',
+					'heading'     => 'Same kitchen, six weeks later',
 					'intro'       => 'Drag the handle, or use the arrow keys, to compare.',
-					'beforeId'    => 'img:project-larkfield-modern-kitchen-before',
-					'afterId'     => 'img:project-larkfield-modern-kitchen-after',
+					'beforeId'    => 'img:ba-kitchen-before',
+					'afterId'     => 'img:ba-kitchen-after',
 					'beforeLabel' => 'Before',
 					'afterLabel'  => 'After',
-					'caption'     => 'Forest-green kitchen in Larkfield. Budget $48,000 to $56,000.',
-					'linkUrl'     => '/projects/larkfield-modern-kitchen/',
+					'caption'     => 'Bright kitchen for a 1920s bungalow in Merrow Park.',
+					'linkUrl'     => '/projects/merrow-park-bungalow-kitchen/',
 					'linkLabel'   => 'See the project',
+				),
+			),
+			array(
+				'hearthwell/gallery',
+				array(
+					'eyebrow' => 'Our work',
+					'heading' => 'Recent projects',
+					'intro'   => 'Kitchens, bathrooms and floors across Greater Larkfield.',
+					'count'   => 8,
 				),
 			),
 			array(
 				'hearthwell/feature',
 				array(
-					'eyebrow'     => 'Finish picker',
-					'heading'     => 'Try cabinet colours and counters before you choose',
-					'text'        => 'Switch between cabinet colours, countertops and floors on a real kitchen layout, then send us the look you like. Your project lead brings matching samples to the home visit.',
-					'imageId'     => 'img:service-kitchen',
-					'buttonLabel' => 'Open the finish picker',
-					'buttonUrl'   => '/kitchen-remodeling/#finish-picker',
+					'eyebrow'     => 'Why Hearthwell',
+					'heading'     => 'Built to be easy to say yes to',
+					'text'        => 'Remodeling goes wrong when prices move and nobody picks up the phone. We built the whole process to stop that happening.',
+					'list'        => "One fixed written quote, every line explained\nOne project lead from first visit to handover\nDust walls up and a tidy site every evening\nNothing extra done without your written OK\nStage payments tied to finished work",
+					'imageId'     => 'img:crew-4',
+					'buttonLabel' => 'Get a free quote',
+					'buttonUrl'   => '/contact/#quote',
+					'reverse'     => true,
 					'tone'        => 'white',
 				),
 			),
 			$hw_process,
-			array( 'hearthwell/projects-grid', array( 'eyebrow' => 'Our work', 'heading' => 'Recent projects', 'count' => 6 ) ),
+			$hw_promise,
 			array(
-				'hearthwell/reviews',
+				'hearthwell/marquee',
 				array(
-					'eyebrow' => 'Reviews',
-					'heading' => 'What homeowners say',
-					'items'   => array(
-						array( 'quote' => 'The quote was the final price. Not one surprise invoice, and the kitchen was finished two days early.', 'name' => 'Dana R.', 'place' => 'Larkfield', 'project' => 'Kitchen' ),
-						array( 'quote' => 'They found old wiring behind the wall, stopped, showed us photos and priced it before carrying on. That is why we trusted them.', 'name' => 'Priya and Tom K.', 'place' => 'Merrow Park', 'project' => 'Kitchen' ),
-						array( 'quote' => 'Our bathroom was done in under four weeks and the site was clean every single evening.', 'name' => 'Marcus L.', 'place' => 'Wren Hollow', 'project' => 'Bathroom' ),
-					),
-					'note'    => 'Sample reviews written for this demo. They are not from real customers.',
+					'label' => 'What we work on',
+					'tone'  => 'brand',
+					'words' => "Kitchens\nBathrooms\nFlooring\nTile\nCabinets\nCountertops\nLighting",
+				),
+			),
+			array(
+				'hearthwell/cta-band',
+				array(
+					'heading'     => 'Ready when you are. Get your free quote.',
+					'text'        => 'Five short steps, or see a price range in two minutes first.',
+					'buttonLabel' => 'Get a free quote',
+					'buttonUrl'   => '/contact/#quote',
+					'showPhone'   => true,
 				),
 			),
 			array( 'hearthwell/service-areas', array( 'eyebrow' => 'Where we work', 'heading' => 'Serving Greater Larkfield', 'intro' => 'Our crews work across four towns, all within 30 minutes of the workshop.' ) ),
-			$hw_cta,
+			array( 'hearthwell/quote-form', array( 'eyebrow' => 'Contact', 'heading' => 'Request your free quote', 'intro' => 'Five short steps. A project lead replies within one working day with a time for a home visit.' ) ),
 		),
 	),
 
@@ -185,7 +264,6 @@ $hw_pages = array(
 			'eyebrow' => 'Kitchen remodeling',
 			'heading' => 'A kitchen planned around how you actually cook',
 			'text'    => 'Most Hearthwell kitchens cost between $28,000 and $95,000 and take five to nine weeks. You get a fixed price before work starts.',
-			'note'    => 'Sample price range for a fictional company.',
 		),
 		array(
 			'heading' => 'One price covers the whole job',
@@ -194,9 +272,9 @@ $hw_pages = array(
 		),
 		array(
 			'heading' => 'Finishes that last',
-			'text'    => 'We use a short list of materials we trust and can stand behind for the two-year warranty.',
+			'text'    => 'We use a short list of materials we trust and can stand behind.',
 			'list'    => array( 'Solid-wood or plywood cabinet boxes, never particleboard', 'Quartz, granite and butcher-block counters', 'Ceramic, porcelain and zellige backsplash tile', 'Engineered oak and waterproof vinyl floors' ),
-			'image'   => 'project-merrow-park-classic-kitchen-after',
+			'image'   => 'countertops',
 		),
 		array(
 			array( 'question' => 'How long does a kitchen remodel take?', 'answer' => 'Five to nine weeks of work for most kitchens, after a two to four week planning stage. Your quote gives a start and finish date.' ),
@@ -214,7 +292,6 @@ $hw_pages = array(
 			'eyebrow' => 'Bathroom remodeling',
 			'heading' => 'A bathroom that stays dry, bright and easy to clean',
 			'text'    => 'Most Hearthwell bathrooms cost between $14,000 and $38,000 and take three to five weeks, with waterproofing done properly behind every tile.',
-			'note'    => 'Sample price range for a fictional company.',
 		),
 		array(
 			'heading' => 'Everything from the studs out',
@@ -225,7 +302,7 @@ $hw_pages = array(
 			'heading' => 'Materials for wet rooms',
 			'text'    => 'Every material we use in bathrooms is rated for constant moisture.',
 			'list'    => array( 'Porcelain and natural stone tile', 'Solid-surface and quartz vanity tops', 'Freestanding, alcove and walk-in shower options', 'Heated floor mats on request' ),
-			'image'   => 'project-wren-hollow-spa-bathroom-after',
+			'image'   => 'tile-1',
 		),
 		array(
 			array( 'question' => 'How long will we be without a bathroom?', 'answer' => 'Usually three to five weeks. If it is your only bathroom, we can plan the work so the toilet is back in use each evening.' ),
@@ -242,7 +319,6 @@ $hw_pages = array(
 			'eyebrow' => 'Flooring',
 			'heading' => 'Floors laid flat, quiet and built to last',
 			'text'    => 'Most Hearthwell flooring projects cost $7 to $18 per square foot installed and take three to seven days, with the subfloor checked and levelled first.',
-			'note'    => 'Sample price range for a fictional company.',
 		),
 		array(
 			'heading' => 'We fix what is underneath first',
@@ -253,7 +329,7 @@ $hw_pages = array(
 			'heading' => 'Choose by room, not by trend',
 			'text'    => 'Order free samples from Hearthwell Supply and see them in your own light before you decide.',
 			'list'    => array( 'Engineered oak and solid hardwood', 'Waterproof luxury vinyl plank for kitchens and basements', 'Porcelain tile for bathrooms and entries', 'Refinishing for original hardwood that can be saved' ),
-			'image'   => 'project-calder-springs-walnut-floors-after',
+			'image'   => 'flooring-3',
 		),
 		array(
 			array( 'question' => 'Can new floors go over the old ones?', 'answer' => 'Sometimes. We check height at doors and stairs and the condition of the old floor, then tell you honestly whether it should come up.' ),
@@ -273,11 +349,12 @@ $hw_pages = array(
 				array(
 					'eyebrow'     => 'About Hearthwell',
 					'heading'     => 'A small team that answers its phone',
-					'text'        => 'Hearthwell is a fictional remodeling company created for a portfolio demo. Here is how we would run it.',
-					'imageId'     => 'img:service-flooring',
-					'buttonLabel' => 'Get a free estimate',
-					'buttonUrl'   => '/estimate/',
-					'showPhone'   => false,
+					'text'        => 'Builders and project leads who plan carefully, keep the site tidy and call you back the same day.',
+					'imageId'     => 'img:crew-1',
+					'buttonLabel' => 'Get a free quote',
+					'buttonUrl'   => '/contact/#quote',
+					'showPhone'   => true,
+					'size'        => 'compact',
 				),
 			),
 			array(
@@ -299,9 +376,9 @@ $hw_pages = array(
 				array(
 					'eyebrow' => 'The team',
 					'heading' => 'Who you will meet',
-					'text'    => 'Our team is fictional, written for this demo.',
+					'text'    => 'Four people cover every job, so you always know who is coming.',
 					'list'    => "Maya Ortiz, founder and project lead\nSam Whitlock, lead carpenter\nJordan Reyes, tile and bathroom specialist\nAlex Moreau, design and estimating",
-					'imageId' => 'img:project-larkfield-scandi-kitchen-after',
+					'imageId' => 'img:crew-3',
 				),
 			),
 			$hw_cta,
@@ -320,11 +397,12 @@ $hw_pages = array(
 					'eyebrow'     => 'Financing',
 					'heading'     => 'Ways to pay for a remodel, in plain English',
 					'text'        => 'Most homeowners pay for a remodel with savings, a home equity loan or line of credit, or a personal loan. Here is how each works.',
-					'imageId'     => 'img:project-wren-hollow-farmhouse-kitchen-after',
-					'buttonLabel' => 'See your sample price first',
+					'imageId'     => 'img:living-2',
+					'buttonLabel' => 'See your price first',
 					'buttonUrl'   => '/estimate/',
 					'showPhone'   => false,
-					'note'        => 'General information for a demo site, not financial advice. We do not name or recommend any lender.',
+					'size'        => 'compact',
+					'note'        => 'General information, not financial advice. We do not name or recommend any lender.',
 				),
 			),
 			array(
@@ -360,18 +438,31 @@ $hw_pages = array(
 		'excerpt' => 'Call, email or request a free written quote.',
 		'blocks'  => array(
 			array(
-				'hearthwell/feature',
+				'hearthwell/hero',
 				array(
-					'eyebrow'     => 'Contact',
-					'heading'     => 'Talk to a project lead',
-					'text'        => 'This is a demo company, so no one will answer the phone or the email. The quote form below works, and shows you a copy of your answers at the end.',
-					'list'        => "Phone: (555) 555-0142\nEmail: hello@hearthwell.example\nWorkshop: 218 Juniper Row, Larkfield\nHours: Mon to Fri 8am to 6pm, Sat 9am to 1pm",
-					'buttonLabel' => 'Go to the quote form',
+					'eyebrow'     => 'Contact and free quote',
+					'heading'     => 'Get a free quote',
+					'highlight'   => 'free quote',
+					'text'        => 'Five short steps, about three minutes. A project lead replies within one working day with a time for a home visit.',
+					'imageId'     => 'img:living-3',
+					'buttonLabel' => 'Start the quote form',
 					'buttonUrl'   => '#quote',
-					'imageId'     => 'img:project-calder-springs-galley-kitchen-after',
+					'showPhone'   => true,
+					'size'        => 'compact',
 				),
 			),
 			array( 'hearthwell/quote-form', array() ),
+			array(
+				'hearthwell/feature',
+				array(
+					'eyebrow' => 'Other ways to reach us',
+					'heading' => 'Talk to a project lead',
+					'text'    => 'Prefer to talk it through? Call, email or drop by the workshop.',
+					'list'    => "Phone: (555) 555-0142\nEmail: hello@hearthwell.example\nWorkshop: 218 Juniper Row, Larkfield\nHours: Mon to Fri 8am to 6pm, Sat 9am to 1pm",
+					'imageId' => 'img:crew-3',
+					'tone'    => 'white',
+				),
+			),
 		),
 	),
 
@@ -388,14 +479,23 @@ $hw_pages = array(
 
 	array(
 		'slug'    => 'estimate',
+		'image'   => 'living-6',
 		'title'   => 'Cost estimator',
 		'order'   => 8,
-		'excerpt' => 'Four questions, one sample price range, and the table it comes from.',
+		'excerpt' => 'Four questions, one price range, and the table it comes from.',
 		'blocks'  => array(
 			// The page header already introduces the tool, so the block's own head stays empty.
 			array( 'hearthwell/estimator', array( 'eyebrow' => '', 'heading' => '', 'intro' => '' ) ),
 		),
 	),
+);
+
+$hw_pages[] = array(
+	'slug'    => 'photo-credits',
+	'title'   => 'Photo credits',
+	'order'   => 10,
+	'excerpt' => 'Who took the photos on this site, and where they come from.',
+	'blocks'  => array( array( 'hearthwell/credits', array() ) ),
 );
 
 // Search titles and descriptions (the "Search and sharing" box), kept apart from the
@@ -408,6 +508,7 @@ $hw_seo = array(
 	'flooring'            => array( 'Flooring Installation in Greater Larkfield | Hearthwell', 'Hardwood, engineered oak, vinyl plank and tile flooring installed across Greater Larkfield, with a sample price per square foot. Fictional demo company.' ),
 	'about'               => array( 'About Our Team | Hearthwell Remodeling', 'Meet the fictional team behind Hearthwell Remodeling: one project lead runs your job from the first visit to the final walkthrough. A portfolio demo.' ),
 	'financing'           => array( 'Financing a Remodel, Explained | Hearthwell', 'A plain-language guide to paying for a remodel: home equity lines, home equity loans and personal loans. No lender names and no sales talk. Demo site.' ),
+	'photo-credits'       => array( 'Photo Credits | Hearthwell Remodeling', 'The photographers and sources behind every photo on the Hearthwell Remodeling site. Hearthwell is a fictional demo company.' ),
 	'contact'             => array( 'Contact and Free Quote | Hearthwell Remodeling', 'Call, email or request a free written quote for a kitchen, bathroom or flooring project in five short steps. Hearthwell is a fictional demo company.' ),
 	'estimate'            => array( 'Remodeling Cost Estimator | Hearthwell Remodeling', 'See a sample price range for a kitchen, bathroom or flooring remodel in four quick questions, with the full pricing table shown. Demo, not a real quote.' ),
 );
