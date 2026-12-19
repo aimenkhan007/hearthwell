@@ -108,7 +108,7 @@ const md = `# Lighthouse results: Hearthwell Supply (Shopify)
 
 Measured on ${date} with Lighthouse ${version} against the password-protected development store${themeId ? ', previewing the unpublished Hearthwell theme' : ''}, from the developer's Mac. Each page and device ran ${runs} time${runs > 1 ? 's' : ''}${runs > 1 ? '; the table shows the median run' : ''}. Mobile uses Lighthouse's simulated slow 4G and mid-range phone; desktop uses its desktop preset.
 
-Things outside the theme that count against these scores: Shopify's own storefront scripts${themeId ? ' and the theme preview bar (its iframe has no title, which is the `frame-title` accessibility audit below; visitors to a published theme never see it)' : ''}, and the development store's password protection (Shopify marks password-protected stores \`noindex\`, so SEO can lose points for that). Shopify also loads its Shop sign-in from `shop.app`, which sets third-party cookies; when Lighthouse catches it, best practices lose points (`third-party-cookies`, `inspector-issues`). These are real measurements from one machine.
+Things outside the theme that count against these scores: Shopify's own storefront scripts${themeId ? ' and the theme preview bar (its iframe has no title, which is the `frame-title` accessibility audit below; visitors to a published theme never see it)' : ''}, and the development store's password protection (Shopify marks password-protected stores \`noindex\`, so SEO can lose points for that). Shopify also loads its Shop sign-in from \`shop.app\`, which sets third-party cookies; when Lighthouse catches it, best practices lose points (\`third-party-cookies\`, \`inspector-issues\`). These are real measurements from one machine.
 
 ## Mobile
 
