@@ -29,7 +29,7 @@ else :
 			<div class="hero__copy">
 				<p class="eyebrow"><?php echo esc_html( sprintf( /* translators: %s: region */ __( 'Kitchens, bathrooms and flooring in %s', 'hearthwell' ), hearthwell_brand( 'region' ) ) ); ?></p>
 				<h1 class="hero__title" id="hero-title"><?php esc_html_e( 'A clear price and a clear plan before we touch your home.', 'hearthwell' ); ?></h1>
-				<p class="hero__lead"><?php esc_html_e( 'Tell us about your room and get a sample price range in two minutes. One project lead from first visit to final walkthrough.', 'hearthwell' ); ?></p>
+				<p class="hero__lead"><?php esc_html_e( 'Tell us about your room and get a price range in two minutes. One project lead from first visit to final walkthrough.', 'hearthwell' ); ?></p>
 				<?php hearthwell_cta_pair( 'hero' ); ?>
 			</div>
 			<div class="hero__visual" aria-hidden="true">

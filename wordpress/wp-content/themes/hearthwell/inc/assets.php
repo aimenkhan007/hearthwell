@@ -49,7 +49,7 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		$fonts = array( 'fraunces-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2' );
+		$fonts = array( 'bricolage-grotesque-latin-wght-normal.woff2', 'inter-latin-wght-normal.woff2' );
 		foreach ( $fonts as $font ) {
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

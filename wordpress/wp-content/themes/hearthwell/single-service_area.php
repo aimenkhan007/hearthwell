@@ -23,7 +23,8 @@ while ( have_posts() ) :
 		/* translators: %s: city */
 		sprintf( __( 'Remodeling in %s', 'hearthwell' ), $hw_city ),
 		__( 'Service area', 'hearthwell' ),
-		has_excerpt() ? get_the_excerpt() : ''
+		has_excerpt() ? get_the_excerpt() : '',
+		(int) get_post_thumbnail_id()
 	);
 	?>
 	<section class="section">
@@ -50,10 +51,8 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<?php if ( $hw_map ) : ?>
 					<p><a href="<?php echo esc_url( $hw_map ); ?>"><?php hearthwell_icon( 'pin' ); ?> <?php esc_html_e( 'Open in a map', 'hearthwell' ); ?></a></p>
-				<?php else : ?>
-					<p class="area-card__note"><?php esc_html_e( 'Fictional town, so there is no map link.', 'hearthwell' ); ?></p>
 				<?php endif; ?>
-				<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_estimate_url() ); ?>"><?php esc_html_e( 'Get a free estimate', 'hearthwell' ); ?></a>
+				<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_quote_url() ); ?>" data-magnetic><?php esc_html_e( 'Get a free quote', 'hearthwell' ); ?></a>
 			</aside>
 		</div>
 	</section>

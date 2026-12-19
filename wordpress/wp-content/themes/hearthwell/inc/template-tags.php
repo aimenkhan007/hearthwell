@@ -19,8 +19,8 @@ function hearthwell_cta_pair( $context = 'header' ) {
 			<?php hearthwell_icon( 'phone' ); ?>
 			<span><span class="screen-reader-text"><?php esc_html_e( 'Call', 'hearthwell' ); ?> </span><?php echo esc_html( hearthwell_brand( 'phone_display' ) ); ?></span>
 		</a>
-		<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_estimate_url() ); ?>">
-			<?php esc_html_e( 'Free estimate', 'hearthwell' ); ?>
+		<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_quote_url() ); ?>" data-magnetic>
+			<?php esc_html_e( 'Get a free quote', 'hearthwell' ); ?>
 		</a>
 	</div>
 	<?php
@@ -33,15 +33,18 @@ function hearthwell_cta_pair( $context = 'header' ) {
  * @param string $eyebrow Small label above the heading.
  * @param string $intro   Optional intro sentence.
  */
-function hearthwell_page_header( $title, $eyebrow = '', $intro = '' ) {
+function hearthwell_page_header( $title, $eyebrow = '', $intro = '', $image_id = 0 ) {
 	?>
-	<header class="page-header">
-		<div class="container">
+	<header class="page-header<?php echo $image_id ? ' page-header--photo' : ''; ?>">
+		<?php if ( $image_id ) : ?>
+			<div class="page-header__media" data-parallax><?php echo wp_get_attachment_image( $image_id, 'hearthwell-wide', false, array( 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw' ) ); ?></div>
+		<?php endif; ?>
+		<div class="container page-header__inner">
 			<?php hearthwell_breadcrumbs(); ?>
 			<?php if ( $eyebrow ) : ?>
 				<p class="eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
 			<?php endif; ?>
-			<h1 class="page-header__title"><?php echo wp_kses_post( $title ); ?></h1>
+			<h1 class="page-header__title" data-split><?php echo function_exists( 'hearthwell_core_split_words' ) ? hearthwell_core_split_words( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES ) ) : esc_html( html_entity_decode( wp_strip_all_tags( $title ), ENT_QUOTES ) ); // phpcs:ignore -- escaped by the helper. ?></h1>
 			<?php if ( $intro ) : ?>
 				<p class="page-header__intro"><?php echo wp_kses_post( $intro ); ?></p>
 			<?php endif; ?>

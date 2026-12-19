@@ -37,8 +37,12 @@ function hearthwell_brand( $key = null ) {
 				'estimate_path' => '/estimate/',
 				// The Hearthwell Supply demo store (password on the portfolio page). Empty hides shop links.
 				'shop_url'      => 'https://hearthwell-supply.myshopify.com',
-				'demo_label'    => 'Demo company, fictional brand',
-				'attribution'   => 'Independent demo inspired by remodeling and flooring sites I built for clients. I rebuilt the idea from scratch with a custom theme.',
+				// The one disclosure on the site, printed in the footer of every page.
+				'demo_notice'   => 'Hearthwell is a demo project with a fictional brand.',
+				'quote_path'    => '/contact/#quote',
+				// Colour preset from assets/tokens/tokens.css: a (black, yellow, orange),
+				// b (black, electric blue, lime) or c (navy, orange, cream).
+				'preset'        => 'a',
 			)
 		);
 	}
@@ -61,6 +65,15 @@ function hearthwell_estimate_url() {
 
 /**
  * tel: link for the business phone.
+ *
+ * @return string
+ */
+function hearthwell_quote_url() {
+	return home_url( hearthwell_brand( 'quote_path' ) );
+}
+
+/**
+ * The phone number as a tel: link.
  *
  * @return string
  */

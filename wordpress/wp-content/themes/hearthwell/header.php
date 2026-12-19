@@ -7,23 +7,18 @@
 
 defined( 'ABSPATH' ) || exit;
 ?><!doctype html>
-<html <?php language_attributes(); ?>>
+<html <?php language_attributes(); ?> data-preset="<?php echo esc_attr( hearthwell_brand( 'preset' ) ); ?>">
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<script>document.documentElement.classList.add('js');</script>
+	<script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion-ok');try{if(!sessionStorage.getItem('hw-curtain')){d.classList.add('curtain');sessionStorage.setItem('hw-curtain','1');}}catch(e){}})(document.documentElement);</script>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'hearthwell' ); ?></a>
 
-<div class="demo-banner" role="note">
-	<div class="container">
-		<strong><?php echo esc_html( hearthwell_brand( 'demo_label' ) ); ?>.</strong>
-		<span><?php esc_html_e( 'A portfolio project. Prices, projects and reviews are sample content.', 'hearthwell' ); ?></span>
-	</div>
-</div>
+<div class="hw-curtain" aria-hidden="true" data-curtain><?php echo hearthwell_logo_mark( 'hw-curtain__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></div>
 
 <header class="site-header" data-site-header>
 	<div class="container site-header__inner">

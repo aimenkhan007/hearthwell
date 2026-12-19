@@ -2,13 +2,9 @@
 
 /* Editor-only tweaks. theme.json already gives the editor the palette and fonts. */
 .editor-styles-wrapper {
-	background: #f7f1e6;
+	background: var(--hw-paper);
 }
 
 .editor-styles-wrapper .eyebrow {
-	font-size: 0.875rem;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: #a4512b;
+	color: var(--hw-accent-text);
 }

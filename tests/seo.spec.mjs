@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { sitemapPaths } from './helpers.mjs';
 
-test('every sitemap page has unique titles and descriptions, canonical, Open Graph, structured data and the demo label', async ({ page, request, baseURL }) => {
+test('every sitemap page has unique titles and descriptions, canonical, Open Graph, structured data and the one demo notice in the footer', async ({ page, request, baseURL }) => {
 	const paths = await sitemapPaths(request);
 	expect(paths.length).toBeGreaterThanOrEqual(25);
 	expect(paths).not.toContain('/contact/thanks/');
@@ -19,7 +19,8 @@ test('every sitemap page has unique titles and descriptions, canonical, Open Gra
 			og: Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map((m) => [m.getAttribute('property'), m.content])),
 			lang: document.documentElement.lang,
 			h1: document.querySelectorAll('h1').length,
-			demo: document.body.innerText.includes('Demo company, fictional brand'),
+			demo: document.querySelectorAll('[data-demo-notice]').length === 1 && document.querySelector('.site-footer [data-demo-notice]')?.textContent.trim() === 'Hearthwell is a demo project with a fictional brand.',
+			labels: /\b(stock photo|illustrative|sample content|sample project)\b/i.test(document.body.innerText),
 			jsonld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent),
 			crumbs: [...document.querySelectorAll('nav.breadcrumbs li')].map((li) => li.textContent.trim()),
 		}));
@@ -35,7 +36,8 @@ test('every sitemap page has unique titles and descriptions, canonical, Open Gra
 		expect.soft(og.status(), `${path} og:image ${head.og['og:image']}`).toBe(200);
 		expect.soft(head.lang, `${path} lang`).toBe('en-US');
 		expect.soft(head.h1, `${path} h1 count`).toBe(1);
-		expect.soft(head.demo, `${path} demo label`).toBe(true);
+		expect.soft(head.demo, `${path} one demo notice, in the footer`).toBe(true);
+		expect.soft(head.labels, `${path} no per-section demo or stock labels`).toBe(false);
 
 		const raw = head.jsonld.join('\n');
 		expect.soft(raw, `${path} has no ratings or reviews in structured data`).not.toMatch(/aggregateRating|"review"|"Review"/);
@@ -64,7 +66,7 @@ test('robots.txt, sitemap, 404 and noindex rules', async ({ page, request, baseU
 
 	const missing = await request.get('/no-such-page/');
 	expect(missing.status()).toBe(404);
-	expect(await missing.text()).toContain('Demo company, fictional brand');
+	expect(await missing.text()).toContain('Hearthwell is a demo project with a fictional brand.');
 
 	await page.goto('/contact/thanks/');
 	expect(await page.getAttribute('meta[name="robots"]', 'content')).toContain('noindex');

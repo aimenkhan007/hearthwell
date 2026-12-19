@@ -33,7 +33,7 @@ while ( have_posts() ) :
 		<header class="page-header page-header--project">
 			<div class="container">
 				<?php hearthwell_breadcrumbs(); ?>
-				<p class="eyebrow"><?php esc_html_e( 'Sample project', 'hearthwell' ); ?></p>
+				<p class="eyebrow"><?php esc_html_e( 'Project', 'hearthwell' ); ?></p>
 				<h1 class="page-header__title"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
 					<p class="page-header__intro"><?php echo esc_html( get_the_excerpt() ); ?></p>

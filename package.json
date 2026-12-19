@@ -1,44 +1,48 @@
 {
-  "name": "hearthwell",
-  "private": true,
-  "description": "Hearthwell demo: WordPress remodeling site and Shopify materials shop (fictional brand).",
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "build": "node tools/build.mjs",
-    "dev": "node tools/build.mjs --watch",
-    "lint": "node tools/lint.mjs && node tools/contrast.mjs",
-    "lint:contrast": "node tools/contrast.mjs",
-    "wp": "npm run build && node tools/wp.mjs",
-    "images": "node tools/illustrations.mjs",
-    "og": "node tools/og.mjs",
-    "export": "npm run build && node tools/export.mjs",
-    "serve": "node tools/serve.mjs",
-    "lighthouse": "node tools/lighthouse.mjs",
-    "test": "playwright test",
-    "shopify:check": "shopify theme check --path shopify/theme --fail-level error",
-    "shopify:dev": "shopify theme dev --path shopify/theme",
-    "shopify:images": "node tools/shopify-images.mjs",
-    "shopify:seed": "node tools/shopify-seed.mjs",
-    "test:shopify": "playwright test --config playwright.shopify.config.mjs",
-    "lighthouse:shopify": "node tools/shopify-lighthouse.mjs",
-    "playground:zips": "npm run build && node tools/playground-zips.mjs"
-  },
-  "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@fontsource-variable/fraunces": "^5.3.2",
-    "@fontsource-variable/inter": "^5.3.2",
-    "@playwright/test": "^1.66.0",
-    "@shopify/cli": "^5.2.4",
-    "@wp-playground/cli": "^3.1.68",
-    "esbuild": "^0.28.2",
-    "lighthouse": "^13.8.0",
-    "sharp": "^0.35.6"
-  },
-  "dependencies": {
-    "gsap": "^3.15.1",
-    "lenis": "^1.3.30"
-  }
+	"name": "hearthwell",
+	"private": true,
+	"description": "Hearthwell demo: WordPress remodeling site and Shopify materials shop (fictional brand).",
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "node tools/build.mjs",
+		"dev": "node tools/build.mjs --watch",
+		"photos:fetch": "node --env-file-if-exists=.env tools/photos-fetch.mjs",
+		"photos:process": "node tools/photos-process.mjs && node tools/photos-credits.mjs",
+		"lint": "node tools/lint.mjs && node tools/contrast.mjs",
+		"lint:php": "node tools/php-lint.mjs",
+		"phpunit": "node tools/phpunit.mjs",
+		"budget": "node tools/js-budget.mjs",
+		"lint:contrast": "node tools/contrast.mjs",
+		"wp": "npm run build && node tools/wp.mjs",
+		"og": "node tools/og.mjs",
+		"export": "npm run build && node tools/export.mjs",
+		"serve": "node tools/serve.mjs",
+		"lighthouse": "node tools/lighthouse.mjs",
+		"test": "playwright test",
+		"shopify:check": "shopify theme check --path shopify/theme --fail-level error",
+		"shopify:dev": "shopify theme dev --path shopify/theme",
+		"shopify:images": "node tools/shopify-images.mjs",
+		"shopify:seed": "node tools/shopify-seed.mjs",
+		"test:shopify": "playwright test --config playwright.shopify.config.mjs",
+		"lighthouse:shopify": "node tools/shopify-lighthouse.mjs",
+		"playground:zips": "npm run build && node tools/playground-zips.mjs"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
+		"@fontsource-variable/bricolage-grotesque": "^5.3.2",
+		"@fontsource-variable/inter": "^5.3.2",
+		"@playwright/test": "^1.66.0",
+		"@shopify/cli": "^5.2.4",
+		"@wp-playground/cli": "^3.1.68",
+		"esbuild": "^0.28.2",
+		"lighthouse": "^13.8.0",
+		"sharp": "^0.35.6"
+	},
+	"dependencies": {
+		"gsap": "^3.15.1",
+		"lenis": "^1.3.30"
+	}
 }

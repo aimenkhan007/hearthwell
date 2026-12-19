@@ -14,7 +14,7 @@ if ( is_post_type_archive( 'project' ) ) {
 	hearthwell_page_header(
 		__( 'Recent projects', 'hearthwell' ),
 		__( 'Our work', 'hearthwell' ),
-		__( 'Kitchens, bathrooms and floors across Greater Larkfield, each with its scope, timeline and budget range. All projects are fictional samples.', 'hearthwell' )
+		__( 'Kitchens, bathrooms and floors across Greater Larkfield, each with its scope, timeline and budget range.', 'hearthwell' )
 	);
 } else {
 	hearthwell_page_header( get_the_archive_title(), '', get_the_archive_description() );

@@ -1,14 +1,16 @@
 /**
  * Hearthwell theme script (ES module): mobile drawer, header scroll state, projects
- * filter, and, only when the visitor allows motion, Lenis and GSAP from a separate chunk.
+ * filter, marquee pause buttons, and, only when the visitor allows motion, Lenis and GSAP from a separate chunk.
  */
 import { initDrawer } from './drawer.js';
 import { initHeader } from './header.js';
 import { initProjectFilter } from './project-filter.js';
+import { initMarquees } from './marquee.js';
 
 initDrawer();
 initHeader();
 initProjectFilter();
+initMarquees();
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if (!reduceMotion.matches) {

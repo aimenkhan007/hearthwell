@@ -22,7 +22,7 @@ $hw_shop_url = hearthwell_brand( 'shop_url' );
 				</span>
 			</a>
 			<p class="site-footer__promise"><?php echo esc_html( hearthwell_brand( 'promise' ) ); ?></p>
-			<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_estimate_url() ); ?>"><?php esc_html_e( 'Get a free estimate', 'hearthwell' ); ?></a>
+			<a class="btn btn--primary" href="<?php echo esc_url( hearthwell_quote_url() ); ?>" data-magnetic><?php esc_html_e( 'Get a free quote', 'hearthwell' ); ?></a>
 		</div>
 
 		<nav class="site-footer__col" aria-labelledby="footer-services">
@@ -51,20 +51,22 @@ $hw_shop_url = hearthwell_brand( 'shop_url' );
 
 	<div class="site-footer__bottom">
 		<div class="container">
-			<p><strong><?php echo esc_html( hearthwell_brand( 'demo_label' ) ); ?>.</strong> <?php esc_html_e( 'The business, address, phone number, team, projects and reviews are fictional. No one will call you back.', 'hearthwell' ); ?></p>
-			<p><?php echo esc_html( hearthwell_brand( 'attribution' ) ); ?></p>
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( hearthwell_brand( 'name_full' ) ); ?> (demo)</p>
+			<p class="site-footer__notice" data-demo-notice><?php echo esc_html( hearthwell_brand( 'demo_notice' ) ); ?></p>
+			<p class="site-footer__legal">
+				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( hearthwell_brand( 'name_full' ) ); ?></span>
+				<a href="<?php echo esc_url( home_url( '/photo-credits/' ) ); ?>"><?php esc_html_e( 'Photo credits', 'hearthwell' ); ?></a>
+			</p>
 		</div>
 	</div>
 </footer>
 
-<nav class="mobile-call-bar" aria-label="<?php esc_attr_e( 'Quick contact', 'hearthwell' ); ?>">
+<nav class="mobile-call-bar" aria-label="<?php esc_attr_e( 'Quick contact', 'hearthwell' ); ?>" data-call-bar>
 	<a class="mobile-call-bar__call" href="<?php echo esc_url( hearthwell_phone_href() ); ?>">
 		<?php hearthwell_icon( 'phone' ); ?>
-		<span><?php esc_html_e( 'Call us', 'hearthwell' ); ?></span>
+		<span><?php esc_html_e( 'Call', 'hearthwell' ); ?></span>
 	</a>
-	<a class="mobile-call-bar__estimate" href="<?php echo esc_url( hearthwell_estimate_url() ); ?>">
-		<span><?php esc_html_e( 'Free estimate', 'hearthwell' ); ?></span>
+	<a class="mobile-call-bar__estimate" href="<?php echo esc_url( hearthwell_quote_url() ); ?>">
+		<span><?php esc_html_e( 'Get a free quote', 'hearthwell' ); ?></span>
 		<?php hearthwell_icon( 'arrow' ); ?>
 	</a>
 </nav>

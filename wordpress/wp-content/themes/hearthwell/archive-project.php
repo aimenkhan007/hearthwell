@@ -16,7 +16,7 @@ get_header();
 hearthwell_page_header(
 	__( 'Recent projects', 'hearthwell' ),
 	__( 'Our work', 'hearthwell' ),
-	__( 'Kitchens, bathrooms and floors across Greater Larkfield, each with its scope, timeline and budget range. All projects are fictional samples.', 'hearthwell' )
+	__( 'Kitchens, bathrooms and floors across Greater Larkfield, each with its scope, timeline and budget range.', 'hearthwell' )
 );
 
 $hw_groups = array(
