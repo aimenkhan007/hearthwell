@@ -27,12 +27,39 @@
 			{ key: 'buttonLabel', label: 'Button label' },
 			{ key: 'buttonUrl', label: 'Button link', type: 'url' },
 			{ key: 'showPhone', label: 'Show phone button', type: 'toggle' },
+			{ key: 'secondaryLabel', label: 'Second button label' },
+			{ key: 'secondaryUrl', label: 'Second button link', type: 'url' },
+			{ key: 'highlight', label: 'Words to highlight in the heading' },
+			{ key: 'size', label: 'Size', type: 'select', options: [['full', 'Full screen'], ['compact', 'Compact (inner pages)']] },
 			{ key: 'note', label: 'Small note under the buttons' },
 		],
 		'trust-bar': [
-			{ key: 'items', label: 'Figures', type: 'repeater', itemLabel: 'Figure', fields: [{ key: 'value', label: 'Value' }, { key: 'label', label: 'Label' }] },
-			{ key: 'note', label: 'Sample-data note' },
+			{ key: 'items', label: 'Figures', type: 'repeater', itemLabel: 'Figure', fields: [{ key: 'value', label: 'Value (numbers count up)' }, { key: 'label', label: 'Label' }] },
 		],
+		marquee: [
+			{ key: 'label', label: 'Name for screen readers' },
+			{ key: 'words', label: 'Words (one per line, used when there are no photos)', type: 'textarea' },
+			{ key: 'tone', label: 'Background', type: 'select', options: [['dark', 'Dark'], ['brand', 'Brand colour'], ['light', 'Light']] },
+			{ key: 'items', label: 'Photos', type: 'repeater', itemLabel: 'Photo', fields: [{ key: 'imageId', label: 'Image', type: 'image' }] },
+		],
+		split: [
+			...head,
+			{
+				key: 'panels', label: 'Panels', type: 'repeater', itemLabel: 'Panel',
+				fields: [{ key: 'title', label: 'Title' }, { key: 'eyebrow', label: 'Eyebrow label' }, { key: 'text', label: 'Text', type: 'textarea' }, { key: 'list', label: 'List (one item per line)', type: 'textarea' }, { key: 'buttonLabel', label: 'Button label' }, { key: 'buttonUrl', label: 'Button link', type: 'url' }, { key: 'imageId', label: 'Image', type: 'image' }],
+			},
+		],
+		gallery: [
+			...head,
+			{ key: 'count', label: 'Number of projects', type: 'number', min: 3, max: 12 },
+			{ key: 'linkLabel', label: 'Button label' },
+			{ key: 'linkUrl', label: 'Button link', type: 'url' },
+		],
+		promise: [
+			...head,
+			{ key: 'slides', label: 'Slides', type: 'repeater', itemLabel: 'Slide', fields: [{ key: 'title', label: 'Title' }, { key: 'text', label: 'Text', type: 'textarea' }] },
+		],
+		credits: [],
 		services: [
 			...head,
 			{
@@ -49,7 +76,7 @@
 			{ key: 'buttonLabel', label: 'Button label' },
 			{ key: 'buttonUrl', label: 'Button link', type: 'url' },
 			{ key: 'reverse', label: 'Image on the right', type: 'toggle' },
-			{ key: 'tone', label: 'Background', type: 'select', options: [['cream', 'Cream'], ['sand', 'Sand'], ['white', 'White']] },
+			{ key: 'tone', label: 'Background', type: 'select', options: [['cream', 'Paper'], ['sand', 'Warm panel'], ['white', 'White'], ['dark', 'Dark'], ['brand', 'Brand colour']] },
 		],
 		'before-after': [
 			...head,
@@ -79,7 +106,7 @@
 				key: 'items', label: 'Reviews', type: 'repeater', itemLabel: 'Review',
 				fields: [{ key: 'quote', label: 'Quote', type: 'textarea' }, { key: 'name', label: 'Name' }, { key: 'place', label: 'Place' }, { key: 'project', label: 'Project' }],
 			},
-			{ key: 'note', label: 'Sample-content note (always shown)' },
+			{ key: 'note', label: 'Note under the reviews' },
 		],
 		'service-areas': head,
 		faq: [

@@ -153,11 +153,11 @@
 			if (data.timelines[estimate.timeline]) check('timeline', estimate.timeline);
 
 			const range = `${money(estimate.low)} to ${money(estimate.high)}`;
-			const text = `Include my sample estimate: ${range} for a ${Number(estimate.size).toLocaleString('en-US')} sq ft ${estimate.room}, ${capital(estimate.level)} level.`;
+			const text = `Include my estimate: ${range} for a ${Number(estimate.size).toLocaleString('en-US')} sq ft ${estimate.room}, ${capital(estimate.level)} level.`;
 			form.querySelector('[data-q-carry-estimate-text]').textContent = text;
 			form.querySelector('[data-q-carry-estimate]').hidden = false;
 			const hint = form.querySelector('[data-q-budget-hint]');
-			hint.textContent = `Your sample estimate was ${range}. We picked the budget that fits it.`;
+			hint.textContent = `Your estimate was ${range}. We picked the budget that fits it.`;
 			hint.hidden = false;
 			prefilled.push('estimate');
 		}
@@ -196,7 +196,7 @@
 				Details: el.details.value.trim(),
 			};
 			if (estimate && el.include_estimate.checked && !form.querySelector('[data-q-carry-estimate]').hidden) {
-				fields['Sample estimate'] = `${money(estimate.low)} to ${money(estimate.high)} (${estimate.size} sq ft ${estimate.room}, ${estimate.level} level)`;
+				fields['Estimate'] = `${money(estimate.low)} to ${money(estimate.high)} (${estimate.size} sq ft ${estimate.room}, ${estimate.level} level)`;
 			}
 			if (look && el.include_look.checked && !form.querySelector('[data-q-carry-look]').hidden) {
 				fields['Kitchen look'] = look.label;
@@ -224,7 +224,7 @@
 			setSending(true);
 			const result = await F.send({
 				type: 'quote',
-				subject: `Quote request: ${fields['Project type']} (Hearthwell demo)`,
+				subject: `Quote request: ${fields['Project type']}`,
 				name: fields.Name,
 				fields,
 				honeypot: form.querySelector('[data-honeypot]').value,

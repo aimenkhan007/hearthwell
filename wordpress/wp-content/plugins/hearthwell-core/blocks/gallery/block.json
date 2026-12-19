@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "hearthwell/gallery",
+	"title": "Project gallery",
+	"category": "hearthwell",
+	"icon": "format-gallery",
+	"description": "Recent projects in a row that scrolls sideways.",
+	"textdomain": "hearthwell-core",
+	"attributes": {
+		"eyebrow": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 8
+		},
+		"linkLabel": {
+			"type": "string",
+			"default": "See all projects"
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": "/projects/"
+		},
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true
+	},
+	"editorScript": "hearthwell-blocks-editor",
+	"render": "file:./render.php"
+}

@@ -19,7 +19,7 @@ $hw_quote = home_url( '/contact/#quote' );
 			<div data-summary-found hidden>
 				<h2 class="hw-thanks__title" id="<?php echo esc_attr( $hw_id ); ?>" tabindex="-1" data-summary-title><?php esc_html_e( 'Thanks for your request', 'hearthwell-core' ); ?></h2>
 				<p class="hw-thanks__status" data-summary-status></p>
-				<p class="hw-thanks__ref"><?php esc_html_e( 'Demo reference', 'hearthwell-core' ); ?> <strong data-summary-ref></strong>, <?php esc_html_e( 'saved', 'hearthwell-core' ); ?> <time data-summary-time></time></p>
+				<p class="hw-thanks__ref"><?php esc_html_e( 'Reference', 'hearthwell-core' ); ?> <strong data-summary-ref></strong>, <?php esc_html_e( 'saved', 'hearthwell-core' ); ?> <time data-summary-time></time></p>
 
 				<h3 class="hw-est__subhead"><?php esc_html_e( 'What would happen next', 'hearthwell-core' ); ?></h3>
 				<ol class="hw-thanks__next">
@@ -27,8 +27,7 @@ $hw_quote = home_url( '/contact/#quote' );
 					<li><?php esc_html_e( 'They book a free home visit to measure up and talk through finishes.', 'hearthwell-core' ); ?></li>
 					<li><?php esc_html_e( 'You get a fixed written quote, usually within a week of the visit.', 'hearthwell-core' ); ?></li>
 				</ol>
-				<p class="hw-est__disclaimer"><strong><?php esc_html_e( 'Hearthwell is a fictional company,', 'hearthwell-core' ); ?></strong> <?php esc_html_e( 'so none of this will actually happen and no one will contact you.', 'hearthwell-core' ); ?></p>
-
+				
 				<h3 class="hw-est__subhead"><?php esc_html_e( 'Your answers', 'hearthwell-core' ); ?></h3>
 				<dl class="hw-thanks__fields" data-summary-fields></dl>
 
@@ -46,7 +45,7 @@ $hw_quote = home_url( '/contact/#quote' );
 
 			<noscript>
 				<h2 class="hw-thanks__title"><?php esc_html_e( 'Thanks for your request', 'hearthwell-core' ); ?></h2>
-				<p><?php esc_html_e( 'Turn on JavaScript to see a summary of your answers. Hearthwell is a fictional company, so no one will contact you.', 'hearthwell-core' ); ?></p>
+				<p><?php esc_html_e( 'Turn on JavaScript to see a summary of your answers.', 'hearthwell-core' ); ?></p>
 			</noscript>
 		</div>
 	</div>

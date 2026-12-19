@@ -22,6 +22,9 @@ $hw_id = wp_unique_id( 'hw-areas-' );
 				<?php $hw_hoods = array_slice( hearthwell_core_list( get_post_meta( $hw_area->ID, 'hw_neighbourhoods', true ) ), 0, 3 ); ?>
 				<li data-reveal>
 					<a class="hw-area" href="<?php echo esc_url( get_permalink( $hw_area ) ); ?>">
+						<?php if ( has_post_thumbnail( $hw_area ) ) : ?>
+							<span class="hw-area__media"><?php echo get_the_post_thumbnail( $hw_area, 'hearthwell-card', array( 'alt' => '', 'loading' => 'lazy' ) ); ?></span>
+						<?php endif; ?>
 						<span class="hw-area__name"><?php echo esc_html( get_the_title( $hw_area ) ); ?></span>
 						<?php if ( $hw_hoods ) : ?>
 							<span class="hw-area__hoods"><?php echo esc_html( implode( ', ', $hw_hoods ) ); ?></span>

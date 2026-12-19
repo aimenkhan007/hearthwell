@@ -2,30 +2,30 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "hearthwell/trust-bar",
-	"title": "Trust bar",
+	"title": "Stats row",
 	"category": "hearthwell",
 	"icon": "awards",
-	"description": "Key figures in a row. Shown as sample data for the demo.",
+	"description": "Key figures in a row. Animated figures in a row.",
 	"textdomain": "hearthwell-core",
 	"attributes": {
 		"items": {
 			"type": "array",
 			"default": [
 				{
-					"value": "16",
-					"label": "years in business"
+					"value": "2 min",
+					"label": "to see your price range online"
 				},
 				{
-					"value": "640+",
-					"label": "projects finished"
+					"value": "5",
+					"label": "clear steps from visit to handover"
 				},
 				{
-					"value": "4.9/5",
-					"label": "average rating"
+					"value": "4",
+					"label": "towns covered by our crews"
 				},
 				{
-					"value": "2-year",
-					"label": "workmanship warranty"
+					"value": "1 day",
+					"label": "to hear back from a project lead"
 				}
 			],
 			"items": {
@@ -34,7 +34,7 @@
 		},
 		"note": {
 			"type": "string",
-			"default": "Sample figures for a fictional company."
+			"default": ""
 		},
 		"align": {
 			"type": "string",

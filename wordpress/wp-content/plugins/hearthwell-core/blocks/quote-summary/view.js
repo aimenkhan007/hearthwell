@@ -31,8 +31,8 @@
 	root.querySelector('[data-summary-title]').textContent = firstName ? `Thanks, ${firstName}` : 'Thanks for your request';
 	root.querySelector('[data-summary-status]').textContent =
 		last.mode === 'live'
-			? 'Your request was sent to the demo inbox of the person who built this site. It is not shared with anyone else.'
-			: 'Demo mode: no form service is set up on this copy of the site, so your request was saved in this browser only and nothing was sent.';
+			? 'Your request was sent to the inbox of the person who built this site. It is not shared with anyone else.'
+			: 'No form service is set up on this copy of the site, so your request was saved in this browser only and nothing was sent.';
 	root.querySelector('[data-summary-ref]').textContent = last.ref;
 	const time = root.querySelector('[data-summary-time]');
 	const when = new Date(last.savedAt);

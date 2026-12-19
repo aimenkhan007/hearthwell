@@ -16,18 +16,18 @@ $hw_items = array_filter( (array) $attributes['items'], fn( $i ) => ! empty( $i[
 		<?php echo hearthwell_core_section_head( $attributes, $hw_id ); // phpcs:ignore ?>
 		<ul class="hw-services__grid" role="list">
 			<?php foreach ( $hw_items as $hw_item ) : ?>
-				<li class="card hw-service" data-reveal>
-					<div class="card__media"><?php echo hearthwell_core_image( $hw_item['imageId'] ?? 0, 'hearthwell-card', array( 'alt' => '' ) ); // phpcs:ignore ?></div>
-					<div class="card__body">
-						<h3 class="card__title">
+				<li class="hw-service" data-reveal>
+					<div class="hw-service__media"><?php echo hearthwell_core_image( $hw_item['imageId'] ?? 0, 'hearthwell-card', array( 'alt' => '' ) ); // phpcs:ignore ?></div>
+					<div class="hw-service__body">
+						<h3 class="hw-service__title">
 							<?php if ( ! empty( $hw_item['url'] ) ) : ?>
-								<a class="card__link" href="<?php echo esc_url( hearthwell_core_url( $hw_item['url'] ) ); ?>"><?php echo esc_html( $hw_item['title'] ); ?></a>
+								<a class="hw-service__link" href="<?php echo esc_url( hearthwell_core_url( $hw_item['url'] ) ); ?>"><?php echo esc_html( $hw_item['title'] ); ?></a>
 							<?php else : ?>
 								<?php echo esc_html( $hw_item['title'] ); ?>
 							<?php endif; ?>
 						</h3>
 						<?php if ( ! empty( $hw_item['text'] ) ) : ?>
-							<p class="card__meta"><?php echo esc_html( $hw_item['text'] ); ?></p>
+							<p class="hw-service__text"><?php echo esc_html( $hw_item['text'] ); ?></p>
 						<?php endif; ?>
 						<?php if ( ! empty( $hw_item['price'] ) ) : ?>
 							<p class="hw-service__price"><?php echo esc_html( $hw_item['price'] ); ?></p>

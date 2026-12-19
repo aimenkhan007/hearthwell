@@ -5,7 +5,7 @@
 	"title": "Cost estimator",
 	"category": "hearthwell",
 	"icon": "calculator",
-	"description": "Four-step sample price estimator with a transparent pricing table.",
+	"description": "Four-step price estimator with a transparent pricing table.",
 	"textdomain": "hearthwell-core",
 	"attributes": {
 		"eyebrow": {
@@ -14,7 +14,7 @@
 		},
 		"heading": {
 			"type": "string",
-			"default": "See a sample price range in two minutes"
+			"default": "See a price range in two minutes"
 		},
 		"intro": {
 			"type": "string",

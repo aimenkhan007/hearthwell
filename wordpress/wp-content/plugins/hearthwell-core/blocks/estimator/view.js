@@ -185,7 +185,7 @@
 			const look = F.read(LOOK_KEY);
 			const record = {
 				Request: 'Written quote, from the cost estimator',
-				'Sample estimate': root.querySelector('[data-result-price]').textContent,
+				'Estimate': root.querySelector('[data-result-price]').textContent,
 				Room: config.rooms[saved.room] ? config.rooms[saved.room].label : '',
 				Size: saved.size ? `${saved.size} sq ft` : '',
 				'Finish level': config.levels[saved.level] ? config.levels[saved.level].label : '',
@@ -202,7 +202,7 @@
 			sendError.textContent = '';
 			const result = await F.send({
 				type: 'estimate',
-				subject: `Estimate follow-up: ${clean.Room || 'project'} (Hearthwell demo)`,
+				subject: `Estimate follow-up: ${clean.Room || 'project'}`,
 				name: clean.Name,
 				fields: clean,
 				honeypot: lead.querySelector('[data-honeypot]').value,

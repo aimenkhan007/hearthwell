@@ -79,9 +79,9 @@ function hearthwell_core_form_config() {
  */
 function hearthwell_core_form_note() {
 	if ( 'live' === hearthwell_core_form_config()['mode'] ) {
-		return __( 'Demo site: Hearthwell is a fictional company and no one will call. Your answers go to the demo inbox of the person who built this site and are not used for anything else.', 'hearthwell-core' );
+		return __( 'Your answers go to the inbox of the person who built this site and are not used for anything else.', 'hearthwell-core' );
 	}
-	return __( 'Demo site: Hearthwell is a fictional company and no one will call. Your answers stay in this browser and are not sent anywhere.', 'hearthwell-core' );
+	return __( 'Your answers stay in this browser and are not sent anywhere.', 'hearthwell-core' );
 }
 
 /**

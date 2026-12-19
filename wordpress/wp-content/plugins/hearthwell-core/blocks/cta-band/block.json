@@ -14,7 +14,7 @@
 		},
 		"text": {
 			"type": "string",
-			"default": "Answer four quick questions and see a sample price range for your project."
+			"default": "Answer four quick questions and see a price range for your project in two minutes."
 		},
 		"buttonLabel": {
 			"type": "string",

@@ -108,9 +108,9 @@ $hw_steps = array(
 
 			<!-- Result -->
 			<div class="hw-est__card hw-est__result" data-est-result hidden>
-				<h3 class="hw-est__result-title" tabindex="-1" data-result-title><?php esc_html_e( 'Your sample estimate', 'hearthwell-core' ); ?></h3>
+				<h3 class="hw-est__result-title" tabindex="-1" data-result-title><?php esc_html_e( 'Your estimate', 'hearthwell-core' ); ?></h3>
 				<p class="hw-est__price" data-result-price></p>
-				<p class="hw-est__disclaimer"><strong><?php esc_html_e( 'Sample estimate for demo, not a real quote.', 'hearthwell-core' ); ?></strong> <?php esc_html_e( 'Hearthwell is a fictional company.', 'hearthwell-core' ); ?></p>
+				<p class="hw-est__disclaimer"><strong><?php esc_html_e( 'A guide price, not a quote.', 'hearthwell-core' ); ?></strong> <?php esc_html_e( 'Your fixed price comes after the home visit.', 'hearthwell-core' ); ?></p>
 
 				<h4 class="hw-est__subhead"><?php esc_html_e( 'How we got this number', 'hearthwell-core' ); ?></h4>
 				<ul class="hw-est__assumptions" data-result-assumptions></ul>
@@ -144,14 +144,14 @@ $hw_steps = array(
 			</div>
 		</div>
 
-		<noscript><p class="hw-est__noscript"><?php esc_html_e( 'The step-by-step estimator needs JavaScript. The table below shows exactly how our sample prices are worked out.', 'hearthwell-core' ); ?></p></noscript>
+		<noscript><p class="hw-est__noscript"><?php esc_html_e( 'The step-by-step estimator needs JavaScript. The table below shows exactly how our prices are worked out.', 'hearthwell-core' ); ?></p></noscript>
 
 		<details class="hw-est__table" id="<?php echo esc_attr( $hw_id ); ?>-table">
 			<summary><?php esc_html_e( 'How we calculate this', 'hearthwell-core' ); ?></summary>
 			<p><?php esc_html_e( 'Estimate = fixed cost + (floor area × rate for your finish level), adjusted for your start date, then shown as a range of ±12% and rounded. All figures are sample pricing for a fictional company.', 'hearthwell-core' ); ?></p>
 			<div class="hw-table-wrap">
 				<table>
-					<caption class="screen-reader-text"><?php esc_html_e( 'Sample pricing by room and finish level', 'hearthwell-core' ); ?></caption>
+					<caption class="screen-reader-text"><?php esc_html_e( 'Pricing by room and finish level', 'hearthwell-core' ); ?></caption>
 					<thead>
 						<tr>
 							<th scope="col"><?php esc_html_e( 'Room', 'hearthwell-core' ); ?></th>

@@ -1,8 +1,8 @@
 <?php
 /**
- * Finish picker: native radio groups swap transparent image layers on a kitchen illustration.
- * Radios give arrow-key navigation for free. view.js crossfades the layers, updates the
- * summary and saves the chosen look for the estimator and quote form.
+ * Finish picker: native radio groups swap photo textures on a material board (cabinets,
+ * countertop, floor). Radios give arrow-key navigation for free. view.js crossfades the
+ * textures, updates the summary and saves the chosen look for the estimator and quote form.
  *
  * @package HearthwellCore
  * @var array $attributes Block attributes.
@@ -24,7 +24,7 @@ $hw_summary = implode(
 	array_map( fn( $g ) => strtolower( $g['options'][0]['name'] . ' ' . $g['noun'] ), $hw_groups )
 );
 $hw_img = fn( $file, $class = '', $layer = '' ) => sprintf(
-	'<img src="%s" alt="" width="1200" height="750" loading="lazy" decoding="async" class="%s"%s>',
+	'<img src="%s" alt="" width="800" height="500" loading="lazy" decoding="async" class="%s"%s>',
 	esc_url( $hw_base . $file . '.webp' . $hw_ver ),
 	esc_attr( $class ),
 	$layer ? ' data-layer="' . esc_attr( $layer ) . '"' : ''
@@ -34,15 +34,16 @@ $hw_img = fn( $file, $class = '', $layer = '' ) => sprintf(
 	<div class="container">
 		<?php echo hearthwell_core_section_head( $attributes, $hw_id ); // phpcs:ignore ?>
 		<div class="hw-picker__layout">
-			<div class="hw-picker__stage" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: chosen finishes */ __( 'Kitchen illustration with %s', 'hearthwell-core' ), $hw_summary ) ); ?>" data-picker-stage>
-				<?php echo $hw_img( 'base' ); // phpcs:ignore ?>
-				<?php foreach ( array( 'floor', 'cabinets', 'counter' ) as $hw_key ) : ?>
+			<div class="hw-picker__stage" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: chosen finishes */ __( 'Material board with %s', 'hearthwell-core' ), $hw_summary ) ); ?>" data-picker-stage>
+				<?php foreach ( array( 'cabinets', 'counter', 'floor' ) as $hw_key ) : ?>
 					<?php $hw_group = current( array_filter( $hw_groups, fn( $g ) => $g['key'] === $hw_key ) ); ?>
-					<?php foreach ( $hw_group['options'] as $hw_i => $hw_opt ) : ?>
-						<?php echo $hw_img( $hw_key . '-' . $hw_opt['slug'], 'hw-picker__layer' . ( 0 === $hw_i ? ' is-active' : '' ), $hw_key . ':' . $hw_opt['slug'] ); // phpcs:ignore ?>
-					<?php endforeach; ?>
+					<div class="hw-picker__cell hw-picker__cell--<?php echo esc_attr( $hw_key ); ?>">
+						<?php foreach ( $hw_group['options'] as $hw_i => $hw_opt ) : ?>
+							<?php echo $hw_img( $hw_key . '-' . $hw_opt['slug'], 'hw-picker__layer' . ( 0 === $hw_i ? ' is-active' : '' ), $hw_key . ':' . $hw_opt['slug'] ); // phpcs:ignore ?>
+						<?php endforeach; ?>
+						<span class="hw-picker__tag" aria-hidden="true"><?php echo esc_html( $hw_group['label'] ); ?></span>
+					</div>
 				<?php endforeach; ?>
-				<?php echo $hw_img( 'details' ); // phpcs:ignore ?>
 			</div>
 
 			<form class="hw-picker__controls" data-picker-form>

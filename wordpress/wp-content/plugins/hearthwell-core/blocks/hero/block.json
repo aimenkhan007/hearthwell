@@ -18,7 +18,7 @@
 		},
 		"text": {
 			"type": "string",
-			"default": "Tell us about your room and get a sample price range in two minutes."
+			"default": "Tell us about your room and get a price range in two minutes."
 		},
 		"imageId": {
 			"type": "number",
@@ -41,6 +41,22 @@
 			"default": ""
 		},
 		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"highlight": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"secondaryUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"size": {
 			"type": "string",
 			"default": "full"
 		}

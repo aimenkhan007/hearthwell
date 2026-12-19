@@ -1,5 +1,5 @@
 /**
- * Finish picker. Changing a radio crossfades the matching image layer (CSS opacity
+ * Finish picker. Changing a radio crossfades the matching photo texture (CSS opacity
  * transition, turned off under prefers-reduced-motion), updates the live summary and
  * the stage's accessible name. "Save and request this look" stores the look in
  * localStorage under hearthwell:look and goes to the estimator.
@@ -32,7 +32,7 @@
 			});
 			const text = look.label.charAt(0).toUpperCase() + look.label.slice(1);
 			summary.textContent = text;
-			stage.setAttribute('aria-label', `Kitchen illustration with ${look.label}`);
+			stage.setAttribute('aria-label', `Material board with ${look.label}`);
 		};
 
 		// Restore a look saved earlier in this browser.

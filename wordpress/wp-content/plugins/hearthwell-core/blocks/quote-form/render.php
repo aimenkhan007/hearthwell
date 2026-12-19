@@ -106,7 +106,7 @@ $hw_error = function ( $key ) use ( $hw_f ) {
 					<input type="hidden" name="access_key" value="<?php echo esc_attr( $hw_cfg['key'] ); ?>">
 					<input type="hidden" name="redirect" value="<?php echo esc_url( $hw_cfg['thanksUrl'] ); ?>">
 				<?php endif; ?>
-				<input type="hidden" name="subject" value="<?php esc_attr_e( 'Quote request from the Hearthwell demo site', 'hearthwell-core' ); ?>">
+				<input type="hidden" name="subject" value="<?php esc_attr_e( 'Quote request from the Hearthwell site', 'hearthwell-core' ); ?>">
 
 				<div class="hw-errors" data-q-errors tabindex="-1" aria-labelledby="<?php echo esc_attr( $hw_f( 'errors-title' ) ); ?>" hidden>
 					<h3 class="hw-errors__title" id="<?php echo esc_attr( $hw_f( 'errors-title' ) ); ?>"><?php esc_html_e( 'Please check your answers', 'hearthwell-core' ); ?></h3>
@@ -200,7 +200,7 @@ $hw_error = function ( $key ) use ( $hw_f ) {
 					<div class="hw-field hw-field--wide">
 						<label class="hw-check">
 							<input type="checkbox" name="consent" value="yes" required aria-describedby="<?php echo esc_attr( $hw_f( 'consent-error' ) ); ?>">
-							<span><?php esc_html_e( 'Hearthwell can contact me about this request. I understand this is a demo, so no one actually will.', 'hearthwell-core' ); ?></span>
+							<span><?php esc_html_e( 'Hearthwell can contact me about this request.', 'hearthwell-core' ); ?></span>
 						</label>
 						<?php $hw_error( 'consent' ); ?>
 					</div>
