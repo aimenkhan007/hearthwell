@@ -11,7 +11,11 @@ if ( file_exists( $autoload ) ) {
 	require $autoload;
 }
 
-define( 'ABSPATH', __DIR__ . '/' );
+// Tests run from the command line only.
+if ( 'cli' !== PHP_SAPI ) {
+	exit;
+}
+defined( 'ABSPATH' ) || define( 'ABSPATH', __DIR__ . '/' );
 define( 'HEARTHWELL_CORE_DIR', dirname( __DIR__ ) . '/' );
 define( 'HEARTHWELL_REPO', dirname( __DIR__, 5 ) . '/' );
 

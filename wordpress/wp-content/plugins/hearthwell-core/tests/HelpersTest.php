@@ -5,6 +5,8 @@
  * @package HearthwellCore
  */
 
+defined( 'ABSPATH' ) || exit;
+
 use PHPUnit\Framework\TestCase;
 
 final class HelpersTest extends TestCase {

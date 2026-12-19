@@ -10,7 +10,7 @@ import { execSync } from 'node:child_process';
 import * as esbuild from 'esbuild';
 
 const roots = ['wordpress', 'shopify', 'playground', 'docs', 'assets'];
-const skip = new Set(['node_modules', 'dist', '.git']);
+const skip = new Set(['node_modules', 'dist', '.git', 'vendor']);
 const files = [];
 const walk = (dir) => {
 	let entries;
