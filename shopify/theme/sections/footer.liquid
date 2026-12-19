@@ -47,11 +47,13 @@
   </div>
 
   <div class="container site-footer__legal">
-    <p class="site-footer__demo">
-      <strong>{{ 'general.demo.label' | t }}.</strong>
-      {{ 'general.demo.attribution' | t }}
+    <p class="site-footer__demo" data-demo-notice>{{ 'general.demo.notice' | t }} {{ 'general.demo.detail' | t }}</p>
+    <p class="site-footer__copy">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+      {%- if settings.remodeling_url != blank -%}
+        <a href="{{ settings.remodeling_url | append: 'photo-credits/' }}">{{ 'general.demo.credits' | t }}</a>
+      {%- endif -%}
     </p>
-    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ 'sections.footer.test_checkout' | t }}</p>
   </div>
 </footer>
 
@@ -87,7 +89,7 @@
           "type": "richtext",
           "id": "text",
           "label": "Text",
-          "default": "<p>Order up to 5 free samples at a time. Samples are a demo feature: the test checkout charges nothing.</p>"
+          "default": "<p>Order up to 5 free samples at a time. Hold them against your cabinets before you choose.</p>"
         }
       ]
     }

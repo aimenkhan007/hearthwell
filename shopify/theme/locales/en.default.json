@@ -1,9 +1,9 @@
 {
   "general": {
     "demo": {
-      "label": "Demo company, fictional brand",
+      "notice": "Hearthwell is a demo project with a fictional brand.",
       "detail": "Test checkout only: no real orders, payments or deliveries.",
-      "attribution": "Independent demo inspired by remodeling and flooring sites I built for clients. I rebuilt the idea from scratch with a custom theme."
+      "credits": "Photo credits"
     },
     "meta": {
       "tagged": "tagged \"{{ tags }}\"",
@@ -36,7 +36,7 @@
     },
     "footer": {
       "sister_heading": "Planning a remodel?",
-      "sister_text": "Hearthwell Remodeling plans and builds kitchens, bathrooms and floors (same fictional brand).",
+      "sister_text": "Hearthwell Remodeling plans and builds kitchens, bathrooms and floors.",
       "test_checkout": "Checkout uses Shopify's test gateway."
     },
     "collection_list": {
@@ -45,6 +45,10 @@
     "featured_collection": {
       "view_all": "View all",
       "placeholder": "Product name"
+    },
+    "marquee": {
+      "pause": "Pause",
+      "play": "Play"
     }
   },
   "products": {
@@ -105,13 +109,14 @@
       "eyebrow": "3D view",
       "description": "What the model shows:",
       "help": "Drag to turn it, scroll or pinch to zoom. With a keyboard, focus the model and use the arrow keys.",
-      "note": "Simplified demo model made for this project; the finish follows your choice above.",
+      "note": "Simplified 3D model; the finish follows your choice above.",
       "loading": "Loading the 3D model…",
       "ready": "3D model ready. Use the arrow keys to turn it."
     },
     "install": {
       "link": "Get a free installation estimate"
-    }
+    },
+    "added_short": "Added"
   },
   "collections": {
     "count": {
@@ -203,7 +208,7 @@
     "summary": "Your kit",
     "total": "Kit total",
     "add": "Add kit to cart",
-    "note": "Every item is added in one go and labelled with the kit name in your cart. Demo prices.",
+    "note": "Every item is added in one go and labelled with the kit name in your cart.",
     "added": "{{ kit }} added to your cart.",
     "line": "{{ qty }} × {{ title }}, {{ option }}"
   }

@@ -1,10 +1,10 @@
 <!doctype html>
-<html class="no-js" lang="{{ request.locale.iso_code }}">
+<html class="no-js" lang="{{ request.locale.iso_code }}" data-preset="{{ settings.color_preset | default: 'a' }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="{{ settings.color_forest }}">
+    <meta name="theme-color" content="#0E0E0E">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -28,17 +28,17 @@
     {% render 'meta-tags' %}
 
     <script>
-      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      (function (d) {
+        d.className = d.className.replace('no-js', 'js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-ok');
+      })(document.documentElement);
     </script>
 
-    {%- if settings.type_heading == 'fraunces' -%}
-      {{ 'fraunces-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {%- endif -%}
-    {%- if settings.type_body == 'inter' -%}
-      {{ 'inter-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
-    {%- endif -%}
+    {{ 'bricolage-grotesque-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'inter-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 
     {% render 'theme-styles' %}
+    {{ 'tokens.css' | asset_url | stylesheet_tag }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
 
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
@@ -49,7 +49,6 @@
   <body class="template-{{ template.name | handleize }}">
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
-    {% render 'demo-bar' %}
     {% sections 'header-group' %}
 
     <main id="MainContent" class="site-main" role="main" tabindex="-1">
@@ -79,6 +78,7 @@
         locale: {{ request.locale.iso_code | json }},
         strings: {
           added: {{ 'cart.status.added' | t | json }},
+          addedShort: {{ 'products.added_short' | t | json }},
           updated: {{ 'cart.status.updated' | t | json }},
           removed: {{ 'cart.status.removed' | t | json }},
           error: {{ 'cart.status.error' | t | json }},

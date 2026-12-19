@@ -1,30 +1,16 @@
 {%- comment -%}
-  Fonts and colour tokens from theme settings. Fonts are bundled in assets/
-  (SIL Open Font License, see assets/credits.md in the repo).
+  Fonts bundled in assets/ (SIL Open Font License, see assets/credits.md in the repo).
+  Colours, radii and type sizes come from assets/tokens.css, shared with the WordPress theme;
+  the "Colour preset" setting picks a preset through data-preset on <html>.
 {%- endcomment -%}
-{%- liquid
-  if settings.type_heading == 'fraunces'
-    assign heading_stack = '"Fraunces", Georgia, "Times New Roman", serif'
-  else
-    assign heading_stack = 'Georgia, "Times New Roman", serif'
-  endif
-  if settings.type_body == 'inter'
-    assign body_stack = '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
-  else
-    assign body_stack = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
-  endif
--%}
 {% style %}
-  {%- if settings.type_heading == 'fraunces' -%}
   @font-face {
-    font-family: "Fraunces";
-    src: url({{ 'fraunces-latin-wght-normal.woff2' | asset_url }}) format("woff2");
-    font-weight: 100 900;
+    font-family: "Bricolage Grotesque";
+    src: url({{ 'bricolage-grotesque-latin-wght-normal.woff2' | asset_url }}) format("woff2");
+    font-weight: 200 800;
     font-style: normal;
     font-display: swap;
   }
-  {%- endif -%}
-  {%- if settings.type_body == 'inter' -%}
   @font-face {
     font-family: "Inter";
     src: url({{ 'inter-latin-wght-normal.woff2' | asset_url }}) format("woff2");
@@ -32,22 +18,7 @@
     font-style: normal;
     font-display: swap;
   }
-  {%- endif -%}
-
   :root {
-    --hw-forest: {{ settings.color_forest }};
-    --hw-forest-deep: {{ settings.color_forest_deep }};
-    --hw-cream: {{ settings.color_cream }};
-    --hw-sand: {{ settings.color_sand }};
-    --hw-clay: {{ settings.color_clay }};
-    --hw-clay-dark: {{ settings.color_clay_dark }};
-    --hw-clay-light: {{ settings.color_clay_light }};
-    --hw-clay-deep: {{ settings.color_clay_deep }};
-    --hw-charcoal: {{ settings.color_charcoal }};
-    --hw-muted: {{ settings.color_muted }};
-    --hw-error: {{ settings.color_error }};
-    --hw-display: {{ heading_stack }};
-    --hw-body: {{ body_stack }};
     --hw-body-size: {{ settings.type_body_size }}px;
   }
 {% endstyle %}

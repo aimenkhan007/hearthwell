@@ -12,73 +12,27 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Every text and button pair must reach 4.5:1 contrast. npm run lint:contrast checks the defaults below."
+        "content": "Every colour, font and radius comes from assets/tokens.css, shared with the Hearthwell Remodeling WordPress theme. Pick one of its three presets. Every text and button pair passes 4.5:1 contrast in all three."
       },
       {
-        "type": "color",
-        "id": "color_forest",
-        "label": "Forest (headings, header, footer)",
-        "default": "#1F3D36"
-      },
-      {
-        "type": "color",
-        "id": "color_forest_deep",
-        "label": "Deep forest (footer)",
-        "default": "#16302A"
-      },
-      {
-        "type": "color",
-        "id": "color_cream",
-        "label": "Cream (page background)",
-        "default": "#F7F1E6"
-      },
-      {
-        "type": "color",
-        "id": "color_sand",
-        "label": "Sand (panels)",
-        "default": "#E8DCC8"
-      },
-      {
-        "type": "color",
-        "id": "color_clay",
-        "label": "Clay (accents, borders)",
-        "default": "#C4693D"
-      },
-      {
-        "type": "color",
-        "id": "color_clay_dark",
-        "label": "Dark clay (buttons, accent text)",
-        "default": "#A4512B"
-      },
-      {
-        "type": "color",
-        "id": "color_clay_light",
-        "label": "Light clay (demo bar, badges)",
-        "default": "#F2C9AE"
-      },
-      {
-        "type": "color",
-        "id": "color_clay_deep",
-        "label": "Deep clay (accent text on sand)",
-        "default": "#8F4424"
-      },
-      {
-        "type": "color",
-        "id": "color_charcoal",
-        "label": "Charcoal (body text)",
-        "default": "#22262A"
-      },
-      {
-        "type": "color",
-        "id": "color_muted",
-        "label": "Muted text",
-        "default": "#5A5F63"
-      },
-      {
-        "type": "color",
-        "id": "color_error",
-        "label": "Error text",
-        "default": "#A3321F"
+        "type": "select",
+        "id": "color_preset",
+        "label": "Colour preset",
+        "options": [
+          {
+            "value": "a",
+            "label": "A: black, signal yellow, hot orange"
+          },
+          {
+            "value": "b",
+            "label": "B: black, electric blue, lime"
+          },
+          {
+            "value": "c",
+            "label": "C: navy, orange, cream"
+          }
+        ],
+        "default": "a"
       }
     ]
   },
@@ -86,36 +40,8 @@
     "name": "Typography",
     "settings": [
       {
-        "type": "select",
-        "id": "type_heading",
-        "label": "Heading font",
-        "options": [
-          {
-            "value": "fraunces",
-            "label": "Fraunces (bundled with the theme)"
-          },
-          {
-            "value": "system_serif",
-            "label": "System serif"
-          }
-        ],
-        "default": "fraunces"
-      },
-      {
-        "type": "select",
-        "id": "type_body",
-        "label": "Body font",
-        "options": [
-          {
-            "value": "inter",
-            "label": "Inter (bundled with the theme)"
-          },
-          {
-            "value": "system_sans",
-            "label": "System sans-serif"
-          }
-        ],
-        "default": "inter"
+        "type": "paragraph",
+        "content": "Headings use Bricolage Grotesque and body text uses Inter, both bundled with the theme (SIL Open Font License)."
       },
       {
         "type": "range",
