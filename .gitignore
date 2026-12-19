@@ -32,3 +32,10 @@ lighthouse-reports/
 assets/photos/originals/
 assets/photos/contact-sheets/
 assets/photos/candidates.json
+
+# PHP dev tools (npm run phpunit installs them through Playground PHP)
+tools/composer.phar
+wordpress/wp-content/plugins/hearthwell-core/vendor/
+wordpress/wp-content/plugins/hearthwell-core/composer.lock
+.phpunit.cache/
+wordpress/wp-content/plugins/hearthwell-core/.phpunit.cache/
