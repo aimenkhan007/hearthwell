@@ -177,7 +177,7 @@ The public link (`playground.wordpress.net` with `playground/blueprint-web.json`
   - cart axe
 
   The home, collection and cart axe checks then passed in a separate run. The 3D viewer, room kits, sample limit and filters were last checked by hand on 2026-12-18, before the redesign. Their JavaScript was not changed, but the redesign itself has not been checked through those flows.
-- **Shopify theme:** pushed to the unpublished preview theme, not published, so store scores include the preview bar.
+- **Shopify theme:** published as the store's live theme on 2026-12-21, after these measurements. The store scores above were taken on the preview, so they include the preview bar; the published theme has not been re-measured.
 - **Presets B and C:** checked for contrast by `npm run lint:contrast` only. No screenshots or axe runs were made with them switched on.
 - **Background video:** the hero uses a photo; there is no looping video.
 - **Devices:** no real phone or tablet was tested. All checks used desktop Chrome with set viewport sizes.
