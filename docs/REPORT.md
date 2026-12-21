@@ -125,6 +125,31 @@ https://hearthwell-remodeling.pages.dev serves the v2 build (stylesheet `main.cs
 - `npm test` against the live address: 15 of 15 passed.
 - Lighthouse 13.8.0, 3 runs per page and device, all 8 pages: performance 100 on mobile and desktop (every run 100), accessibility, best practices and SEO 100. Mobile LCP 0.9–1.6 s, desktop 0.3–0.4 s, TBT 0 ms, CLS 0 except the projects list (0.006 mobile, 0.01 desktop). Full table: [lighthouse/live.md](lighthouse/live.md).
 
+### Mobile pass (2026-12-21)
+
+**Scan:** run in Chrome with touch on.
+- **Remodeling site:** all 27 sitemap pages, on the live site, at 360, 390 and 768 px.
+- **Store:** home, Tile and Flooring collections, a tile and a faucet product, room kits, cart and search, at the same widths.
+
+**Results:**
+- **Sideways scrolling:** 0 px on every page at every width.
+- **Small tap targets:** three links were under 24 px tall:
+  - the remodeling footer's "Visit the shop" link (20 px)
+  - the author links in the photo credits table (19 px)
+  - the store footer's "Photo credits" link (23 px)
+
+  On touch screens they now have taller tap areas (47–50 px, measured), with no change to the layout.
+
+**Phone interactions (iPhone 13 emulation on the live remodeling site), all passing:**
+- The menu drawer opens with focus inside. Escape returns focus to Menu, and the close button works.
+- The sticky quote bar shows after scrolling, with Call and "Get a free quote" buttons 52 px tall.
+- The promise slider's Next button moves 1 of 4 to 2 of 4, and the track scrolls sideways.
+- Tapping the before/after photo moves the handle (50% to 19%).
+- The quote form marks 4 fields on an empty submit, without sideways scrolling.
+- There were no page errors.
+
+**Store at 390 px, all passing:** the phone menu opens and Escape closes it; the marquee pause button works; the count-up ends on the real number. Shopify showed no bot check in this run.
+
 ### Lighthouse 13.8.0, Shopify store (preview theme)
 
 Run 3 times per page and device; the median run is shown. Details are in [lighthouse/shopify.md](lighthouse/shopify.md).
@@ -158,7 +183,7 @@ None of these pages scrolls sideways at any of the three widths (`scrollWidth` m
 
 ### Playground demo
 
-The public link (`playground.wordpress.net` with `playground/blueprint-web.json`, pinned to the `v2.0.0` tag) loaded the redesigned home page, logged in as admin, in 24 seconds with nothing else running. An earlier check of the `main` link took 99 seconds while a Lighthouse run was using the same machine. The images zip is 5.0 MB (0.4 MB before the redesign), because real photos replaced drawn illustrations.
+The public link (`playground.wordpress.net` with `playground/blueprint-web.json`, pinned to the `v2.0.1` tag) loaded the redesigned home page, logged in as admin, in 24 seconds with nothing else running. An earlier check of the `main` link took 99 seconds while a Lighthouse run was using the same machine. The images zip is 5.0 MB (0.4 MB before the redesign), because real photos replaced drawn illustrations.
 
 ## What is simulated
 
@@ -186,4 +211,4 @@ The public link (`playground.wordpress.net` with `playground/blueprint-web.json`
 - **Shopify theme:** published as the store's live theme on 2026-12-21, after these measurements. The store scores above were taken on the preview, so they include the preview bar; the published theme has not been re-measured.
 - **Presets B and C:** checked for contrast by `npm run lint:contrast` only. No screenshots or axe runs were made with them switched on.
 - **Background video:** the hero uses a photo; there is no looping video.
-- **Devices:** no real phone or tablet was tested. All checks used desktop Chrome with set viewport sizes.
+- **Devices:** no real phone or tablet was tested. All mobile checks used Chrome with phone emulation (viewport, touch, mobile mode).
