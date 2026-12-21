@@ -171,24 +171,11 @@ The home page "Build a kit" button links to the Room kits page (S4).
 
 ## Shopify portfolio
 
-Screenshots are in [docs/portfolio/shopify](docs/portfolio/shopify/). The store is a password-protected dev store, so the password is given on the portfolio page. The build guide's walkthrough video was left out by choice; the screenshots below cover the same flows.
+Screenshots of the current (v2) design are in [docs/screenshots](docs/screenshots/), at 375, 768 and 1440 px: `shop-home-*`, `shop-tile-*` (Tile collection with filters) and `shop-product-*` (Bellmore tile, with swatches, calculator and free sample button) for the store, and `wp-home-*`, `wp-kitchen-*`, `wp-quote-*` and `wp-city-*` for the remodeling site. The store is a password-protected dev store, so the password is given on the portfolio page. The build guide's walkthrough video was left out by choice.
 
-| Screenshot | Shows |
-| --- | --- |
-| `home-1440.png`, `home-390.png` | Home page, desktop and phone |
-| `collection-tile-filters-1440.png`, `-390.png` | Tile collection with material, price band and colour filters |
-| `product-bellmore-tile-1440.png`, `-390.png` | Product page with colour swatches |
-| `room-kits-1440.png`, `-390.png` | Room kit builder |
-| `flow-1-room-calculator.jpg` | Box calculator: 120 sq ft plus 10% waste is 22 boxes |
-| `flow-2-free-sample-button.jpg` | "Add free sample", up to 5 per order |
-| `flow-3-cart-2-of-5-samples.jpg` | Cart drawer with the sample progress bar and a $0.00 subtotal |
-| `flow-4-room-kit-builder.jpg` | Kitchen refresh kit with its live total |
-| `flow-5-collection-filters.jpg` | Filter counts on the Tile collection |
-| `admin-test-orders-paid.jpg` | Test orders #1001 ($0.00) and #1002 ($621.00), both paid with the test payment gateway |
+[docs/portfolio/shopify/admin-test-orders-paid.jpg](docs/portfolio/shopify/admin-test-orders-paid.jpg) shows test orders #1001 ($0.00) and #1002 ($621.00) in the Shopify admin, both paid with the test payment gateway.
 
-The 1440 and 390 screenshots hide Shopify's own preview bar, which is not part of the theme. The `flow-*` shots were taken at about 1054 px wide, before the header fix below, so their menu labels wrap.
-
-Theme check on 2026-12-17: 49 files inspected, no offenses (`npm run shopify:check`).
+Theme check on 2026-12-21: 50 files inspected, no offenses (`npm run shopify:check`).
 
 The full menu needs about 1200 px with tighter spacing, so below 1200 px the header uses the menu drawer. The header's "Remodeling services" link shows from 1440 px; below that it is in the footer and the drawer. Checked at 1199, 1200, 1280, 1366, 1439, 1440 and 1920 px: no wrapping or sideways scroll.
 

@@ -84,7 +84,7 @@ Real photos from [Pixabay](https://pixabay.com), fetched with the Pixabay API by
 | --- | --- | --- |
 | `plugins/hearthwell-core/assets/og/*.jpg` (link-preview cards, 1200x630) | Rendered by `tools/og.mjs` from the photos above, with the Bricolage Grotesque and Inter fonts listed here and the own-work logo | Photos: Pixabay Content License; layout: own work |
 | `shopify/seed/images/*.jpg` (Shopify product, collection and home images, 1200x1200 or wider) | Made by `tools/shopify-images.mjs` from the photos above: crops, and colour tints for each finish. Not committed: `npm run shopify:images` makes them again | Pixabay Content License |
-| `docs/portfolio/shopify/*` and `docs/screenshots/*` (screenshots) | Screenshots of this project's own sites, taken with Playwright and with the Claude Chrome extension | Own work |
+| `docs/portfolio/shopify/admin-test-orders-paid.jpg` and `docs/screenshots/*` (screenshots) | Screenshots of this project's own sites, taken with Playwright and with the Claude Chrome extension | Own work |
 
 ## Code libraries
 
