@@ -27,7 +27,7 @@
 
 - **Hearthwell Remodeling (WordPress, static copy):** https://hearthwell-remodeling.pages.dev
 - **Open the real WordPress demo (WordPress Playground):** https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/v2.0.1/playground/blueprint-web.json (runs WordPress in your browser with the custom theme and plugin and the seeded demo content, logged in as admin; nothing is saved when you close the tab)
-- **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; the password is on the portfolio page)
+- **Hearthwell Supply (Shopify dev store):** https://hearthwell-supply.myshopify.com (password-protected dev store; **store password: `cheiba`**)
 - **Case study:** https://aimen-khan.vercel.app/projects/hearthwell
 - **Code:** this repository
 
@@ -171,7 +171,7 @@ The home page "Build a kit" button links to the Room kits page (S4).
 
 ## Shopify portfolio
 
-Screenshots of the current (v2) design are in [docs/screenshots](docs/screenshots/), at 375, 768 and 1440 px: `shop-home-*`, `shop-tile-*` (Tile collection with filters) and `shop-product-*` (Bellmore tile, with swatches, calculator and free sample button) for the store, and `wp-home-*`, `wp-kitchen-*`, `wp-quote-*` and `wp-city-*` for the remodeling site. The store is a password-protected dev store, so the password is given on the portfolio page. The build guide's walkthrough video was left out by choice.
+Screenshots of the current (v2) design are in [docs/screenshots](docs/screenshots/), at 375, 768 and 1440 px: `shop-home-*`, `shop-tile-*` (Tile collection with filters) and `shop-product-*` (Bellmore tile, with swatches, calculator and free sample button) for the store, and `wp-home-*`, `wp-kitchen-*`, `wp-quote-*` and `wp-city-*` for the remodeling site. The store is a password-protected dev store; the store password is `cheiba`. The build guide's walkthrough video was left out by choice.
 
 [docs/portfolio/shopify/admin-test-orders-paid.jpg](docs/portfolio/shopify/admin-test-orders-paid.jpg) shows test orders #1001 ($0.00) and #1002 ($621.00) in the Shopify admin, both paid with the test payment gateway.
 

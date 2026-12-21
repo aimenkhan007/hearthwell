@@ -193,7 +193,7 @@
     },
     "password": {
       "title": "Opening soon",
-      "body": "This demo store is password protected. The password is on the portfolio page.",
+      "body": "This store is password protected. Store password: cheiba",
       "label": "Store password",
       "enter": "Enter",
       "error": "That password did not work."
