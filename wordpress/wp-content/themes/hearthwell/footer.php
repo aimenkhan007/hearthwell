@@ -34,7 +34,7 @@ $hw_shop_url = hearthwell_brand( 'shop_url' );
 			<h2 class="site-footer__heading" id="footer-company"><?php esc_html_e( 'Company', 'hearthwell' ); ?></h2>
 			<?php hearthwell_menu( 'footer', 'site-footer__list' ); ?>
 			<?php if ( $hw_shop_url ) : ?>
-				<p><a href="<?php echo esc_url( $hw_shop_url ); ?>"><?php esc_html_e( 'Visit the shop: Hearthwell Supply', 'hearthwell' ); ?></a></p>
+				<p><a class="site-footer__shop" href="<?php echo esc_url( $hw_shop_url ); ?>"><?php esc_html_e( 'Visit the shop: Hearthwell Supply', 'hearthwell' ); ?></a></p>
 			<?php endif; ?>
 		</nav>
 

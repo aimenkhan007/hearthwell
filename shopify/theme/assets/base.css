@@ -3040,3 +3040,12 @@ html.motion-ok .hero [data-hero-fade] {
     transform: none !important;
   }
 }
+
+@media (pointer: coarse) {
+  /* Taller tap area for the footer's Photo credits link; the negative margin keeps the layout. */
+  .site-footer__credits {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+}

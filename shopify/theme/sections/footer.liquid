@@ -51,7 +51,7 @@
     <p class="site-footer__copy">
       <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
       {%- if settings.remodeling_url != blank -%}
-        <a href="{{ settings.remodeling_url | append: 'photo-credits/' }}">{{ 'general.demo.credits' | t }}</a>
+        <a class="site-footer__credits" href="{{ settings.remodeling_url | append: 'photo-credits/' }}">{{ 'general.demo.credits' | t }}</a>
       {%- endif -%}
     </p>
   </div>
