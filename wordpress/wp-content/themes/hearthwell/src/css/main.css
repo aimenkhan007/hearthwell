@@ -1472,3 +1472,20 @@ html.js .hw-quote:not(.is-enhanced) .hw-est__step:not([data-step="0"]) {
 		margin-block: -0.75rem;
 	}
 }
+
+/* Store password note next to links to the Shopify development store. */
+.site-footer__shop-pass,
+.hw-shop-pass {
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+}
+
+.site-footer__shop-pass {
+	color: var(--hw-muted-on-dark);
+}
+
+.site-footer__shop-pass strong,
+.hw-shop-pass strong {
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}

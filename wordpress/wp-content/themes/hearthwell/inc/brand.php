@@ -35,8 +35,10 @@ function hearthwell_brand( $key = null ) {
 				'region'        => 'Greater Larkfield',
 				'hours'         => 'Mon to Fri 8am to 6pm, Sat 9am to 1pm',
 				'estimate_path' => '/estimate/',
-				// The Hearthwell Supply demo store (password on the portfolio page). Empty hides shop links.
+				// The Hearthwell Supply demo store. Empty hides shop links.
 				'shop_url'      => 'https://hearthwell-supply.myshopify.com',
+				// Shopify development stores always ask for a password, so it is shown next to shop links.
+				'shop_password' => 'cheiba',
 				// The one disclosure on the site, printed in the footer of every page.
 				'demo_notice'   => 'Hearthwell is a demo project with a fictional brand.',
 				'quote_path'    => '/contact/#quote',

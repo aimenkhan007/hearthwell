@@ -26,6 +26,7 @@ function hearthwell_core_brand( $key ) {
 		'city'          => 'Larkfield',
 		'region'        => 'Greater Larkfield',
 		'estimate_path' => '/estimate/',
+		'shop_password' => 'cheiba',
 		'demo_notice'   => 'Hearthwell is a demo project with a fictional brand.',
 	);
 	return $fallback[ $key ] ?? '';

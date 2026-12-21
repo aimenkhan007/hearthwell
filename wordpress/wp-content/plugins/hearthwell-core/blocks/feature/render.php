@@ -33,6 +33,14 @@ $hw_cls  = 'hw-section hw-feature hw-tone--' . sanitize_html_class( $hw_a['tone'
 			<?php endif; ?>
 			<?php if ( $hw_btn ) : ?>
 				<p><a class="btn btn--primary" href="<?php echo esc_url( $hw_btn ); ?>"><?php echo esc_html( $hw_a['buttonLabel'] ); ?></a></p>
+				<?php if ( 0 === strpos( (string) $hw_a['buttonUrl'], 'shop:' ) && hearthwell_core_brand( 'shop_password' ) ) : ?>
+					<p class="hw-shop-pass">
+						<?php
+						/* translators: %s: store password */
+						printf( esc_html__( 'Store password: %s', 'hearthwell-core' ), '<strong>' . esc_html( hearthwell_core_brand( 'shop_password' ) ) . '</strong>' );
+						?>
+					</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>

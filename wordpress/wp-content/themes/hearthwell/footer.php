@@ -35,6 +35,14 @@ $hw_shop_url = hearthwell_brand( 'shop_url' );
 			<?php hearthwell_menu( 'footer', 'site-footer__list' ); ?>
 			<?php if ( $hw_shop_url ) : ?>
 				<p><a class="site-footer__shop" href="<?php echo esc_url( $hw_shop_url ); ?>"><?php esc_html_e( 'Visit the shop: Hearthwell Supply', 'hearthwell' ); ?></a></p>
+				<?php if ( hearthwell_brand( 'shop_password' ) ) : ?>
+					<p class="site-footer__shop-pass">
+						<?php
+						/* translators: %s: store password */
+						printf( esc_html__( 'Store password: %s', 'hearthwell' ), '<strong>' . esc_html( hearthwell_brand( 'shop_password' ) ) . '</strong>' );
+						?>
+					</p>
+				<?php endif; ?>
 			<?php endif; ?>
 		</nav>
 
