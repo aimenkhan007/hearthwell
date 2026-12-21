@@ -118,6 +118,13 @@ On the other 6 pages, mobile performance was 99–100 and desktop 100. Every pag
 
 An earlier run served the copy on port 8081 while its links point to 8080. Fonts then loaded across origins and logged console errors, which dropped best practices to 96. That came from how the test was set up, not from the site. The numbers above come from the corrected run.
 
+### Live remodeling site (after the upload on 2026-12-21)
+
+https://hearthwell-remodeling.pages.dev serves the v2 build (stylesheet `main.css?ver=1797690482`, the same as the export).
+
+- `npm test` against the live address: 15 of 15 passed.
+- Lighthouse 13.8.0, 3 runs per page and device, all 8 pages: performance 100 on mobile and desktop (every run 100), accessibility, best practices and SEO 100. Mobile LCP 0.9–1.6 s, desktop 0.3–0.4 s, TBT 0 ms, CLS 0 except the projects list (0.006 mobile, 0.01 desktop). Full table: [lighthouse/live.md](lighthouse/live.md).
+
 ### Lighthouse 13.8.0, Shopify store (preview theme)
 
 Run 3 times per page and device; the median run is shown. Details are in [lighthouse/shopify.md](lighthouse/shopify.md).
@@ -165,7 +172,6 @@ The public link (`playground.wordpress.net` with `playground/blueprint-web.json`
 
 ## Not done or not verified
 
-- **Live remodeling site:** https://hearthwell-remodeling.pages.dev still serves the v1 design until the new static zip is uploaded to Cloudflare Pages. [lighthouse/live.md](lighthouse/live.md) is the v1 measurement of the live site; the redesign was measured only on the local export.
 - **Shopify suite:** 10 of 18 tests could not run because Shopify showed its bot check. These were:
   - samples limit
   - product page axe (it passed in a separate run)
