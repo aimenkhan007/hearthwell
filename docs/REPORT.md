@@ -138,7 +138,7 @@ https://hearthwell-remodeling.pages.dev serves the v2 build (stylesheet `main.cs
   - the author links in the photo credits table (19 px)
   - the store footer's "Photo credits" link (23 px)
 
-  On touch screens they now have taller tap areas (47–50 px, measured), with no change to the layout.
+  On touch screens they now have taller tap areas (47–50 px, measured), with no change to the layout. Confirmed on the live sites after the redeploy: the shop link measures 50 px and the credit links 48 px (remodeling site, stylesheet `main.css?ver=1797856320`), and the store's credits link measures 47 px. `npm test` on the live address passed 15 of 15 after the redeploy.
 
 **Phone interactions (iPhone 13 emulation on the live remodeling site), all passing:**
 - The menu drawer opens with focus inside. Escape returns focus to Menu, and the close button works.
